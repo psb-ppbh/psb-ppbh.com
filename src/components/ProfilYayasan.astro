@@ -2,114 +2,135 @@
 import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } from '../data/psbData';
 ---
 
-<section id="profil" class="py-20 bg-cream-100 text-slate-800 relative">
+<section id="profil" class="py-16 sm:py-20 bg-cream-100 text-slate-800 relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto space-y-4">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
       <span class="inline-block px-4 py-1.5 bg-emerald-800/10 text-emerald-800 rounded-full text-xs font-extrabold uppercase tracking-widest">
-        Sejarah & Sosok Tokoh YPPBH
+        Sejarah & Pendiri Pesantren
       </span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
-        Pendiri & Pengasuh Pesantren
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
+        Tokoh Pendiri & Pengasuh YPPBH
       </h2>
-      <p class="text-slate-600 text-sm sm:text-base">
+      <p class="text-slate-600 text-xs sm:text-base">
         Mendidik generasi Rabbani sejak tahun 1948 di Desa Mojogeneng, Jatirejo, Mojokerto.
       </p>
-      <div class="w-20 h-1.5 bg-gold-500 mx-auto rounded-full"></div>
+      <div class="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
     </div>
 
-    <!-- Official Tokoh Portrait Cards Grid -->
-    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- Elegant Compact Tokoh Portrait Cards Grid -->
+    <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
 
       <!-- Pendiri / Muassis -->
-      <div class="bg-white rounded-3xl border-2 border-gold-400/60 overflow-hidden shadow-lg hover:shadow-xl transition-all group flex flex-col justify-between">
-        <div class="relative h-72 overflow-hidden bg-gradient-to-b from-sky-400 to-emerald-900">
-          <img
-            src="/Romo-KH-Moh-Yahdi-Mathlab.png"
-            alt="Romo KH. Moh. Yahdi Mathlab"
-            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent p-4">
-            <span class="px-3 py-1 bg-gold-400 text-emerald-950 text-[10px] font-extrabold rounded-full uppercase tracking-wider">
-              Muassis / Pendiri (1948)
-            </span>
+      <div class="bg-white rounded-3xl border-2 border-gold-400/60 p-5 sm:p-6 shadow-md hover:shadow-lg transition-all group text-center flex flex-col items-center justify-between space-y-4">
+        <div class="space-y-3 w-full flex flex-col items-center">
+
+          <!-- Compact Round Avatar Frame -->
+          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-gold-400 via-emerald-600 to-gold-500 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
+            <img
+              src="/Romo-KH-Moh-Yahdi-Mathlab.png"
+              alt="Romo KH. Moh. Yahdi Mathlab"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center rounded-full bg-emerald-900"
+            />
+          </div>
+
+          <span class="inline-block px-3 py-1 bg-gold-400/20 text-emerald-950 border border-gold-400/60 text-[10px] sm:text-xs font-extrabold rounded-full uppercase tracking-wider">
+            Muassis / Pendiri (1948)
+          </span>
+
+          <div class="space-y-1">
+            <h3 class="text-base sm:text-lg font-bold text-emerald-950 font-serif leading-snug">
+              Romo KH. Moh. Yahdi Mathlab
+            </h3>
+            <p class="text-[11px] font-mono text-emerald-800 font-bold">( 1917 - 1991 )</p>
           </div>
         </div>
-        <div class="p-6 text-center space-y-2">
-          <h3 class="text-lg font-bold text-emerald-950 font-serif leading-tight">
-            Romo KH. Moh. Yahdi Mathlab
-          </h3>
-          <p class="text-xs font-mono text-emerald-800 font-bold">( 1917 - 1991 )</p>
-          <p class="text-xs text-slate-600 leading-relaxed pt-1">
-            Ulama Alim & Hafidh Al-Qur'an pelopor pendidikan Bidayatul Hidayah Mojogeneng.
-          </p>
-        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100 w-full">
+          Ulama Alim & Hafidh Al-Qur'an pelopor pendidikan Bidayatul Hidayah Mojogeneng.
+        </p>
       </div>
 
       <!-- Pengasuh 1: KH. Agus Salim Yahdi -->
-      <div class="bg-white rounded-3xl border-2 border-emerald-700/60 overflow-hidden shadow-lg hover:shadow-xl transition-all group flex flex-col justify-between">
-        <div class="relative h-72 overflow-hidden bg-gradient-to-b from-emerald-700 to-emerald-950">
-          <img
-            src="/KH-Agus-Salim-Yahdi.png"
-            alt="KH. Agus Salim Yahdi"
-            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent p-4">
-            <span class="px-3 py-1 bg-emerald-700 text-white text-[10px] font-extrabold rounded-full uppercase tracking-wider border border-gold-400/40">
-              Pengasuh Pesantren
-            </span>
+      <div class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-md hover:shadow-lg transition-all group text-center flex flex-col items-center justify-between space-y-4">
+        <div class="space-y-3 w-full flex flex-col items-center">
+
+          <!-- Compact Round Avatar Frame -->
+          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-emerald-700 via-emerald-800 to-gold-400 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
+            <img
+              src="/KH-Agus-Salim-Yahdi.png"
+              alt="KH. Agus Salim Yahdi"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center rounded-full bg-emerald-900"
+            />
+          </div>
+
+          <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] sm:text-xs font-extrabold rounded-full uppercase tracking-wider">
+            Pengasuh Pesantren
+          </span>
+
+          <div class="space-y-1">
+            <h3 class="text-base sm:text-lg font-bold text-emerald-950 font-serif leading-snug">
+              KH. Agus Salim Yahdi
+            </h3>
+            <p class="text-[11px] font-semibold text-emerald-800">Putra Romo KH. Moh. Yahdi Mathlab</p>
           </div>
         </div>
-        <div class="p-6 text-center space-y-2">
-          <h3 class="text-lg font-bold text-emerald-950 font-serif leading-tight">
-            KH. Agus Salim Yahdi
-          </h3>
-          <p class="text-xs font-semibold text-emerald-800">Putra Pendiri Romo KH. Moh. Yahdi Mathlab</p>
-          <p class="text-xs text-slate-600 leading-relaxed pt-1">
-            Melanjutkan estafet keilmuan dan memimpin pengembangan unit-unit pendidikan YPPBH.
-          </p>
-        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100 w-full">
+          Melanjutkan estafet keilmuan dan memimpin pengembangan unit-unit pendidikan YPPBH.
+        </p>
       </div>
 
       <!-- Pengasuh 2: Kiai Nur Hasan -->
-      <div class="bg-white rounded-3xl border-2 border-emerald-700/60 overflow-hidden shadow-lg hover:shadow-xl transition-all group flex flex-col justify-between">
-        <div class="relative h-72 overflow-hidden bg-gradient-to-b from-emerald-700 to-emerald-950">
-          <img
-            src="/Kiai-Nur-Hasan.png"
-            alt="Kiai Nur Hasan"
-            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent p-4">
-            <span class="px-3 py-1 bg-emerald-700 text-white text-[10px] font-extrabold rounded-full uppercase tracking-wider border border-gold-400/40">
-              Pengasuh Pesantren
-            </span>
+      <div class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-md hover:shadow-lg transition-all group text-center flex flex-col items-center justify-between space-y-4">
+        <div class="space-y-3 w-full flex flex-col items-center">
+
+          <!-- Compact Round Avatar Frame -->
+          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-emerald-700 via-emerald-800 to-gold-400 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
+            <img
+              src="/Kiai-Nur-Hasan.png"
+              alt="Kiai Nur Hasan"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center rounded-full bg-emerald-900"
+            />
+          </div>
+
+          <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] sm:text-xs font-extrabold rounded-full uppercase tracking-wider">
+            Pengasuh Pesantren
+          </span>
+
+          <div class="space-y-1">
+            <h3 class="text-base sm:text-lg font-bold text-emerald-950 font-serif leading-snug">
+              Kiai Nur Hasan
+            </h3>
+            <p class="text-[11px] font-semibold text-emerald-800">Pengasuh Ponpes Bidayatul Hidayah</p>
           </div>
         </div>
-        <div class="p-6 text-center space-y-2">
-          <h3 class="text-lg font-bold text-emerald-950 font-serif leading-tight">
-            Kiai Nur Hasan
-          </h3>
-          <p class="text-xs font-semibold text-emerald-800">Pengasuh Ponpes Bidayatul Hidayah</p>
-          <p class="text-xs text-slate-600 leading-relaxed pt-1">
-            Membina dan mengasuh santri dalam pendalaman kitab kuning dan pembentukan akhlaqul karimah.
-          </p>
-        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100 w-full">
+          Membina dan mengasuh santri dalam pendalaman kitab kuning dan pembentukan akhlaqul karimah.
+        </p>
       </div>
 
     </div>
 
     <!-- Official Education Ministry Badges Banner -->
-    <div class="mt-14 bg-white p-6 sm:p-8 rounded-3xl border border-sage-200 shadow-md">
+    <div class="mt-12 bg-white p-6 sm:p-8 rounded-3xl border border-sage-200 shadow-md">
       <div class="text-center text-xs font-bold text-slate-500 uppercase tracking-wider mb-6">
         Naungan Resmi Kementerian & Program Pemerintah:
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-90">
-        <img src="/logo-kemenag.png" alt="Logo Kemenag Ikhlas Beramal" class="h-16 sm:h-20 object-contain hover:scale-105 transition-transform" />
-        <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen Tut Wuri Handayani" class="h-14 sm:h-16 object-contain hover:scale-105 transition-transform" />
-        <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu Untuk Semua" class="h-12 sm:h-14 object-contain hover:scale-105 transition-transform" />
-        <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-12 sm:h-14 object-contain hover:scale-105 transition-transform" />
-        <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bisa Hebat Bermutu" class="h-12 sm:h-14 object-contain hover:scale-105 transition-transform" />
+      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 opacity-90">
+        <img src="/logo-kemenag.png" alt="Logo Kemenag Ikhlas Beramal" loading="lazy" decoding="async" class="h-12 sm:h-16 object-contain hover:scale-105 transition-transform" />
+        <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen Tut Wuri Handayani" loading="lazy" decoding="async" class="h-10 sm:h-14 object-contain hover:scale-105 transition-transform" />
+        <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu Untuk Semua" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
+        <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
+        <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bisa Hebat Bermutu" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
       </div>
     </div>
 
@@ -117,7 +138,7 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
     <div class="mt-8 bg-emerald-950 text-white p-6 sm:p-8 rounded-3xl border border-gold-400/40 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="space-y-1 text-center sm:text-left">
         <h4 class="text-base font-bold text-gold-300 font-serif">Unit Pendidikan Non-Formal & Diniyah</h4>
-        <div class="flex flex-wrap gap-2 pt-1">
+        <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
           {LEMBAGA_NON_FORMAL.map(item => (
             <span class="px-3 py-1 bg-emerald-900 text-emerald-200 text-xs font-semibold rounded-lg border border-emerald-700">
               ✓ {item}
@@ -127,7 +148,7 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
       </div>
       <a
         href="/daftar"
-        class="bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-2xl transition-all whitespace-nowrap shadow-md"
+        class="bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-2xl transition-all whitespace-nowrap shadow-md hover:-translate-y-0.5"
       >
         Daftar Siswa Baru Now
       </a>
