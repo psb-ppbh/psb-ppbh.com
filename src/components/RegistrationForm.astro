@@ -2,7 +2,7 @@
 import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
 ---
 
-<section id="daftar" class="py-20 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-white relative overflow-hidden">
+<section id="daftar" class="py-20 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-white relative overflow-hidden no-print">
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
@@ -197,7 +197,7 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
         </div>
 
         <!-- Digital Pass Card Target for Printing -->
-        <div id="card-digital-pass" class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-2xl p-6 shadow-2xl relative overflow-hidden max-w-lg mx-auto space-y-4">
+        <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-2xl p-6 shadow-2xl relative overflow-hidden max-w-lg mx-auto space-y-4">
           <div class="flex items-center justify-between border-b border-emerald-800 pb-3">
             <div class="flex items-center gap-3">
               <img src={YAYASAN_INFO.logoUrl} alt="Logo PPBH" class="w-10 h-10 object-contain" />
@@ -248,7 +248,7 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
           </a>
           <button
             onclick="window.print()"
-            class="w-full sm:w-auto bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all text-center shadow-lg"
+            class="w-full sm:w-auto bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all text-center shadow-lg cursor-pointer"
           >
             🖨️ Cetak / Simpan Kartu PDF
           </button>
