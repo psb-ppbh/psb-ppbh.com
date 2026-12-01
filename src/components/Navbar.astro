@@ -2,8 +2,10 @@
 import { YAYASAN_INFO } from '../data/psbData';
 ---
 
-<!-- Sticky Header -->
-<header class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md border-b border-emerald-800 text-white shadow-lg">
+<!-- Sticky Header Container (Includes Header, Running Text & Transparent Ministry Logos) -->
+<header class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md border-b border-emerald-800 text-white shadow-xl">
+
+  <!-- Main Brand Bar -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
 
@@ -67,43 +69,64 @@ import { YAYASAN_INFO } from '../data/psbData';
     <a href="/#forum" class="block text-emerald-100 hover:text-gold-300 py-2">Forum Diskusi Q&A</a>
     <button type="button" class="open-reg-modal-btn w-full bg-gold-400 text-emerald-950 text-center font-bold py-3 rounded-xl mt-4 cursor-pointer">Daftar PSB 2027/2028 Sekarang</button>
   </div>
-</header>
 
-<!-- Running Text Marquee Banner (Right Below Header) -->
-<div class="bg-emerald-950 border-b border-gold-400/40 text-white text-xs py-2 px-4 overflow-hidden flex items-center gap-3">
-  <div class="px-2.5 py-0.5 bg-gold-400 text-emerald-950 font-extrabold rounded-md text-[10px] uppercase tracking-wider whitespace-nowrap shrink-0 shadow">
-    📢 PESAN PANITIA
-  </div>
-  <div class="overflow-hidden whitespace-nowrap w-full">
-    <div class="inline-block animate-marquee font-medium text-emerald-100">
-      Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi.
+  <!-- Continuous Running Text Marquee Banner (Pinned Inside Header) -->
+  <div class="bg-emerald-950 border-t border-b border-gold-400/40 text-white text-xs py-1.5 px-4 overflow-hidden flex items-center gap-3">
+    <div class="px-2.5 py-0.5 bg-gold-400 text-emerald-950 font-extrabold rounded-md text-[10px] uppercase tracking-wider whitespace-nowrap shrink-0 shadow">
+      📢 PESAN PANITIA
+    </div>
+    <div class="overflow-hidden whitespace-nowrap w-full">
+      <div class="inline-block animate-marquee-seamless font-medium text-emerald-100">
+        Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi.
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Official Education Ministry Badges Banner (Top Page Right Below Header) -->
-<div class="bg-white py-3 px-4 border-b border-sage-200 shadow-sm overflow-x-auto no-scrollbar">
-  <div class="max-w-7xl mx-auto flex items-center justify-center gap-6 sm:gap-10 min-w-max">
-    <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest hidden md:inline-block">Naungan Resmi:</span>
-    <img src="/logo-kemenag.webp" alt="Logo Kemenag Ikhlas Beramal" loading="lazy" decoding="async" class="h-8 sm:h-10 object-contain" />
-    <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen Tut Wuri Handayani" loading="lazy" decoding="async" class="h-7 sm:h-9 object-contain" />
-    <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu Untuk Semua" loading="lazy" decoding="async" class="h-7 sm:h-9 object-contain" />
-    <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" loading="lazy" decoding="async" class="h-7 sm:h-9 object-contain" />
-    <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bisa Hebat Bermutu" loading="lazy" decoding="async" class="h-7 sm:h-9 object-contain" />
+  <!-- Transparent Ministry Badges Banner (Fits 100% On Mobile Screen Without Horizontal Scroll) -->
+  <div class="bg-emerald-950/80 backdrop-blur-md py-2 px-3 border-b border-emerald-800/80">
+    <div class="max-w-7xl mx-auto flex items-center justify-around sm:justify-center gap-2 sm:gap-8">
+
+      <!-- Kemenag -->
+      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+        <img src="/logo-kemenag.webp" alt="Logo Kemenag" class="h-6 sm:h-9 object-contain" />
+      </div>
+
+      <!-- Kemendikdasmen -->
+      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+        <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen" class="h-5 sm:h-8 object-contain" />
+      </div>
+
+      <!-- Pendidikan Bermutu -->
+      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+        <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu" class="h-5 sm:h-8 object-contain" />
+      </div>
+
+      <!-- RAMAH -->
+      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+        <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-5 sm:h-8 object-contain" />
+      </div>
+
+      <!-- SMK Bermutu -->
+      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+        <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bermutu" class="h-5 sm:h-8 object-contain" />
+      </div>
+
+    </div>
   </div>
-</div>
+
+</header>
 
 <style>
-  @keyframes marquee {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
+  @keyframes marquee-seamless {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
   }
-  .animate-marquee {
+  .animate-marquee-seamless {
     display: inline-block;
-    padding-left: 100%;
-    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+    animation: marquee-seamless 35s linear infinite;
   }
-  .animate-marquee:hover {
+  .animate-marquee-seamless:hover {
     animation-play-state: paused;
   }
 </style>
