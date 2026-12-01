@@ -11,7 +11,7 @@ export interface LembagaFormal {
 export interface KomplekAsrama {
   id: number;
   nama: string;
-  kategori: 'Putra' | 'Putri' | 'Putra & Putri';
+  kategori: 'Putra' | 'Putri';
   kriteriaJenjang: string;
 }
 
@@ -109,19 +109,19 @@ export const LEMBAGA_NON_FORMAL = [
 
 export const KOMPLEK_ASRAMA: KomplekAsrama[] = [
   { id: 1, nama: 'Asrama Al Ghozali', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 2, nama: 'Asrama As Shomadiyah', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 2, nama: 'Asrama As Shomadiyah', kategori: 'Putri', kriteriaJenjang: 'Jenjang MTs ke atas' },
   { id: 3, nama: 'Asrama As Syifaiyah', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
   { id: 4, nama: 'Asrama Ahlul Quro\'', kategori: 'Putri', kriteriaJenjang: 'Jenjang MI sampai jenjang atas' },
   { id: 5, nama: 'Asrama Al Khodijah', kategori: 'Putri', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 6, nama: 'Asrama Arruhamaiyah', kategori: 'Putri', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 7, nama: 'Asrama Al Mathlabi', kategori: 'Putri', kriteriaJenjang: 'Jenjang MI ke atas' },
-  { id: 8, nama: 'Asrama Baitul Qur\'an', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 9, nama: 'Asrama Darul Qur\'an', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 10, nama: 'Asrama Al Qurthuby', kategori: 'Putra & Putri', kriteriaJenjang: 'Jenjang MI ke atas' },
-  { id: 11, nama: 'Asrama Darus Salam', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 12, nama: 'Asrama Hidayatus Sibyan', kategori: 'Putra', kriteriaJenjang: 'Khusus Asrama Anak-anak (Hanya MI)' },
-  { id: 13, nama: 'Asrama Raudhatul Hikmah', kategori: 'Putri', kriteriaJenjang: 'Jenjang MTs ke atas' },
-  { id: 14, nama: 'Asrama Al Barokah', kategori: 'Putra & Putri', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 6, nama: 'Asrama Ar Ruhamaiyah Putra', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 7, nama: 'Asrama Ar Ruhamaiyah Putri', kategori: 'Putri', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 8, nama: 'Asrama Al Mathlabi', kategori: 'Putri', kriteriaJenjang: 'Jenjang MI ke atas' },
+  { id: 9, nama: 'Asrama Baitul Qur\'an', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 10, nama: 'Asrama Darul Qur\'an', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 11, nama: 'Asrama Al Qurthuby Putra', kategori: 'Putra', kriteriaJenjang: 'Jenjang MI ke atas' },
+  { id: 12, nama: 'Asrama Al Qurthuby Putri', kategori: 'Putri', kriteriaJenjang: 'Jenjang MI ke atas' },
+  { id: 13, nama: 'Asrama Darus Salam', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
+  { id: 14, nama: 'Asrama Hidayatus Sibyan', kategori: 'Putra', kriteriaJenjang: 'Khusus Asrama Anak-anak Putra (Hanya MI)' },
 ];
 
 export const KEGIATAN_SANTRI = [
