@@ -1,5 +1,48 @@
 ---
 import { YAYASAN_INFO } from '../data/psbData';
+
+export const HERO_SLIDES = [
+  {
+    gambar: '/Gedung-smk.webp',
+    judul: 'Gedung Utama SMK Bidayatul Hidayah',
+    sub: 'Fasilitas Praktikum & Lab DKV Modern'
+  },
+  {
+    gambar: '/Gedung-MTS.webp',
+    judul: 'Gedung MTs Salafiyah Bidayatul Hidayah',
+    sub: 'Gedung Pembelajaran Terpadu MTs'
+  },
+  {
+    gambar: '/Gedumg-MA-pagi.webp',
+    judul: 'Gedung MA Bidayatul Hidayah',
+    sub: 'Suasana Pagi Kampus Madrasah Aliyah'
+  },
+  {
+    gambar: '/Kantor-PSB-YPPBH.webp',
+    judul: 'Kantor Layanan Utama PSB-YPPBH',
+    sub: 'Pusat Informasi & Verifikasi Pendaftaran'
+  },
+  {
+    gambar: '/kantor-smk.webp',
+    judul: 'Kantor Pelayanan SMK Bidayatul Hidayah',
+    sub: 'Ruang Administrasi & Layanan Siswa'
+  },
+  {
+    gambar: "/landscape-komplek-lembga-ditengah2-kampung-Qur'an.webp",
+    judul: 'Kampus YPPBH di Kampung Qur\'an',
+    sub: 'Lingkungan Asri & Nyaman Mojogeneng'
+  },
+  {
+    gambar: '/peresmian-smk.webp',
+    judul: 'Dokumentasi Peresmian SMK',
+    sub: 'Momen Bersejarah Peresmian SMK Bidayatul Hidayah'
+  },
+  {
+    gambar: '/foto-kegiatan.webp',
+    judul: 'Kegiatan Pembinaan Siswa Baru',
+    sub: 'Membina Generasi Salafiyah & Kreatif'
+  }
+];
 ---
 
 <section class="relative overflow-hidden bg-emerald-950 text-white pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
@@ -7,7 +50,7 @@ import { YAYASAN_INFO } from '../data/psbData';
   <!-- Cinematic Photo Background with Soft Gradient Layer -->
   <div class="absolute inset-0 z-0">
     <img
-      src={YAYASAN_INFO.fotoKegiatanUrl}
+      src="/foto-kegiatan.webp"
       alt="Latar Belakang Pesantren Bidayatul Hidayah"
       loading="lazy"
       decoding="async"
@@ -83,7 +126,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
       </div>
 
-      <!-- Real Photo Card & Official Emblem Frame -->
+      <!-- Real Photo Card Frame with Interactive Swipe Photo Slider (Gambar 2 Slider) -->
       <div class="lg:col-span-5 flex justify-center">
         <div class="relative w-full max-w-md">
 
@@ -102,21 +145,66 @@ import { YAYASAN_INFO } from '../data/psbData';
               </div>
             </div>
 
-            <!-- Real Photo Highlight -->
-            <div class="relative w-full h-44 sm:h-52 rounded-2xl overflow-hidden border border-emerald-700 shadow-md group">
-              <img
-                src={YAYASAN_INFO.fotoKegiatanUrl}
-                alt="Kegiatan Santri YPPBH"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-transparent to-transparent flex items-end p-3.5">
-                <div class="text-left text-xs font-bold text-white">
-                  <span class="text-gold-300 font-mono text-[10px]">TAHUN AJARAN {YAYASAN_INFO.tahunAjaran}</span>
-                  <div>Membina Generasi Salafiyah & Kreatif</div>
+            <!-- INTERACTIVE SWIPE PHOTO SLIDER BOX (GAMBAR 2 SLIDER) -->
+            <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border border-emerald-700 shadow-md group bg-emerald-950" id="hero-slider-box">
+
+              <!-- Active Slide Image with Click-to-Enlarge Trigger -->
+              <button
+                type="button"
+                id="hero-slide-clickable"
+                class="w-full h-full block text-left relative focus:outline-none cursor-pointer"
+                title="Klik untuk memperbesar gambar"
+              >
+                <img
+                  id="hero-slide-img"
+                  src={HERO_SLIDES[0].gambar}
+                  alt={HERO_SLIDES[0].judul}
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-opacity duration-500"
+                />
+
+                <!-- Slide Caption Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/20 to-transparent flex items-end p-3.5">
+                  <div class="text-left text-xs font-bold text-white space-y-0.5">
+                    <span class="text-gold-300 font-mono text-[10px] block" id="hero-slide-sub">{HERO_SLIDES[0].sub}</span>
+                    <div id="hero-slide-title" class="leading-snug">{HERO_SLIDES[0].judul}</div>
+                  </div>
                 </div>
+
+                <!-- Enlarge Hint Icon -->
+                <div class="absolute top-2 right-2 bg-black/60 backdrop-blur-md text-gold-300 text-[10px] font-bold px-2 py-1 rounded-lg border border-gold-400/40 opacity-80 group-hover:opacity-100 transition-opacity">
+                  🔍 Perbesar
+                </div>
+              </button>
+
+              <!-- Previous Arrow Button -->
+              <button
+                type="button"
+                id="hero-slider-prev"
+                class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-gold-400 hover:text-emerald-950 text-white font-bold flex items-center justify-center border border-gold-400/40 shadow-lg transition-all focus:outline-none"
+                aria-label="Foto Sebelumnya"
+              >
+                ◀
+              </button>
+
+              <!-- Next Arrow Button -->
+              <button
+                type="button"
+                id="hero-slider-next"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-gold-400 hover:text-emerald-950 text-white font-bold flex items-center justify-center border border-gold-400/40 shadow-lg transition-all focus:outline-none"
+                aria-label="Foto Selanjutnya"
+              >
+                ▶
+              </button>
+
+              <!-- Dots Indicators -->
+              <div class="absolute bottom-2 right-3 flex items-center gap-1 z-10" id="hero-slider-dots">
+                {HERO_SLIDES.map((_, idx) => (
+                  <span class={`w-2 h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-gold-400 w-4' : 'bg-white/50'}`} data-idx={idx}></span>
+                ))}
               </div>
+
             </div>
 
             <!-- Quick Stat Row -->
@@ -169,15 +257,156 @@ import { YAYASAN_INFO } from '../data/psbData';
   </div>
 </div>
 
+<!-- Full-Screen Lightbox Modal for Hero Photo Slider -->
+<div id="hero-lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+  <div class="relative max-w-4xl w-full bg-emerald-950 border-2 border-gold-400 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+    <button id="close-hero-lightbox" class="absolute top-4 right-4 text-white text-lg font-bold w-10 h-10 bg-emerald-900 rounded-full flex items-center justify-center border border-gold-400 hover:bg-emerald-800 transition-colors">
+      ✕
+    </button>
+    <div class="relative max-h-[75vh] overflow-hidden rounded-2xl border border-emerald-800 bg-black/50 p-2 flex items-center justify-center">
+      <img id="hero-lb-img" src="" alt="Foto Fullscreen" class="max-h-[70vh] mx-auto object-contain rounded-xl" />
+
+      <!-- Lightbox Prev / Next Buttons -->
+      <button id="hero-lb-prev" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/70 border border-gold-400 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold-400 hover:text-emerald-950 transition-colors">
+        ◀
+      </button>
+      <button id="hero-lb-next" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/70 border border-gold-400 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold-400 hover:text-emerald-950 transition-colors">
+        ▶
+      </button>
+    </div>
+    <div class="space-y-0.5">
+      <div id="hero-lb-title" class="text-base font-extrabold text-gold-300 font-serif">Foto Galeri YPPBH</div>
+      <div id="hero-lb-sub" class="text-xs text-emerald-200">Mojogeneng, Jatirejo, Mojokerto</div>
+    </div>
+  </div>
+</div>
+
 <script>
+  import { HERO_SLIDES } from './Hero.astro';
+
+  let currentIdx = 0;
+  const slideImg = document.getElementById('hero-slide-img') as HTMLImageElement;
+  const slideTitle = document.getElementById('hero-slide-title');
+  const slideSub = document.getElementById('hero-slide-sub');
+  const prevBtn = document.getElementById('hero-slider-prev');
+  const nextBtn = document.getElementById('hero-slider-next');
+  const clickableBtn = document.getElementById('hero-slide-clickable');
+  const sliderBox = document.getElementById('hero-slider-box');
+
+  const dots = document.querySelectorAll('#hero-slider-dots span');
+
+  const updateSlide = (idx: number) => {
+    currentIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const slide = HERO_SLIDES[currentIdx];
+
+    if (slideImg) {
+      slideImg.style.opacity = '0.3';
+      setTimeout(() => {
+        slideImg.src = slide.gambar;
+        slideImg.alt = slide.judul;
+        slideImg.style.opacity = '1';
+      }, 150);
+    }
+    if (slideTitle) slideTitle.innerText = slide.judul;
+    if (slideSub) slideSub.innerText = slide.sub;
+
+    dots.forEach((dot, i) => {
+      if (i === currentIdx) {
+        dot.className = 'w-4 h-2 bg-gold-400 rounded-full transition-all cursor-pointer';
+      } else {
+        dot.className = 'w-2 h-2 bg-white/50 rounded-full transition-all cursor-pointer';
+      }
+    });
+  };
+
+  prevBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateSlide(currentIdx - 1);
+  });
+
+  nextBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateSlide(currentIdx + 1);
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = parseInt(dot.getAttribute('data-idx') || '0', 10);
+      updateSlide(idx);
+    });
+  });
+
+  // Touch Swipe Support for Mobile
+  let startX = 0;
+  sliderBox?.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  sliderBox?.addEventListener('touchend', (e) => {
+    const endX = e.changedTouches[0].clientX;
+    const diffX = startX - endX;
+    if (Math.abs(diffX) > 40) {
+      if (diffX > 0) updateSlide(currentIdx + 1);
+      else updateSlide(currentIdx - 1);
+    }
+  }, { passive: true });
+
+  // Auto-Slide Timer (every 4.5 seconds)
+  let autoSlideTimer = setInterval(() => {
+    updateSlide(currentIdx + 1);
+  }, 4500);
+
+  sliderBox?.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+  sliderBox?.addEventListener('mouseleave', () => {
+    autoSlideTimer = setInterval(() => updateSlide(currentIdx + 1), 4500);
+  });
+
+  // Fullscreen Lightbox Modal
+  const lbModal = document.getElementById('hero-lightbox-modal');
+  const lbImg = document.getElementById('hero-lb-img') as HTMLImageElement;
+  const lbTitle = document.getElementById('hero-lb-title');
+  const lbSub = document.getElementById('hero-lb-sub');
+  const lbClose = document.getElementById('close-hero-lightbox');
+  const lbPrev = document.getElementById('hero-lb-prev');
+  const lbNext = document.getElementById('hero-lb-next');
+
+  let lbIdx = 0;
+
+  const updateLb = (idx: number) => {
+    lbIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const item = HERO_SLIDES[lbIdx];
+    if (lbImg) lbImg.src = item.gambar;
+    if (lbTitle) lbTitle.innerText = item.judul;
+    if (lbSub) lbSub.innerText = item.sub;
+  };
+
+  clickableBtn?.addEventListener('click', () => {
+    lbIdx = currentIdx;
+    updateLb(lbIdx);
+    if (lbModal) {
+      lbModal.classList.remove('hidden');
+      lbModal.classList.add('flex');
+    }
+  });
+
+  lbClose?.addEventListener('click', () => {
+    if (lbModal) {
+      lbModal.classList.remove('flex');
+      lbModal.classList.add('hidden');
+    }
+  });
+
+  lbPrev?.addEventListener('click', () => updateLb(lbIdx - 1));
+  lbNext?.addEventListener('click', () => updateLb(lbIdx + 1));
+
+  // Promo Popup Modal Close Handler
   const promoPopup = document.getElementById('promo-popup');
   const closeBtn = document.getElementById('close-promo-popup');
   const openModalBtns = document.querySelectorAll('.open-reg-modal-btn');
 
   const hidePromo = () => {
-    if (promoPopup) {
-      promoPopup.classList.add('hidden');
-    }
+    if (promoPopup) promoPopup.classList.add('hidden');
   };
 
   closeBtn?.addEventListener('click', hidePromo);
