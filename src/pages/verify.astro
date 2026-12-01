@@ -19,10 +19,10 @@ import { YAYASAN_INFO } from '../data/psbData';
 
       <!-- Result Banner -->
       <div class="space-y-2">
-        <div class="w-16 h-16 rounded-full bg-emerald-900 text-gold-300 flex items-center justify-center text-3xl font-bold mx-auto shadow-lg">
+        <div class="w-16 h-16 rounded-full bg-emerald-900 text-gold-300 flex items-center justify-center text-3xl font-bold mx-auto shadow-lg" id="verify-icon">
           ✓
         </div>
-        <h1 class="text-2xl font-extrabold font-serif text-emerald-950">KARTU TERVERIFIKASI RESMI</h1>
+        <h1 class="text-2xl font-extrabold font-serif text-emerald-950" id="verify-title">KARTU TERVERIFIKASI RESMI</h1>
         <p class="text-xs text-slate-500">Pendaftaran Terdata di Server Master YPPBH Mojogeneng</p>
       </div>
 
@@ -48,17 +48,24 @@ import { YAYASAN_INFO } from '../data/psbData';
           </div>
           <div>
             <span class="text-emerald-400 block text-[10px] uppercase font-bold">SEKOLAH / LEMBAGA FORMAL:</span>
-            <span class="font-bold text-gold-300" id="verify-lembaga">Memuat Data...</span>
+            <span class="font-bold text-gold-300 text-sm" id="verify-lembaga">Memuat Data...</span>
           </div>
           <div>
             <span class="text-emerald-400 block text-[10px] uppercase font-bold">NO. WHATSAPP WALI:</span>
             <span class="font-bold text-white font-mono" id="verify-wa">-</span>
           </div>
-          <div class="flex justify-between items-center pt-2 border-t border-emerald-800">
-            <span class="text-emerald-300 text-[10px]">STATUS VERIFIKASI:</span>
-            <span class="px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[10px] rounded-lg uppercase">
-              TERDATA RESMI
-            </span>
+
+          <!-- Dynamic Payment Status Row -->
+          <div class="pt-3 border-t border-emerald-800 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-emerald-300 text-[10px] uppercase font-bold">STATUS BIAYA PENDAFTARAN:</span>
+              <span id="verify-payment-badge" class="px-3 py-1 bg-amber-500/20 text-gold-300 border border-gold-400 font-extrabold text-[10px] rounded-lg uppercase">
+                BELUM DIBAYAR (Rp 200.000)
+              </span>
+            </div>
+            <p id="verify-payment-note" class="text-[10px] text-emerald-200 leading-snug">
+              ℹ️ Tunjukkan kartu ini atau lakukan pembayaran biaya pendaftaran Rp 200.000 saat pelaksanaan tes seleksi/verifikasi di kampus YPPBH.
+            </p>
           </div>
         </div>
       </div>
@@ -88,6 +95,8 @@ import { YAYASAN_INFO } from '../data/psbData';
     try {
       const altId = pendaftarId.replace('YPPBH', 'PPBH');
 
+      let studentData: any = null;
+
       // 1. Try Supabase
       const { data } = await supabase
         .from('pendaftaran')
@@ -96,29 +105,62 @@ import { YAYASAN_INFO } from '../data/psbData';
         .maybeSingle();
 
       if (data) {
-        (document.getElementById('verify-nama') as HTMLElement).innerText = data.nama_lengkap || 'Siswa Baru Terdaftar';
-        (document.getElementById('verify-lembaga') as HTMLElement).innerText = data.lembaga_pilihan || 'Sekolah Formal YPPBH';
-        (document.getElementById('verify-wa') as HTMLElement).innerText = data.nomor_wa || '-';
-        return;
-      }
-
-      // 2. Try LocalStorage
-      const localData = localStorage.getItem('yppbh_registrations');
-      if (localData) {
-        const list = JSON.parse(localData);
-        const item = list.find((r: any) => r.id === pendaftarId || r.id === altId);
-        if (item) {
-          (document.getElementById('verify-nama') as HTMLElement).innerText = item.namaLengkap || 'Siswa Baru Terdaftar';
-          (document.getElementById('verify-lembaga') as HTMLElement).innerText = item.lembagaPilihan || 'Sekolah Formal YPPBH';
-          (document.getElementById('verify-wa') as HTMLElement).innerText = item.nomorWa || '-';
-          return;
+        studentData = {
+          nama: data.nama_lengkap,
+          lembaga: data.lembaga_pilihan,
+          wa: data.nomor_wa,
+          statusBayar: data.status_pembayaran || 'Belum Lunas'
+        };
+      } else {
+        // 2. Try LocalStorage
+        const localData = localStorage.getItem('yppbh_registrations');
+        if (localData) {
+          const list = JSON.parse(localData);
+          const item = list.find((r: any) => r.id === pendaftarId || r.id === altId);
+          if (item) {
+            studentData = {
+              nama: item.namaLengkap,
+              lembaga: item.lembagaPilihan,
+              wa: item.nomorWa,
+              statusBayar: item.statusPembayaran || 'Belum Lunas'
+            };
+          }
         }
       }
 
-      // 3. Fallback display with clear ID match notice
-      (document.getElementById('verify-nama') as HTMLElement).innerText = 'Siswa Baru Terdaftar';
-      (document.getElementById('verify-lembaga') as HTMLElement).innerText = 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-      (document.getElementById('verify-wa') as HTMLElement).innerText = '-';
+      if (studentData) {
+        (document.getElementById('verify-nama') as HTMLElement).innerText = studentData.nama || 'Siswa Baru Terdaftar';
+        (document.getElementById('verify-lembaga') as HTMLElement).innerText = studentData.lembaga || 'Sekolah Formal YPPBH';
+        (document.getElementById('verify-wa') as HTMLElement).innerText = studentData.wa || '-';
+
+        const isLunas = studentData.statusBayar === 'Lunas' || studentData.statusBayar === 'Sudah Bayar';
+        const badge = document.getElementById('verify-payment-badge');
+        const note = document.getElementById('verify-payment-note');
+
+        if (isLunas) {
+          if (badge) {
+            badge.className = 'px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[10px] rounded-lg uppercase shadow';
+            badge.innerText = '✅ LUNAS / TERVERIFIKASI PANITIA';
+          }
+          if (note) {
+            note.className = 'text-[10px] text-gold-300 font-semibold leading-snug';
+            note.innerText = '🎉 Biaya pendaftaran Rp 200.000 telah LUNAS terverifikasi oleh panitia. Selamat mengikuti tes seleksi!';
+          }
+        } else {
+          if (badge) {
+            badge.className = 'px-3 py-1 bg-amber-500/20 text-gold-300 border border-gold-400 font-extrabold text-[10px] rounded-lg uppercase';
+            badge.innerText = 'BELUM DIBAYAR (Rp 200.000)';
+          }
+          if (note) {
+            note.className = 'text-[10px] text-emerald-200 leading-snug';
+            note.innerText = 'ℹ️ Tunjukkan kartu ini atau lakukan pembayaran biaya pendaftaran Rp 200.000 saat pelaksanaan tes seleksi/verifikasi di kampus YPPBH.';
+          }
+        }
+      } else {
+        (document.getElementById('verify-nama') as HTMLElement).innerText = 'Siswa Baru Terdaftar';
+        (document.getElementById('verify-lembaga') as HTMLElement).innerText = 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
+        (document.getElementById('verify-wa') as HTMLElement).innerText = '-';
+      }
 
     } catch (e) {
       (document.getElementById('verify-nama') as HTMLElement).innerText = 'Siswa Baru Terdaftar';

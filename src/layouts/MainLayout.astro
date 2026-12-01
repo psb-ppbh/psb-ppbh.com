@@ -74,26 +74,57 @@ const {
     <link rel="apple-touch-icon" href="/logo-ppbh.png" />
     <meta name="theme-color" content="#1B4D3E" />
 
+    <!-- Strict 1-Page PDF Print CSS -->
     <style is:global>
       @media print {
-        header, footer, nav, #hero, #profil, #lembaga, #komplek, #syarat, #forum, button, .fixed, .no-print, #global-reg-modal > div > *:not(#m-modal-step-result) {
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+        html, body {
+          height: 100vh !important;
+          overflow: hidden !important;
+          background: #ffffff !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        body > * {
           display: none !important;
         }
-        body {
-          background: #ffffff !important;
-          color: #000000 !important;
-          padding: 0 !important;
-          margin: 0 !important;
-        }
         #global-reg-modal {
-          position: absolute !important;
+          display: block !important;
+          position: fixed !important;
           inset: 0 !important;
           background: #ffffff !important;
+          padding: 20px !important;
+          margin: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          overflow: hidden !important;
+          z-index: 999999 !important;
+        }
+        #global-reg-modal > div {
+          max-width: 100% !important;
+          margin: 0 auto !important;
           padding: 0 !important;
+          border: none !important;
+          background: #ffffff !important;
+          box-shadow: none !important;
+        }
+        #global-reg-modal > div > *:not(#m-modal-step-result) {
+          display: none !important;
+        }
+        #m-modal-step-result {
           display: block !important;
+        }
+        #m-modal-step-result > *:not(#m-card-digital-pass) {
+          display: none !important;
         }
         #m-card-digital-pass {
           display: block !important;
+          margin: 10px auto !important;
+          width: 100% !important;
+          max-width: 520px !important;
           border: 2px solid #000000 !important;
           background: #ffffff !important;
           color: #000000 !important;
@@ -270,7 +301,7 @@ const {
               </div>
               <div>
                 <span class="text-emerald-400 block text-[10px]">NO. WHATSAPP WALI:</span>
-                <span class="font-bold text-white" id="m-card-wa">-</span>
+                <span class="font-bold text-white font-mono" id="m-card-wa">-</span>
               </div>
               <div class="col-span-2">
                 <span class="text-emerald-400 block text-[10px]">LEMBAGA SEKOLAH FORMAL:</span>
