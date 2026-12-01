@@ -2,7 +2,7 @@
 import { YAYASAN_INFO } from '../data/psbData';
 ---
 
-<!-- Sticky Header Container (Brand Bar & Continuous Running Text Only) -->
+<!-- Sticky Header Container -->
 <header class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md border-b border-emerald-800 text-white shadow-xl">
 
   <!-- Main Brand Bar -->
@@ -84,33 +84,20 @@ import { YAYASAN_INFO } from '../data/psbData';
 
 </header>
 
-<!-- Transparent Blended Ministry Logos (Normal Flow: Scrolls Away naturally when page is scrolled) -->
-<div class="bg-emerald-950 border-b border-emerald-800/60 py-3 px-2">
-  <div class="max-w-7xl mx-auto flex items-center justify-between sm:justify-center gap-1 sm:gap-8 px-1">
+<!-- Left-Aligned White Card Container for Official Ministry Logos (Normal Flow: Scrolls naturally with page) -->
+<div class="bg-emerald-950/40 py-2.5 px-4 border-b border-emerald-800/60">
+  <div class="max-w-7xl mx-auto flex justify-start">
 
-    <!-- Kemenag -->
-    <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)] hover:scale-105 transition-transform">
-      <img src="/logo-kemenag.webp" alt="Logo Kemenag" class="h-6 sm:h-9 object-contain" />
-    </div>
-
-    <!-- Kemendikdasmen -->
-    <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] hover:scale-105 transition-transform">
-      <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen" class="h-5 sm:h-8 object-contain" />
-    </div>
-
-    <!-- Pendidikan Bermutu -->
-    <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] hover:scale-105 transition-transform">
-      <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu" class="h-5 sm:h-8 object-contain" />
-    </div>
-
-    <!-- RAMAH -->
-    <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] hover:scale-105 transition-transform">
-      <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-5 sm:h-8 object-contain" />
-    </div>
-
-    <!-- SMK Bermutu -->
-    <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)] hover:scale-105 transition-transform">
-      <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bermutu" class="h-5 sm:h-8 object-contain" />
+    <!-- White Card Box (Left-Aligned, Elegant, Gold Bordered) -->
+    <div class="bg-white/95 border-2 border-gold-400/90 rounded-2xl px-3 sm:px-5 py-2 shadow-lg flex items-center justify-between sm:justify-start gap-2.5 sm:gap-6 max-w-full overflow-x-auto no-scrollbar">
+      <span class="text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider hidden md:inline-block border-r border-slate-200 pr-3">
+        Naungan Resmi:
+      </span>
+      <img src="/logo-kemenag.webp" alt="Logo Kemenag" class="h-6 sm:h-8 object-contain shrink-0" />
+      <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen" class="h-5 sm:h-7 object-contain shrink-0" />
+      <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu" class="h-5 sm:h-7 object-contain shrink-0" />
+      <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-5 sm:h-7 object-contain shrink-0" />
+      <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bermutu" class="h-5 sm:h-7 object-contain shrink-0" />
     </div>
 
   </div>
