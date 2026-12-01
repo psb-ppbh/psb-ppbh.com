@@ -1,0 +1,28 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import RegistrationForm from '../components/RegistrationForm.astro';
+import SyaratDanJadwal from '../components/SyaratDanJadwal.astro';
+import { YAYASAN_INFO } from '../data/psbData';
+---
+
+<MainLayout title={`Formulir Pendaftaran Online PSB TP. ${YAYASAN_INFO.tahunAjaran} | ${YAYASAN_INFO.nama}`}>
+
+  <div class="bg-emerald-950 text-white py-12 border-b border-emerald-800 text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="inline-block px-4 py-1.5 bg-gold-500/20 text-gold-300 border border-gold-400/30 rounded-full text-xs font-extrabold uppercase tracking-widest mb-3">
+        Portal Pendaftaran Resmi Siswa Baru
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold font-serif text-white">
+        Formulir Pendaftaran Siswa Baru TP. {YAYASAN_INFO.tahunAjaran}
+      </h1>
+      <p class="text-emerald-200 text-sm sm:text-base mt-2">
+        {YAYASAN_INFO.nama} Mojogeneng - Jatirejo - Mojokerto
+      </p>
+    </div>
+  </div>
+
+  <RegistrationForm />
+
+  <SyaratDanJadwal />
+
+</MainLayout>
