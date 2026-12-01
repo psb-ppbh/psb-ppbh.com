@@ -1,0 +1,144 @@
+---
+export const GALERI_FASILITAS = [
+  {
+    judul: 'Gedung MTs Salafiyah',
+    kategori: 'Sekolah',
+    gambar: '/Gedung-MTS.jpg',
+    deskripsi: 'Gedung pembelajaran terpadu Madrasah Tsanawiyah Salafiyah Mojogeneng.'
+  },
+  {
+    judul: 'Gedung Utama SMK Bidayatul Hidayah',
+    kategori: 'Sekolah',
+    gambar: '/Gedung-smk.jpg',
+    deskripsi: 'Gedung laboratorium dan ruang teori modern SMK Bidayatul Hidayah (DKV).'
+  },
+  {
+    judul: 'Gedung MA Bidayatul Hidayah (Suasana Pagi)',
+    kategori: 'Sekolah',
+    gambar: '/Gedumg-MA-pagi.jpg',
+    deskripsi: 'Suasana pagi hari lingkungan pembelajaran Madrasah Aliyah Bidayatul Hidayah.'
+  },
+  {
+    judul: 'Gedung MA Bidayatul Hidayah (Suasana Sore)',
+    kategori: 'Sekolah',
+    gambar: '/Gedung-MA-sore-hari.jpg',
+    deskripsi: 'Suasana sore hari kampus MA Bidayatul Hidayah Mojogeneng.'
+  },
+  {
+    judul: 'Kantor Layanan Utama PSB-YPPBH',
+    kategori: 'Kantor',
+    gambar: '/Kantor-PSB-YPPBH.jpg',
+    deskripsi: 'Pusat pelayanan pendaftaran online & offline terpadu YPPBH Mojogeneng.'
+  },
+  {
+    judul: 'Kantor Layanan SMK Bidayatul Hidayah',
+    kategori: 'Kantor',
+    gambar: '/kantor-smk.jpg',
+    deskripsi: 'Ruang administrasi & pelayanan pendaftaran khusus SMK Bidayatul Hidayah.'
+  },
+  {
+    judul: 'Landscape Kampus di Kampung Qur\'an',
+    kategori: 'Kampus',
+    gambar: "/landscape-komplek-lembga-ditengah2-kampung-Qur'an.jpg",
+    deskripsi: 'Pemandangan asri komplek pendidikan YPPBH di tengah lingkungan Kampung Qur\'an Mojogeneng.'
+  },
+  {
+    judul: 'Momen Peresmian SMK Bidayatul Hidayah',
+    kategori: 'Kampus',
+    gambar: '/peresmian-smk.jpg',
+    deskripsi: 'Dokumentasi peresmian gedung SMK Bidayatul Hidayah Mojogeneng.'
+  }
+];
+---
+
+<section id="galeri" class="py-16 sm:py-20 bg-cream-50 text-slate-800 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+      <span class="inline-block px-4 py-1.5 bg-emerald-800/10 text-emerald-800 rounded-full text-xs font-extrabold uppercase tracking-widest">
+        Fasilitas & Kampus Pesantren
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
+        Galeri Infrastruktur YPPBH
+      </h2>
+      <p class="text-slate-600 text-xs sm:text-base">
+        Dokumentasi fisik gedung sekolah, kantor layanan pendaftaran, dan lingkungan asri Kampung Qur'an Mojogeneng.
+      </p>
+      <div class="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="mt-8 flex flex-wrap justify-center gap-2" id="galeri-filter-btns">
+      <button data-filter="all" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-emerald-800 text-white shadow-md">Semua Foto (8)</button>
+      <button data-filter="Sekolah" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Gedung Sekolah</button>
+      <button data-filter="Kantor" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Kantor Layanan</button>
+      <button data-filter="Kampus" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Lingkungan Kampus</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galeri-grid">
+      {GALERI_FASILITAS.map((item, idx) => (
+        <div
+          class="galeri-card bg-white rounded-3xl border border-sage-200 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
+          data-kategori={item.kategori}
+        >
+          <div class="relative h-48 overflow-hidden bg-emerald-950">
+            <img
+              src={item.gambar}
+              alt={item.judul}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-950/80 backdrop-blur-md text-gold-300 text-[10px] font-extrabold rounded-lg border border-gold-400/40 uppercase">
+              {item.kategori}
+            </div>
+          </div>
+
+          <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-emerald-950 font-serif leading-snug">
+                {item.judul}
+              </h3>
+              <p class="text-[11px] text-slate-600 leading-relaxed mt-1">
+                {item.deskripsi}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 text-[10px] text-emerald-800 font-semibold flex items-center justify-between">
+              <span>YPPBH Mojogeneng</span>
+              <span class="text-gold-600">Kampus Modern</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const btns = document.querySelectorAll('#galeri-filter-btns button');
+  const cards = document.querySelectorAll('.galeri-card');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => {
+        b.classList.remove('bg-emerald-800', 'text-white', 'shadow-md');
+        b.classList.add('bg-white', 'text-slate-700');
+      });
+      btn.classList.remove('bg-white', 'text-slate-700');
+      btn.classList.add('bg-emerald-800', 'text-white', 'shadow-md');
+
+      const filter = btn.getAttribute('data-filter');
+      cards.forEach(card => {
+        const kat = card.getAttribute('data-kategori');
+        if (filter === 'all' || kat === filter) {
+          (card as HTMLElement).style.display = 'flex';
+        } else {
+          (card as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
