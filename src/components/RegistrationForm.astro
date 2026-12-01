@@ -188,7 +188,7 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
 
       <!-- STEP 3: Digital Registration Card Pass -->
       <div id="form-step-3" class="hidden space-y-6">
-        <div class="text-center space-y-2">
+        <div class="text-center space-y-2 no-print">
           <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gold-400 text-emerald-950 font-bold text-3xl shadow-lg">
             ✓
           </div>
@@ -196,12 +196,15 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
           <p class="text-xs sm:text-sm text-emerald-100">Selamat, pendaftaran Anda di Yayasan Ponpes Bidayatul Hidayah telah tercatat dalam sistem.</p>
         </div>
 
-        <!-- Digital Pass Card -->
-        <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-2xl p-6 shadow-2xl relative overflow-hidden max-w-lg mx-auto space-y-4">
+        <!-- Digital Pass Card Target for Printing -->
+        <div id="card-digital-pass" class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-2xl p-6 shadow-2xl relative overflow-hidden max-w-lg mx-auto space-y-4">
           <div class="flex items-center justify-between border-b border-emerald-800 pb-3">
-            <div>
-              <div class="text-[10px] text-gold-400 font-bold uppercase tracking-widest">KARTU PENDAFTARAN DIGITAL</div>
-              <div class="text-sm font-extrabold text-white">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
+            <div class="flex items-center gap-3">
+              <img src={YAYASAN_INFO.logoUrl} alt="Logo PPBH" class="w-10 h-10 object-contain" />
+              <div>
+                <div class="text-[10px] text-gold-400 font-bold uppercase tracking-widest">KARTU PENDAFTARAN DIGITAL</div>
+                <div class="text-sm font-extrabold text-white">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
+              </div>
             </div>
             <div class="bg-gold-500 text-emerald-950 px-2.5 py-1 rounded-lg font-mono font-bold text-xs" id="card-id">
               YPPBH-2027-001
@@ -228,15 +231,13 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
               <span>YPPBH Mojogeneng, Jatirejo, Mojokerto</span>
               <div class="text-[10px] text-emerald-400">Harap tunjukkan kartu ini saat tes seleksi</div>
             </div>
-            <!-- Simulated QR Code -->
-            <div class="w-12 h-12 bg-white p-1 rounded-lg flex items-center justify-center text-[8px] text-black font-mono font-bold text-center border border-gold-400">
-              [QR VERIFY]
-            </div>
+            <!-- Dynamic Real Scannable QR Code -->
+            <img id="card-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=YPPBH-2027-001" alt="QR Code Pendaftaran" class="w-14 h-14 bg-white p-1 rounded-lg border border-gold-400 shadow shrink-0" />
           </div>
         </div>
 
         <!-- Action Links -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 no-print">
           <a
             id="link-wa-panitia"
             href="#"
@@ -247,7 +248,7 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
           </a>
           <button
             onclick="window.print()"
-            class="w-full sm:w-auto bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all text-center"
+            class="w-full sm:w-auto bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all text-center shadow-lg"
           >
             🖨️ Cetak / Simpan Kartu PDF
           </button>
@@ -327,11 +328,12 @@ import { LEMBAGA_FORMAL, YAYASAN_INFO } from '../data/psbData';
       alamatLengkap: alamat
     });
 
-    // Populate Card
+    // Populate Card & QR Code
     (document.getElementById('card-id') as HTMLElement).innerText = currentLeadId;
     (document.getElementById('card-nama') as HTMLElement).innerText = nama;
     (document.getElementById('card-wa') as HTMLElement).innerText = wa;
     (document.getElementById('card-lembaga') as HTMLElement).innerText = lembaga;
+    (document.getElementById('card-qr') as HTMLImageElement).src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://psb-yppbh.com/verify?id=' + currentLeadId)}`;
 
     // Set WA Link
     const waText = encodeURIComponent(`Assalamu'alaikum Panitia PSB YPPBH, saya telah mendaftar siswa baru online.\n*ID Pendaftaran:* ${currentLeadId}\n*Nama Siswa:* ${nama}\n*Lembaga Sekolah:* ${lembaga}`);

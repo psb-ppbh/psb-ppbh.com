@@ -32,6 +32,7 @@ export interface JadwalSeleksi {
 export const YAYASAN_INFO = {
   nama: "Yayasan Pondok Pesantren Bidayatul Hidayah",
   singkatan: "YPPBH",
+  headerTitle: "PSB-YPPBH",
   domainResmi: "psb-yppbh.com",
   domainAdmin: "dash.psb-yppbh.com",
   pendiri: "KH. Moh. Yahdi Mathlab (Alm)",
@@ -40,6 +41,10 @@ export const YAYASAN_INFO = {
   alamat: "Jl. Pesantren, Mojogeneng, Kec. Jatirejo, Kab. Mojokerto - Kode Pos 61373",
   teleponWA: "081252304644",
   teleponWAFormatted: "0812 5230 4644",
+  teleponWA1: "081252304644",
+  teleponWA1Formatted: "0812 5230 4644",
+  teleponWA2: "081515440717",
+  teleponWA2Formatted: "0815 1544 0717",
   emailResmi: "Psb.ppbh@gmail.com",
   instagram: "@ponpes_bidayatulhidayah",
   instagramUrl: "https://instagram.com/ponpes_bidayatulhidayah",
