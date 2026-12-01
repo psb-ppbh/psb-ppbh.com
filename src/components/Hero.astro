@@ -24,8 +24,8 @@ import { YAYASAN_INFO } from '../data/psbData';
 
         <!-- Official Heritage Badge -->
         <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/90 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-extrabold shadow-lg backdrop-blur-md max-w-full">
-          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
-          <span>Dibuka Pendaftaran Resmi TP. {YAYASAN_INFO.tahunAjaran}</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
+          <span>Pendaftaran Resmi TP. {YAYASAN_INFO.tahunAjaran} Dibuka {YAYASAN_INFO.tglBukaPendaftaran}</span>
         </div>
 
         <!-- Main Headline with Serif Typography -->
@@ -40,16 +40,19 @@ import { YAYASAN_INFO } from '../data/psbData';
           Selamat datang di portal pemasaran dan pendaftaran terpadu <strong class="text-gold-300">{YAYASAN_INFO.nama} Mojogeneng</strong>. Mendidik generasi Rabbani berakhlak mulia sejak tahun 1948 dengan perpaduan kurikulum formal dan khazanah keilmuan salaf.
         </p>
 
-        <!-- Feature Badges -->
-        <div class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
-          <div class="px-3.5 py-1.5 rounded-2xl bg-emerald-900/60 border border-emerald-700/80 text-[11px] sm:text-xs font-semibold text-emerald-100 backdrop-blur-md flex items-center gap-1.5">
-            <span class="text-gold-400 font-bold">✓</span> 5 Lembaga Formal Integrated
+        <!-- High-Converting Feature Badges -->
+        <div class="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
+          <div class="px-4 py-2 rounded-2xl bg-emerald-900/80 border border-gold-400/60 text-xs sm:text-sm font-extrabold text-white backdrop-blur-md flex items-center justify-center lg:justify-start gap-2 shadow-md">
+            <span class="text-gold-400 text-base">🎓</span>
+            <span><strong>Jenjang Sekolah:</strong> RA/TK • MI • MTs • MA • SMK (DKV)</span>
           </div>
-          <div class="px-3.5 py-1.5 rounded-2xl bg-emerald-900/60 border border-emerald-700/80 text-[11px] sm:text-xs font-semibold text-emerald-100 backdrop-blur-md flex items-center gap-1.5">
-            <span class="text-gold-400 font-bold">✓</span> 14 Komplek Asrama Putra & Putri
+          <div class="px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500/20 to-gold-500/20 border border-gold-400/80 text-xs sm:text-sm font-extrabold text-gold-300 backdrop-blur-md flex items-center justify-center lg:justify-start gap-2 shadow-md">
+            <span class="text-gold-400 text-base">⚡</span>
+            <span><strong>Ambil Kuota Pendaftaran - Segera Daftar!</strong></span>
           </div>
-          <div class="px-3.5 py-1.5 rounded-2xl bg-emerald-900/60 border border-emerald-700/80 text-[11px] sm:text-xs font-semibold text-emerald-100 backdrop-blur-md flex items-center gap-1.5">
-            <span class="text-gold-400 font-bold">✓</span> Program Tahfidz & Kitab Salaf
+          <div class="px-4 py-2 rounded-2xl bg-emerald-900/60 border border-emerald-700/80 text-xs sm:text-sm font-semibold text-emerald-100 backdrop-blur-md flex items-center justify-center lg:justify-start gap-2">
+            <span class="text-gold-400 text-base">🏠</span>
+            <span>Fasilitas Bermukim: 14 Komplek Asrama YPPBH</span>
           </div>
         </div>
 

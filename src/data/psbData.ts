@@ -11,7 +11,7 @@ export interface LembagaFormal {
 export interface KomplekAsrama {
   id: number;
   nama: string;
-  kategori: 'Putra' | 'Putri';
+  kategori: 'Putra' | 'Putri' | 'Putra & Putri';
   kriteriaJenjang: string;
 }
 
@@ -94,8 +94,8 @@ export const LEMBAGA_FORMAL: LembagaFormal[] = [
     jenjang: 'SMK',
     nama: 'SMK Bidayatul Hidayah',
     kepalaSekolah: 'Achmad Basyro, S.Pd.',
-    jurusan: ['Teknik Komputer dan Jaringan (TKJ)', 'Desain Komunikasi Visual (DKV)'],
-    deskripsi: 'Sekolah Menengah Kejuruan berwawasan teknologi modern dan kewirausahaan bernuansa pesantren.',
+    jurusan: ['Desain Komunikasi Visual (DKV)'],
+    deskripsi: 'Sekolah Menengah Kejuruan berwawasan teknologi Desain Komunikasi Visual (DKV), multimedia modern, dan kewirausahaan bernuansa pesantren.',
     logoType: 'kemendikbud',
   },
 ];
