@@ -2,7 +2,7 @@
 import { YAYASAN_INFO } from '../data/psbData';
 ---
 
-<!-- Sticky Header Container (Includes Header, Running Text & Transparent Ministry Logos) -->
+<!-- Sticky Header Container (Includes Header, Running Text & Transparent Blended Ministry Logos) -->
 <header class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md border-b border-emerald-800 text-white shadow-xl">
 
   <!-- Main Brand Bar -->
@@ -70,7 +70,7 @@ import { YAYASAN_INFO } from '../data/psbData';
     <button type="button" class="open-reg-modal-btn w-full bg-gold-400 text-emerald-950 text-center font-bold py-3 rounded-xl mt-4 cursor-pointer">Daftar PSB 2027/2028 Sekarang</button>
   </div>
 
-  <!-- Continuous Running Text Marquee Banner (Pinned Inside Header) -->
+  <!-- Continuous Slow Running Text Marquee Banner (Pinned Inside Header) -->
   <div class="bg-emerald-950 border-t border-b border-gold-400/40 text-white text-xs py-1.5 px-4 overflow-hidden flex items-center gap-3">
     <div class="px-2.5 py-0.5 bg-gold-400 text-emerald-950 font-extrabold rounded-md text-[10px] uppercase tracking-wider whitespace-nowrap shrink-0 shadow">
       📢 PESAN PANITIA
@@ -82,32 +82,32 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
-  <!-- Transparent Ministry Badges Banner (Fits 100% On Mobile Screen Without Horizontal Scroll) -->
-  <div class="bg-emerald-950/80 backdrop-blur-md py-2 px-3 border-b border-emerald-800/80">
-    <div class="max-w-7xl mx-auto flex items-center justify-around sm:justify-center gap-2 sm:gap-8">
+  <!-- Transparent Blended Ministry Logos (Fits 100% On Mobile Screen Without Horizontal Scroll) -->
+  <div class="bg-emerald-950/60 backdrop-blur-md py-2 px-2 border-b border-emerald-800/50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between sm:justify-center gap-1 sm:gap-8 px-1">
 
       <!-- Kemenag -->
-      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+      <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)] hover:scale-105 transition-transform">
         <img src="/logo-kemenag.webp" alt="Logo Kemenag" class="h-6 sm:h-9 object-contain" />
       </div>
 
       <!-- Kemendikdasmen -->
-      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+      <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] hover:scale-105 transition-transform">
         <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen" class="h-5 sm:h-8 object-contain" />
       </div>
 
       <!-- Pendidikan Bermutu -->
-      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+      <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] hover:scale-105 transition-transform">
         <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu" class="h-5 sm:h-8 object-contain" />
       </div>
 
       <!-- RAMAH -->
-      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+      <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)] hover:scale-105 transition-transform">
         <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-5 sm:h-8 object-contain" />
       </div>
 
       <!-- SMK Bermutu -->
-      <div class="bg-white/95 p-1 sm:p-1.5 rounded-xl border border-gold-400/40 shadow-sm shrink-0 flex items-center justify-center">
+      <div class="shrink-0 flex items-center justify-center filter drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)] hover:scale-105 transition-transform">
         <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bermutu" class="h-5 sm:h-8 object-contain" />
       </div>
 
@@ -124,7 +124,7 @@ import { YAYASAN_INFO } from '../data/psbData';
   .animate-marquee-seamless {
     display: inline-block;
     white-space: nowrap;
-    animation: marquee-seamless 35s linear infinite;
+    animation: marquee-seamless 55s linear infinite;
   }
   .animate-marquee-seamless:hover {
     animation-play-state: paused;
