@@ -1,16 +1,17 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import { YAYASAN_INFO } from '../data/psbData';
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
 const {
-  title = `PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng`,
-  description = `Portal Pendaftaran Terpadu 1 Pintu PSB TP. 2027/2028 Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto. 5 Lembaga Formal (RA, MI, MTs, MA, SMK).`
+  title = `PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru Yayasan Pondok Pesantren Bidayatul Hidayah`,
+  description = `Portal Pendaftaran Terpadu 1 Pintu Akses Siswa Baru TP. 2027/2028 Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto. RA, MI Salafiyah, MTs Salafiyah, MA, & SMK Bidayatul Hidayah.`,
+  image = `https://psb-yppbh.com/logo-ppbh.png`
 } = Astro.props;
 ---
 
@@ -22,6 +23,21 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content="PSB-YPPBH, Pendaftaran Siswa Baru 2027, Bidayatul Hidayah Mojogeneng, Pesantren Mojokerto, SMK Bidayatul Hidayah, MTs Salafiyah Mojogeneng, MA Bidayatul Hidayah" />
+
+    <!-- OpenGraph Meta Tags for WhatsApp, Facebook, Telegram Sharing Micro-Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://psb-yppbh.com" />
+    <meta property="og:title" content="PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru YPPBH Mojogeneng" />
+    <meta property="og:description" content="Portal Pendaftaran Terpadu 1 Pintu Akses Siswa Baru TP 2027/2028. RA, MI Salafiyah, MTs Salafiyah, MA, & SMK Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto." />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+
+    <!-- Twitter / WhatsApp Card Metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru YPPBH" />
+    <meta name="twitter:description" content="Portal Pendaftaran Terpadu 1 Pintu Akses Siswa Baru TP 2027/2028 YPPBH Mojogeneng." />
+    <meta name="twitter:image" content={image} />
 
     <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,7 +109,7 @@ const {
         <div class="space-y-2">
           <!-- Admin 1 -->
           <a
-            href={`https://wa.me/62${YAYASAN_INFO.teleponWA1.substring(1)}?text=Assalamu'alaikum%20Panitia%20PSB-YPPBH%20Admin%201,%20saya%20ingin%20bertanya%20informasi%20pendaftaran%20TP%202027/2028`}
+            href="https://wa.me/6281252304644?text=Assalamu'alaikum%20Panitia%20PSB-YPPBH%20Admin%201,%20saya%20ingin%20bertanya%20informasi%20pendaftaran%20TP%202027/2028"
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center gap-3 bg-emerald-900 hover:bg-emerald-800 p-2.5 rounded-xl border border-emerald-700 transition-all hover:border-gold-400"
@@ -103,13 +119,13 @@ const {
             </div>
             <div>
               <div class="text-xs font-bold text-white">Admin Utama 1</div>
-              <div class="text-[10px] text-gold-300">{YAYASAN_INFO.teleponWA1Formatted}</div>
+              <div class="text-[10px] text-gold-300">0812 5230 4644</div>
             </div>
           </a>
 
           <!-- Admin 2 -->
           <a
-            href={`https://wa.me/62${YAYASAN_INFO.teleponWA2.substring(1)}?text=Assalamu'alaikum%20Panitia%20PSB-YPPBH%20Admin%202,%20saya%20ingin%20bertanya%20informasi%20pendaftaran%20TP%202027/2028`}
+            href="https://wa.me/6281515440717?text=Assalamu'alaikum%20Panitia%20PSB-YPPBH%20Admin%202,%20saya%20ingin%20bertanya%20informasi%20pendaftaran%20TP%202027/2028"
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center gap-3 bg-emerald-900 hover:bg-emerald-800 p-2.5 rounded-xl border border-emerald-700 transition-all hover:border-gold-400"
@@ -119,7 +135,7 @@ const {
             </div>
             <div>
               <div class="text-xs font-bold text-white">Admin Layanan 2</div>
-              <div class="text-[10px] text-gold-300">{YAYASAN_INFO.teleponWA2Formatted}</div>
+              <div class="text-[10px] text-gold-300">0815 1544 0717</div>
             </div>
           </a>
         </div>
