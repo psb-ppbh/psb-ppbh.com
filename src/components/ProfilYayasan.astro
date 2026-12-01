@@ -1,5 +1,5 @@
 ---
-import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } from '../data/psbData';
+import { YAYASAN_INFO, LEMBAGA_NON_FORMAL } from '../data/psbData';
 ---
 
 <section id="profil" class="py-16 sm:py-20 bg-cream-100 text-slate-800 relative">
@@ -14,7 +14,7 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
         Tokoh Pendiri & Pengasuh YPPBH
       </h2>
       <p class="text-slate-600 text-xs sm:text-base">
-        Mendidik generasi Rabbani sejak tahun 1948 di Desa Mojogeneng, Jatirejo, Mojokerto.
+        Mendidik generasi Rabbani sejak tahun 1948 di Desa Mojogeneng, Jatirejo, Mojokerto. <em>(Klik foto untuk memperbesar)</em>
       </p>
       <div class="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
     </div>
@@ -26,16 +26,24 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
       <div class="bg-white rounded-3xl border-2 border-gold-400/60 p-5 sm:p-6 shadow-md hover:shadow-lg transition-all group text-center flex flex-col items-center justify-between space-y-4">
         <div class="space-y-3 w-full flex flex-col items-center">
 
-          <!-- Compact Round Avatar Frame -->
-          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-gold-400 via-emerald-600 to-gold-500 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
+          <!-- Compact Round Avatar Frame with Lightbox Click Trigger -->
+          <button
+            type="button"
+            class="tokoh-photo-btn cursor-pointer relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-gold-400 via-emerald-600 to-gold-500 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0 focus:outline-none ring-2 ring-gold-400/50"
+            data-img="/Romo-KH-Moh-Yahdi-Mathlab.webp"
+            data-title="Romo KH. Moh. Yahdi Mathlab (1917 - 1991) - Muassis / Pendiri YPPBH"
+          >
             <img
-              src="/Romo-KH-Moh-Yahdi-Mathlab.png"
+              src="/Romo-KH-Moh-Yahdi-Mathlab.webp"
               alt="Romo KH. Moh. Yahdi Mathlab"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover object-center rounded-full bg-emerald-900"
+              class="w-full h-full object-cover object-center rounded-full bg-emerald-900 pointer-events-none"
             />
-          </div>
+            <div class="absolute inset-0 bg-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold rounded-full">
+              🔍 Perbesar
+            </div>
+          </button>
 
           <span class="inline-block px-3 py-1 bg-gold-400/20 text-emerald-950 border border-gold-400/60 text-[10px] sm:text-xs font-extrabold rounded-full uppercase tracking-wider">
             Muassis / Pendiri (1948)
@@ -58,16 +66,24 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
       <div class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-md hover:shadow-lg transition-all group text-center flex flex-col items-center justify-between space-y-4">
         <div class="space-y-3 w-full flex flex-col items-center">
 
-          <!-- Compact Round Avatar Frame -->
-          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-emerald-700 via-emerald-800 to-gold-400 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
+          <!-- Compact Round Avatar Frame with Lightbox Click Trigger -->
+          <button
+            type="button"
+            class="tokoh-photo-btn cursor-pointer relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-emerald-700 via-emerald-800 to-gold-400 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0 focus:outline-none ring-2 ring-emerald-600/50"
+            data-img="/KH-Agus-Salim-Yahdi.webp"
+            data-title="KH. Agus Salim Yahdi - Pengasuh Ponpes Bidayatul Hidayah"
+          >
             <img
-              src="/KH-Agus-Salim-Yahdi.png"
+              src="/KH-Agus-Salim-Yahdi.webp"
               alt="KH. Agus Salim Yahdi"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover object-center rounded-full bg-emerald-900"
+              class="w-full h-full object-cover object-center rounded-full bg-emerald-900 pointer-events-none"
             />
-          </div>
+            <div class="absolute inset-0 bg-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold rounded-full">
+              🔍 Perbesar
+            </div>
+          </button>
 
           <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] sm:text-xs font-extrabold rounded-full uppercase tracking-wider">
             Pengasuh Pesantren
@@ -90,16 +106,24 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
       <div class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-md hover:shadow-lg transition-all group text-center flex flex-col items-center justify-between space-y-4">
         <div class="space-y-3 w-full flex flex-col items-center">
 
-          <!-- Compact Round Avatar Frame -->
-          <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-emerald-700 via-emerald-800 to-gold-400 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
+          <!-- Compact Round Avatar Frame with Lightbox Click Trigger -->
+          <button
+            type="button"
+            class="tokoh-photo-btn cursor-pointer relative w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-emerald-700 via-emerald-800 to-gold-400 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0 focus:outline-none ring-2 ring-emerald-600/50"
+            data-img="/Kiai-Nur-Hasan.webp"
+            data-title="Kiai Nur Hasan - Pengasuh Ponpes Bidayatul Hidayah"
+          >
             <img
-              src="/Kiai-Nur-Hasan.png"
+              src="/Kiai-Nur-Hasan.webp"
               alt="Kiai Nur Hasan"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover object-center rounded-full bg-emerald-900"
+              class="w-full h-full object-cover object-center rounded-full bg-emerald-900 pointer-events-none"
             />
-          </div>
+            <div class="absolute inset-0 bg-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold rounded-full">
+              🔍 Perbesar
+            </div>
+          </button>
 
           <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] sm:text-xs font-extrabold rounded-full uppercase tracking-wider">
             Pengasuh Pesantren
@@ -126,7 +150,7 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
         Naungan Resmi Kementerian & Program Pemerintah:
       </div>
       <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 opacity-90">
-        <img src="/logo-kemenag.png" alt="Logo Kemenag Ikhlas Beramal" loading="lazy" decoding="async" class="h-12 sm:h-16 object-contain hover:scale-105 transition-transform" />
+        <img src="/logo-kemenag.webp" alt="Logo Kemenag Ikhlas Beramal" loading="lazy" decoding="async" class="h-12 sm:h-16 object-contain hover:scale-105 transition-transform" />
         <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen Tut Wuri Handayani" loading="lazy" decoding="async" class="h-10 sm:h-14 object-contain hover:scale-105 transition-transform" />
         <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu Untuk Semua" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
         <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
@@ -156,3 +180,52 @@ import { YAYASAN_INFO, KEGIATAN_SANTRI, EKSTRAKURIKULER, LEMBAGA_NON_FORMAL } fr
 
   </div>
 </section>
+
+<!-- Tokoh Image Lightbox Modal -->
+<div id="tokoh-lightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+  <div class="relative max-w-2xl w-full bg-emerald-950 border-2 border-gold-400 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+    <button id="close-lightbox" class="absolute top-4 right-4 text-white text-lg font-bold w-10 h-10 bg-emerald-900 rounded-full flex items-center justify-center border border-gold-400 hover:bg-emerald-800 transition-colors">
+      ✕
+    </button>
+    <div class="max-h-[75vh] overflow-hidden rounded-2xl border border-emerald-800 bg-black/50 p-2">
+      <img id="lightbox-img" src="" alt="Foto Tokoh Enlarged" class="max-h-[70vh] mx-auto object-contain rounded-xl" />
+    </div>
+    <div id="lightbox-title" class="text-sm font-bold text-gold-300 font-serif">
+      Foto Tokoh YPPBH
+    </div>
+  </div>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.tokoh-photo-btn');
+  const lightbox = document.getElementById('tokoh-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const closeBtn = document.getElementById('close-lightbox');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const imgSrc = btn.getAttribute('data-img') || '';
+      const title = btn.getAttribute('data-title') || '';
+
+      if (lightboxImg) lightboxImg.src = imgSrc;
+      if (lightboxTitle) lightboxTitle.innerText = title;
+      if (lightbox) {
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+    });
+  });
+
+  const hideLightbox = () => {
+    if (lightbox) {
+      lightbox.classList.remove('flex');
+      lightbox.classList.add('hidden');
+    }
+  };
+
+  closeBtn?.addEventListener('click', hideLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) hideLightbox();
+  });
+</script>

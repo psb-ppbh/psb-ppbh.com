@@ -53,7 +53,7 @@ export const YAYASAN_INFO = {
   tglBukaPendaftaran: "01 Maret 2027",
   biayaPendaftaran: "Rp 200.000",
   logoUrl: "/logo-ppbh.png",
-  fotoKegiatanUrl: "/foto-kegiatan.png",
+  fotoKegiatanUrl: "/foto-kegiatan.webp",
 };
 
 export const LEMBAGA_FORMAL: LembagaFormal[] = [

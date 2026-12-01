@@ -2,13 +2,15 @@
 import { YAYASAN_INFO } from '../data/psbData';
 ---
 
-<section class="relative overflow-hidden bg-emerald-950 text-white pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-20 lg:pb-32">
+<section class="relative overflow-hidden bg-emerald-950 text-white pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
 
   <!-- Cinematic Photo Background with Soft Gradient Layer -->
   <div class="absolute inset-0 z-0">
     <img
       src={YAYASAN_INFO.fotoKegiatanUrl}
       alt="Latar Belakang Pesantren Bidayatul Hidayah"
+      loading="lazy"
+      decoding="async"
       class="w-full h-full object-cover object-center scale-105 filter brightness-75 transition-transform duration-1000"
     />
     <!-- Multi-Layer Ambient Overlay for Perfect Text Contrast & Elegance -->
@@ -17,13 +19,13 @@ import { YAYASAN_INFO } from '../data/psbData';
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
       <!-- Headline & Main Copywriting -->
-      <div class="lg:col-span-7 space-y-5 sm:space-y-7 text-center lg:text-left">
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
 
         <!-- Official Heritage Badge -->
-        <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/90 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-extrabold shadow-lg backdrop-blur-md max-w-full">
+        <div class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/90 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-extrabold shadow-lg backdrop-blur-md">
           <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
           <span>Pendaftaran Resmi TP. {YAYASAN_INFO.tahunAjaran} Dibuka {YAYASAN_INFO.tglBukaPendaftaran}</span>
         </div>
@@ -36,45 +38,50 @@ import { YAYASAN_INFO } from '../data/psbData';
           </span>
         </h1>
 
-        <p class="text-xs sm:text-base lg:text-lg text-emerald-100 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-          Selamat datang di portal pemasaran dan pendaftaran terpadu <strong class="text-gold-300">{YAYASAN_INFO.nama} Mojogeneng</strong>. Mendidik generasi Rabbani berakhlak mulia sejak tahun 1948 dengan perpaduan kurikulum formal dan khazanah keilmuan salaf.
+        <p class="text-xs sm:text-base text-emerald-100 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+          Selamat datang di portal pendaftaran terpadu <strong class="text-gold-300">{YAYASAN_INFO.nama} Mojogeneng</strong>. Mendidik generasi Rabbani berakhlak mulia sejak tahun 1948.
         </p>
 
-        <!-- High-Converting Feature Badges -->
-        <div class="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
-          <div class="px-4 py-2 rounded-2xl bg-emerald-900/80 border border-gold-400/60 text-xs sm:text-sm font-extrabold text-white backdrop-blur-md flex items-center justify-center lg:justify-start gap-2 shadow-md">
-            <span class="text-gold-400 text-base">🎓</span>
-            <span><strong>Jenjang Sekolah:</strong> RA/TK • MI • MTs • MA • SMK (DKV)</span>
-          </div>
-          <div class="px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500/20 to-gold-500/20 border border-gold-400/80 text-xs sm:text-sm font-extrabold text-gold-300 backdrop-blur-md flex items-center justify-center lg:justify-start gap-2 shadow-md">
-            <span class="text-gold-400 text-base">⚡</span>
-            <span><strong>Ambil Kuota Pendaftaran - Segera Daftar!</strong></span>
-          </div>
-          <div class="px-4 py-2 rounded-2xl bg-emerald-900/60 border border-emerald-700/80 text-xs sm:text-sm font-semibold text-emerald-100 backdrop-blur-md flex items-center justify-center lg:justify-start gap-2">
-            <span class="text-gold-400 text-base">🏠</span>
-            <span>Fasilitas Bermukim: 14 Komplek Asrama YPPBH</span>
+        <!-- 5 Micro Cards for Schools (Clean, Compact, High-Converting) -->
+        <div class="pt-1 space-y-2">
+          <div class="text-[11px] font-bold text-gold-300 uppercase tracking-wider text-center lg:text-left">Pilihan 5 Jenjang Sekolah Formal:</div>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+            <a href="/#lembaga" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold-400 hover:text-emerald-950 border border-gold-400/40 text-xs font-extrabold text-white transition-all backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+              <span>👶</span> <span>RA / TK</span>
+            </a>
+            <a href="/#lembaga" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold-400 hover:text-emerald-950 border border-gold-400/40 text-xs font-extrabold text-white transition-all backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+              <span>📚</span> <span>MI Salafiyah</span>
+            </a>
+            <a href="/#lembaga" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold-400 hover:text-emerald-950 border border-gold-400/40 text-xs font-extrabold text-white transition-all backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+              <span>🎓</span> <span>MTs Salafiyah</span>
+            </a>
+            <a href="/#lembaga" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold-400 hover:text-emerald-950 border border-gold-400/40 text-xs font-extrabold text-white transition-all backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+              <span>🏛️</span> <span>MA Bidayatul Hidayah</span>
+            </a>
+            <a href="/#lembaga" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold-400 hover:text-emerald-950 border border-gold-400/40 text-xs font-extrabold text-white transition-all backdrop-blur-md flex items-center gap-1.5 shadow-sm">
+              <span>💻</span> <span>SMK (DKV)</span>
+            </a>
           </div>
         </div>
 
         <!-- Action CTA Buttons -->
-        <div class="pt-2 sm:pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
           <a
             href="/daftar"
-            class="w-full sm:w-auto bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-sm sm:text-base px-8 py-3.5 sm:py-4 rounded-2xl shadow-xl hover:shadow-gold-500/25 transition-all transform hover:-translate-y-1 text-center"
+            class="w-full sm:w-auto bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-sm px-8 py-3.5 rounded-2xl shadow-xl hover:shadow-gold-500/25 transition-all text-center"
           >
-            Daftar PSB Online Sekarang
+            Daftar PSB Online Sekarang ➔
           </a>
           <a
             href="#syarat"
-            class="w-full sm:w-auto bg-emerald-900/80 hover:bg-emerald-900 border border-emerald-600/80 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl backdrop-blur-md transition-all text-center flex items-center justify-center gap-2"
+            class="w-full sm:w-auto bg-emerald-900/80 hover:bg-emerald-900 border border-emerald-600/80 text-white font-bold text-sm px-6 py-3.5 rounded-2xl backdrop-blur-md transition-all text-center"
           >
-            <span>Syarat & Jadwal Seleksi</span>
-            <span class="text-gold-300">➔</span>
+            Syarat & Jadwal Seleksi
           </a>
         </div>
 
         <!-- Caretakers Quote Brief -->
-        <div class="pt-4 sm:pt-6 border-t border-emerald-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-[11px] sm:text-xs text-emerald-200">
+        <div class="pt-3 border-t border-emerald-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-[11px] text-emerald-200">
           <div><strong class="text-gold-300">Pengasuh:</strong> {YAYASAN_INFO.pengasuh.join(' & ')}</div>
           <span class="text-emerald-700">•</span>
           <div><strong class="text-gold-300">Pendiri:</strong> {YAYASAN_INFO.pendiri}</div>
@@ -90,22 +97,24 @@ import { YAYASAN_INFO } from '../data/psbData';
           <div class="absolute -inset-3 bg-gradient-to-tr from-gold-400/30 via-emerald-400/20 to-gold-500/30 rounded-[2.5rem] blur-2xl opacity-60"></div>
 
           <!-- Main Glassmorphism Frame -->
-          <div class="relative bg-emerald-950/80 border-2 border-gold-400/50 rounded-[2rem] p-5 sm:p-6 shadow-2xl backdrop-blur-xl space-y-4 text-center">
+          <div class="relative bg-emerald-950/80 border-2 border-gold-400/50 rounded-[2rem] p-5 shadow-2xl backdrop-blur-xl space-y-4 text-center">
 
             <!-- Logo Emblem Banner -->
-            <div class="flex items-center justify-center gap-3 bg-emerald-900/90 p-3.5 rounded-2xl border border-emerald-700 shadow-inner">
+            <div class="flex items-center justify-center gap-3 bg-white p-3 rounded-2xl border-2 border-gold-400 shadow-md">
               <img src={YAYASAN_INFO.logoUrl} alt="Logo Official YPPBH" class="w-10 h-10 object-contain shrink-0" />
               <div class="text-left">
-                <div class="text-xs font-bold text-white font-serif">{YAYASAN_INFO.nama}</div>
-                <div class="text-[10px] text-gold-300 font-medium">Mojogeneng, Jatirejo, Mojokerto</div>
+                <div class="text-xs font-extrabold text-emerald-950 font-serif">{YAYASAN_INFO.nama}</div>
+                <div class="text-[10px] text-emerald-800 font-bold">Mojogeneng, Jatirejo, Mojokerto</div>
               </div>
             </div>
 
             <!-- Real Photo Highlight -->
-            <div class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden border border-emerald-700 shadow-md group">
+            <div class="relative w-full h-44 sm:h-52 rounded-2xl overflow-hidden border border-emerald-700 shadow-md group">
               <img
                 src={YAYASAN_INFO.fotoKegiatanUrl}
                 alt="Kegiatan Santri YPPBH"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-transparent to-transparent flex items-end p-3.5">
@@ -120,11 +129,11 @@ import { YAYASAN_INFO } from '../data/psbData';
             <div class="grid grid-cols-2 gap-3 text-left">
               <div class="bg-emerald-900/60 p-3 rounded-xl border border-emerald-700">
                 <div class="text-[10px] text-emerald-300 font-bold uppercase">BIAYA PENDAFTARAN</div>
-                <div class="text-xs sm:text-sm font-extrabold text-gold-300">{YAYASAN_INFO.biayaPendaftaran}</div>
+                <div class="text-xs font-extrabold text-gold-300">{YAYASAN_INFO.biayaPendaftaran}</div>
               </div>
               <div class="bg-emerald-900/60 p-3 rounded-xl border border-emerald-700">
                 <div class="text-[10px] text-emerald-300 font-bold uppercase">PEMBUKAAN</div>
-                <div class="text-xs sm:text-sm font-extrabold text-white">{YAYASAN_INFO.tglBukaPendaftaran}</div>
+                <div class="text-xs font-extrabold text-white">{YAYASAN_INFO.tglBukaPendaftaran}</div>
               </div>
             </div>
 
@@ -136,3 +145,36 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 </section>
+
+<!-- Floating Interactive Promo Popup Banner with 'X' Close Button -->
+<div id="promo-popup" class="fixed bottom-24 left-4 sm:left-6 z-40 max-w-sm bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 p-4 rounded-2xl shadow-2xl text-white animate-bounce-subtle">
+  <div class="flex items-start justify-between gap-2 border-b border-emerald-800 pb-2 mb-2">
+    <div class="flex items-center gap-1.5">
+      <span class="text-base animate-pulse">🔥</span>
+      <span class="text-xs font-extrabold text-gold-300 uppercase tracking-wider">Kuota Terbatas!</span>
+    </div>
+    <button id="close-promo-popup" class="text-xs text-emerald-300 hover:text-white font-bold p-1 bg-emerald-900/80 rounded-lg hover:bg-emerald-800 transition-colors">
+      ✕
+    </button>
+  </div>
+  <p class="text-xs text-emerald-100 leading-snug">
+    Buruan ambil kuota pendaftaran siswa baru TP. 2027/2028 sebelum kuota per kelas terpenuhi!
+  </p>
+  <div class="mt-3">
+    <a
+      href="/daftar"
+      class="block w-full bg-gold-400 hover:bg-gold-500 text-emerald-950 text-center font-extrabold text-xs py-2 rounded-xl shadow transition-all"
+    >
+      Ambil Kuota Pendaftaran Sekarang ➔
+    </a>
+  </div>
+</div>
+
+<script>
+  const promoPopup = document.getElementById('promo-popup');
+  const closeBtn = document.getElementById('close-promo-popup');
+
+  closeBtn?.addEventListener('click', () => {
+    promoPopup?.classList.add('hidden');
+  });
+</script>

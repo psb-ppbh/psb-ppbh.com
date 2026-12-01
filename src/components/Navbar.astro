@@ -6,10 +6,10 @@ import { YAYASAN_INFO } from '../data/psbData';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
 
-      <!-- Brand & Logo -->
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 p-0.5 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
-          <img src={YAYASAN_INFO.logoUrl} alt="Logo PSB-YPPBH" class="w-full h-full object-contain p-1 bg-emerald-950 rounded-[14px]" />
+      <!-- Brand & Logo (Clean White Logo Background with Gold Border) -->
+      <a href="/" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-md border-2 border-gold-400 group-hover:scale-105 transition-transform flex items-center justify-center shrink-0">
+          <img src={YAYASAN_INFO.logoUrl} alt="Logo PSB-YPPBH" class="w-full h-full object-contain" />
         </div>
         <div>
           <div class="text-[11px] font-bold text-gold-400 tracking-wider uppercase">Yayasan Ponpes Bidayatul Hidayah</div>
@@ -22,9 +22,9 @@ import { YAYASAN_INFO } from '../data/psbData';
 
       <!-- Desktop Nav Menu -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
-        <a href="/#profil" class="text-emerald-100 hover:text-gold-300 transition-colors">Profil</a>
-        <a href="/#lembaga" class="text-emerald-100 hover:text-gold-300 transition-colors">5 Lembaga</a>
-        <a href="/#komplek" class="text-emerald-100 hover:text-gold-300 transition-colors">14 Komplek</a>
+        <a href="/#profil" class="text-emerald-100 hover:text-gold-300 transition-colors">Profil Tokoh</a>
+        <a href="/#lembaga" class="text-emerald-100 hover:text-gold-300 transition-colors">5 Sekolah</a>
+        <a href="/#komplek" class="text-emerald-100 hover:text-gold-300 transition-colors">14 Asrama</a>
         <a href="/#syarat" class="text-emerald-100 hover:text-gold-300 transition-colors">Syarat & Alur</a>
         <a href="/#forum" class="text-emerald-100 hover:text-gold-300 transition-colors flex items-center gap-1.5">
           <span>Forum Q&A</span>
@@ -59,8 +59,8 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   <!-- Mobile Menu Drawer -->
   <div id="mobile-menu" class="hidden lg:hidden bg-emerald-950 border-b border-emerald-800 px-4 pt-2 pb-6 space-y-3">
-    <a href="/#profil" class="block text-emerald-100 hover:text-gold-300 py-2">Profil Pesantren</a>
-    <a href="/#lembaga" class="block text-emerald-100 hover:text-gold-300 py-2">5 Lembaga Formal</a>
+    <a href="/#profil" class="block text-emerald-100 hover:text-gold-300 py-2">Profil Tokoh Pesantren</a>
+    <a href="/#lembaga" class="block text-emerald-100 hover:text-gold-300 py-2">5 Sekolah Formal</a>
     <a href="/#komplek" class="block text-emerald-100 hover:text-gold-300 py-2">14 Komplek Asrama</a>
     <a href="/#syarat" class="block text-emerald-100 hover:text-gold-300 py-2">Syarat & Alur Pendaftaran</a>
     <a href="/#forum" class="block text-emerald-100 hover:text-gold-300 py-2">Forum Diskusi Q&A</a>
