@@ -217,6 +217,12 @@ export const LINI_MASA_HISTORY = [
     deskripsi: 'Pengembangan fasilitas hunian santri hingga menaungi 14 komplek asrama putra & putri berbasis pesantren.'
   },
   {
+    tahun: '2020-an',
+    badge: 'Awal Pendirian SMK',
+    judul: 'Rintisan Oleh KH. Agus Salim Yahdi',
+    deskripsi: 'Pencanangan Pendirian Lembaga SMK DKV. Pengembangan berawal dari amanat para orang tua siswa dan wali santri, serta dukungan seluruh jajaran Yayasan Bidayatul Hidayah hingga pada tahun 2025 SMK DKV resmi mulai beroperasi menyelenggarakan pendidikan Sekolah Menengah Kejuruan .. Alhamdulillah..'
+  },
+  {
     tahun: '2027',
     badge: 'Era Digital',
     judul: 'Peluncuran PSB Terpadu Single Gateway',
