@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = `PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru Yayasan Pondok Pesantren Bidayatul Hidayah`,
-  description = `Portal Pendaftaran Terpadu 1 Pintu Akses Siswa Baru TP. 2027/2028 Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto. RA, MI Salafiyah, MTs Salafiyah, MA, & SMK Bidayatul Hidayah.`,
+  title = `PSB-Bidayatul Hidayah - Mojogeneng`,
+  description = `Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Jenjang RA, MI, MTS, MA, SMK DKV`,
   image = `https://psb-yppbh.com/logo-ppbh.png`
 } = Astro.props;
 ---
@@ -23,22 +23,28 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="PSB-YPPBH, Pendaftaran Siswa Baru 2027, Bidayatul Hidayah Mojogeneng, Pesantren Mojokerto, SMK Bidayatul Hidayah, MTs Salafiyah Mojogeneng, MA Bidayatul Hidayah" />
+    <meta name="keywords" content="PSB Bidayatul Hidayah Mojogeneng, PSB-YPPBH, Pendaftaran Siswa Baru 2027, Bidayatul Hidayah Mojogeneng, Pesantren Mojokerto, SMK Bidayatul Hidayah, MTs Salafiyah Mojogeneng, MA Bidayatul Hidayah" />
 
     <!-- OpenGraph Meta Tags for WhatsApp, Facebook, Telegram Sharing Micro-Card -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://psb-yppbh.com" />
-    <meta property="og:title" content="PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru YPPBH Mojogeneng" />
-    <meta property="og:description" content="Portal Pendaftaran Terpadu 1 Pintu Akses Siswa Baru TP 2027/2028. RA, MI Salafiyah, MTs Salafiyah, MA, & SMK Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto." />
+    <meta property="og:title" content="PSB-Bidayatul Hidayah - Mojogeneng" />
+    <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
 
     <!-- Twitter / WhatsApp Card Metadata -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="PSB-YPPBH 2027/2028 | Penerimaan Siswa Baru YPPBH" />
-    <meta name="twitter:description" content="Portal Pendaftaran Terpadu 1 Pintu Akses Siswa Baru TP 2027/2028 YPPBH Mojogeneng." />
+    <meta name="twitter:title" content="PSB-Bidayatul Hidayah - Mojogeneng" />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+
+    <!-- Favicon & Apple Touch Icons for Google Search Favicon Display -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo-ppbh.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/logo-ppbh.png" />
+    <link rel="shortcut icon" href="/logo-ppbh.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo-ppbh.png" />
 
     <!-- JSON-LD Structured Data for Google Search Indexing & Rich Snippets -->
     <script type="application/ld+json" is:inline>
@@ -46,7 +52,7 @@ const {
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
         "name": "Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng",
-        "alternateName": "YPPBH",
+        "alternateName": "PSB Bidayatul Hidayah Mojogeneng",
         "url": "https://psb-yppbh.com",
         "logo": "https://psb-yppbh.com/logo-ppbh.png",
         "telephone": "+6281252304644",
@@ -70,8 +76,6 @@ const {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="icon" type="image/png" href="/logo-ppbh.png" />
-    <link rel="apple-touch-icon" href="/logo-ppbh.png" />
     <meta name="theme-color" content="#1B4D3E" />
 
     <!-- Strict 1-Page PDF Print CSS -->
