@@ -328,6 +328,17 @@ const {
       </div>
     </div>
 
+    <!-- Floating Back To Top Button -->
+    <button
+      id="back-to-top-btn"
+      type="button"
+      class="fixed bottom-6 left-6 z-40 hidden bg-emerald-900/90 hover:bg-emerald-950 border-2 border-gold-400 text-gold-300 font-extrabold text-xs px-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 no-print items-center gap-2 cursor-pointer backdrop-blur-md"
+      aria-label="Kembali ke atas"
+    >
+      <span>⬆</span>
+      <span class="hidden sm:inline">Ke Atas</span>
+    </button>
+
     <!-- Floating WhatsApp Widget (Dual Admin Numbers) -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 no-print" id="wa-floating-container">
 
@@ -402,6 +413,21 @@ const {
 
     <script>
       import { RegistrationRepository } from '../services/registrationService';
+
+      // Floating Back To Top Handler
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 280) {
+          backToTopBtn?.classList.remove('hidden');
+          backToTopBtn?.classList.add('flex');
+        } else {
+          backToTopBtn?.classList.remove('flex');
+          backToTopBtn?.classList.add('hidden');
+        }
+      });
+      backToTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
 
       // Global Registration Modal Handlers
       const regModal = document.getElementById('global-reg-modal');
