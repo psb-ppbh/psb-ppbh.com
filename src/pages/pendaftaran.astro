@@ -1,14 +1,41 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import RegistrationForm from '../components/RegistrationForm.astro';
 import SyaratDanJadwal from '../components/SyaratDanJadwal.astro';
 import { YAYASAN_INFO } from '../data/psbData';
 ---
 
 <MainLayout title={`Formulir Pendaftaran Online PSB TP. ${YAYASAN_INFO.tahunAjaran} | ${YAYASAN_INFO.nama}`}>
 
-  <RegistrationForm />
+  <div class="py-16 bg-emerald-950 text-white text-center border-b border-emerald-800 space-y-4 px-4 no-print">
+    <span class="inline-block px-4 py-1.5 bg-gold-400/20 text-gold-300 border border-gold-400/30 rounded-full text-xs font-extrabold uppercase tracking-widest">
+      Portal Pendaftaran Online Resmi YPPBH
+    </span>
+    <h1 class="text-3xl sm:text-5xl font-extrabold font-serif text-white max-w-3xl mx-auto">
+      Formulir Pendaftaran Siswa Baru TP. {YAYASAN_INFO.tahunAjaran}
+    </h1>
+    <p class="text-emerald-200 text-xs sm:text-sm max-w-xl mx-auto">
+      Silakan klik tombol di bawah untuk membuka Formulir Pendaftaran Terpadu dan menerbitkan Kartu Pendaftaran Digital resmi Anda.
+    </p>
+    <div class="pt-2">
+      <button
+        type="button"
+        class="open-reg-modal-btn bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition-all cursor-pointer"
+      >
+        Isi Formulir Pendaftaran Digital Sekarang ➔
+      </button>
+    </div>
+  </div>
 
   <SyaratDanJadwal />
 
+  <script>
+    // Auto-open modal popup on page load for /daftar and /pendaftaran
+    window.addEventListener('DOMContentLoaded', () => {
+      const regModal = document.getElementById('global-reg-modal');
+      if (regModal) {
+        regModal.classList.remove('hidden');
+        regModal.classList.add('flex');
+      }
+    });
+  </script>
 </MainLayout>
