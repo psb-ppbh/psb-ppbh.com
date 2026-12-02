@@ -192,7 +192,7 @@ export const MATERI_TES = {
   lisan: ['Baca Al-Qur\'an / Jilid', 'Ilmu Pengetahuan Agama (IPA)'],
   ketentuan: [
     'Peserta tes wajib memakai Seragam Pramuka sekolah asal',
-    'Tes dilaksanakan pukul 07.00 WIB tepat di Kampus YPPBH Mojogeneng',
+    'Tes dilaksanakan pukul 07.00 WIB tepat di Komplek YPPBH Mojogeneng',
     'Biaya pendaftaran yang sudah dibayarkan tidak dapat dikembalikan',
   ],
 };

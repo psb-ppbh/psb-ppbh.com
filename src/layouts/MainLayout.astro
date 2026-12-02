@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = `PSB-Bidayatul Hidayah - Mojogeneng`,
-  description = `Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Jenjang RA, MI, MTS, MA, SMK DKV`,
+  description = `Pendaftaran Resmi TP 2027/2028 Telah dibuka • Jenjang RA, MI, MTS, MA, & SMK DKV di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto`,
   image = `https://psb-yppbh.com/logo-ppbh.png`
 } = Astro.props;
 ---
@@ -25,7 +25,8 @@ const {
     <meta name="description" content={description} />
     <meta name="keywords" content="PSB Bidayatul Hidayah Mojogeneng, PSB-YPPBH, Pendaftaran Siswa Baru 2027, Bidayatul Hidayah Mojogeneng, Pesantren Mojokerto, SMK Bidayatul Hidayah, MTs Salafiyah Mojogeneng, MA Bidayatul Hidayah" />
 
-    <!-- OpenGraph Meta Tags for WhatsApp, Facebook, Telegram Sharing Micro-Card -->
+    <!-- Site Name for Google Search Result Header -->
+    <meta property="og:site_name" content="YAYASAN PONPES BIDAYATUL HIDAYAH" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://psb-yppbh.com" />
     <meta property="og:title" content="PSB-Bidayatul Hidayah - Mojogeneng" />
@@ -46,13 +47,24 @@ const {
     <link rel="shortcut icon" href="/logo-ppbh.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/logo-ppbh.png" />
 
-    <!-- JSON-LD Structured Data for Google Search Indexing & Rich Snippets -->
+    <!-- Schema.org WebSite JSON-LD for Google Site Name Display -->
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "YAYASAN PONPES BIDAYATUL HIDAYAH",
+        "alternateName": "PSB Bidayatul Hidayah Mojogeneng",
+        "url": "https://psb-yppbh.com"
+      }
+    </script>
+
+    <!-- Schema.org EducationalOrganization JSON-LD -->
     <script type="application/ld+json" is:inline>
       {
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
         "name": "Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng",
-        "alternateName": "PSB Bidayatul Hidayah Mojogeneng",
+        "alternateName": "YPPBH",
         "url": "https://psb-yppbh.com",
         "logo": "https://psb-yppbh.com/logo-ppbh.png",
         "telephone": "+6281252304644",
