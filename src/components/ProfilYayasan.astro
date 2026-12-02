@@ -1,5 +1,5 @@
 ---
-import { YAYASAN_INFO, LEMBAGA_NON_FORMAL } from '../data/psbData';
+import { YAYASAN_INFO } from '../data/psbData';
 ---
 
 <section id="profil" class="py-16 sm:py-20 bg-cream-100 text-slate-800 relative">
@@ -156,26 +156,6 @@ import { YAYASAN_INFO, LEMBAGA_NON_FORMAL } from '../data/psbData';
         <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
         <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bisa Hebat Bermutu" loading="lazy" decoding="async" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform" />
       </div>
-    </div>
-
-    <!-- Non-Formal Units -->
-    <div class="mt-8 bg-emerald-950 text-white p-6 sm:p-8 rounded-3xl border border-gold-400/40 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="space-y-1 text-center sm:text-left">
-        <h4 class="text-base font-bold text-gold-300 font-serif">Unit Pendidikan Non-Formal & Diniyah</h4>
-        <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
-          {LEMBAGA_NON_FORMAL.map(item => (
-            <span class="px-3 py-1 bg-emerald-900 text-emerald-200 text-xs font-semibold rounded-lg border border-emerald-700">
-              ✓ {item}
-            </span>
-          ))}
-        </div>
-      </div>
-      <a
-        href="/daftar"
-        class="bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-2xl transition-all whitespace-nowrap shadow-md hover:-translate-y-0.5"
-      >
-        Daftar Siswa Baru Now
-      </a>
     </div>
 
   </div>
