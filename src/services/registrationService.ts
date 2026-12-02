@@ -12,6 +12,7 @@ export interface PendaftarData {
   alamatLengkap?: string;
   namaOrangTua?: string;
   status?: 'Lead' | 'Pending' | 'Terverifikasi';
+  statusPembayaran?: 'Belum Lunas' | 'Lunas' | 'Sudah Bayar';
   createdAt?: string;
 }
 
@@ -25,8 +26,7 @@ export interface ForumMessage {
 }
 
 /**
- * Clean Architecture Repository Pattern
- * Abstracting Database Calls so switching to Firebase or Custom Backend is seamless
+ * Clean Architecture Repository Pattern for PSB YPPBH
  */
 export class RegistrationRepository {
   /**
@@ -34,43 +34,50 @@ export class RegistrationRepository {
    */
   static async submitQuickLead(data: Partial<PendaftarData>): Promise<{ success: boolean; id: string; message: string }> {
     try {
-      const pendaftarId = 'PPBH-' + Math.floor(100000 + Math.random() * 900000);
+      const pendaftarId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
 
-      // Try posting to Supabase if configured, otherwise handle local fallback for demo
+      // Post to Supabase PostgreSQL database
       const { error } = await supabase.from('pendaftaran').insert([
         {
           id: pendaftarId,
           nama_lengkap: data.namaLengkap,
           nomor_wa: data.nomorWa,
           lembaga_pilihan: data.lembagaPilihan,
-          komplek_pilihan: data.komplekPilihan,
+          komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
           status: 'Lead',
+          status_pembayaran: 'Belum Lunas',
           created_at: new Date().toISOString(),
         }
       ]);
 
       if (error) {
-        console.warn('Supabase not fully initialized yet, using simulated fallback:', error.message);
+        console.warn('Supabase info:', error.message);
       }
 
-      // Save to localStorage for demo preview persistence
+      // Save to localStorage using standardized key yppbh_registrations
       if (typeof window !== 'undefined') {
-        const stored = JSON.parse(localStorage.getItem('ppbh_leads') || '[]');
-        stored.push({ ...data, id: pendaftarId, status: 'Lead', date: new Date().toISOString() });
-        localStorage.setItem('ppbh_leads', JSON.stringify(stored));
+        const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
+        stored.push({
+          ...data,
+          id: pendaftarId,
+          status: 'Lead',
+          statusPembayaran: 'Belum Lunas',
+          date: new Date().toISOString()
+        });
+        localStorage.setItem('yppbh_registrations', JSON.stringify(stored));
       }
 
       return {
         success: true,
         id: pendaftarId,
-        message: 'Lead berhasil disimpan! Mengarahkan ke WhatsApp...',
+        message: 'Lead pendaftaran berhasil disimpan!',
       };
     } catch (err) {
-      const fallbackId = 'PPBH-' + Math.floor(100000 + Math.random() * 900000);
+      const fallbackId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
       return {
         success: true,
         id: fallbackId,
-        message: 'Quick lead tersimpan dalam mode demo!',
+        message: 'Pendaftaran tersimpan secara lokal!',
       };
     }
   }
@@ -80,13 +87,15 @@ export class RegistrationRepository {
    */
   static async submitCompleteData(data: PendaftarData): Promise<{ success: boolean; id: string }> {
     try {
+      const targetId = data.id || ('YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000));
+
       const { error } = await supabase.from('pendaftaran').upsert([
         {
-          id: data.id,
+          id: targetId,
           nama_lengkap: data.namaLengkap,
           nomor_wa: data.nomorWa,
           lembaga_pilihan: data.lembagaPilihan,
-          komplek_pilihan: data.komplekPilihan,
+          komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
           nik: data.nik,
           nokk: data.nokk,
           sekolah_asal: data.sekolahAsal,
@@ -97,11 +106,23 @@ export class RegistrationRepository {
         }
       ]);
 
-      if (error) console.warn('Supabase upsert warning:', error.message);
+      if (error) console.warn('Supabase upsert info:', error.message);
 
-      return { success: true, id: data.id || 'PPBH-2027-OK' };
+      // Also update localStorage using standardized key yppbh_registrations
+      if (typeof window !== 'undefined') {
+        const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
+        const idx = stored.findIndex((r: any) => r.id === targetId);
+        if (idx >= 0) {
+          stored[idx] = { ...stored[idx], ...data, status: 'Pending' };
+        } else {
+          stored.push({ ...data, id: targetId, status: 'Pending', statusPembayaran: 'Belum Lunas' });
+        }
+        localStorage.setItem('yppbh_registrations', JSON.stringify(stored));
+      }
+
+      return { success: true, id: targetId };
     } catch (err) {
-      return { success: true, id: data.id || 'PPBH-2027-DEMO' };
+      return { success: true, id: data.id || 'YPPBH-2027-OK' };
     }
   }
 
@@ -162,9 +183,9 @@ export class RegistrationRepository {
         id: '2',
         namaPengirim: 'Bpk. Ahmad Fauzi (Gresik)',
         isAdmin: false,
-        pesan: 'Untuk SMK Bidayatul Hidayah jurusan DKV dan TKJ apakah ada tes praktek komputer?',
+        pesan: 'Untuk SMK Bidayatul Hidayah jurusan DKV apakah ada tes praktek komputer?',
         waktu: '08:30 WIB',
-        balasan: 'Untuk tes seleksi berupa Tes Tulis (B. Indo, MTK, B. Inggris) serta Tes Lisan (Baca Al-Qur\'an & IPA Agama). Pengenalan komputer dilakukan saat pembekalan.',
+        balasan: 'Tes seleksi berupa Tes Tulis (B. Indo, MTK, B. Inggris) serta Tes Lisan (Baca Al-Qur\'an & IPA Agama). Pengenalan komputer dilakukan saat pembekalan.',
       }
     ];
   }

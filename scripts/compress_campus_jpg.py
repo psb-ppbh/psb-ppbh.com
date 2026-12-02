@@ -2,7 +2,8 @@ import os
 from PIL import Image
 
 def compress_campus():
-    public_dir = os.path.dirname(os.path.abspath(__file__))
+    project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    public_dir = os.path.join(project_dir, 'public')
 
     jpg_files = [
         'Gedung-MTS.jpg',
@@ -22,7 +23,6 @@ def compress_campus():
             if img.mode in ("RGBA", "P"):
                 img = img.convert("RGB")
 
-            # Resize if width > 900
             w, h = img.size
             if w > 900:
                 new_w = 900
