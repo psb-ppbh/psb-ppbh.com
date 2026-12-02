@@ -3,39 +3,44 @@ import { YAYASAN_INFO } from '../data/psbData';
 
 export const HERO_SLIDES = [
   {
-    gambar: '/Gedung-smk.webp',
-    judul: 'Gedung Utama SMK Bidayatul Hidayah',
-    sub: 'Fasilitas Praktikum & Lab DKV Modern'
-  },
-  {
-    gambar: '/Gedung-MTS.webp',
-    judul: 'Gedung MTs Salafiyah Bidayatul Hidayah',
-    sub: 'Gedung Pembelajaran Terpadu MTs'
-  },
-  {
-    gambar: '/Gedumg-MA-pagi.webp',
-    judul: 'Gedung MA Bidayatul Hidayah',
-    sub: 'Suasana Pagi Kampus Madrasah Aliyah'
-  },
-  {
     gambar: '/Kantor-PSB-YPPBH.webp',
     judul: 'Kantor Layanan Utama PSB-YPPBH',
     sub: 'Pusat Informasi & Verifikasi Pendaftaran'
   },
   {
-    gambar: '/kantor-smk.webp',
-    judul: 'Kantor Pelayanan SMK Bidayatul Hidayah',
-    sub: 'Ruang Administrasi & Layanan Siswa'
-  },
-  {
     gambar: "/landscape-komplek-lembga-ditengah2-kampung-Qur'an.webp",
-    judul: 'Kampus YPPBH di Kampung Qur\'an',
+    judul: 'Pemandangan komplek YPPBH di Kampung Qur\'an',
     sub: 'Lingkungan Asri & Nyaman Mojogeneng'
   },
   {
     gambar: '/peresmian-smk.webp',
-    judul: 'Dokumentasi Peresmian SMK',
-    sub: 'Momen Bersejarah Peresmian SMK Bidayatul Hidayah'
+    judul: 'Dokumentasi Peresmian SMK Bidayatul Hidayah',
+    sub: 'Momen Bersejarah Peresmian SMK'
+  },
+  {
+    gambar: '/Gedumg-MA-pagi.webp',
+    judul: 'Gedung MA Bidayatul Hidayah',
+    sub: 'Suasana Pagi Madrasah Aliyah'
+  },
+  {
+    gambar: '/Gedung-MA-sore-hari.webp',
+    judul: 'Gedung MA Sore Hari',
+    sub: 'Suasana Sore Komplek MA Bidayatul Hidayah'
+  },
+  {
+    gambar: '/Gedung-smk.webp',
+    judul: 'Gedung Utama SMK Bidayatul Hidayah',
+    sub: 'Fasilitas Pembelajaran & Lab DKV'
+  },
+  {
+    gambar: '/kantor-smk.webp',
+    judul: 'Kantor SMK Bidayatul Hidayah',
+    sub: 'Ruang Administrasi & Pelayanan Siswa'
+  },
+  {
+    gambar: '/Gedung-MTS.webp',
+    judul: 'Gedung MTs Salafiyah',
+    sub: 'Gedung Pembelajaran Terpadu MTs'
   },
   {
     gambar: '/foto-kegiatan.webp',
@@ -161,7 +166,7 @@ export const HERO_SLIDES = [
                   alt={HERO_SLIDES[0].judul}
                   loading="eager"
                   decoding="async"
-                  class="w-full h-full object-cover transition-opacity duration-500"
+                  class="w-full h-full object-cover transition-opacity duration-300"
                 />
 
                 <!-- Slide Caption Overlay -->
@@ -249,7 +254,7 @@ export const HERO_SLIDES = [
     <div class="pt-2">
       <button
         type="button"
-        class="open-reg-modal-btn w-full bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-600 text-emerald-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition-all cursor-pointer"
+        class="open-reg-modal-btn w-full bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition-all cursor-pointer"
       >
         Ambil Kuota Pendaftaran Sekarang ➔
       </button>
@@ -257,27 +262,30 @@ export const HERO_SLIDES = [
   </div>
 </div>
 
-<!-- Full-Screen Lightbox Modal for Hero Photo Slider -->
-<div id="hero-lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
-  <div class="relative max-w-4xl w-full bg-emerald-950 border-2 border-gold-400 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
-    <button id="close-hero-lightbox" class="absolute top-4 right-4 text-white text-lg font-bold w-10 h-10 bg-emerald-900 rounded-full flex items-center justify-center border border-gold-400 hover:bg-emerald-800 transition-colors">
+<!-- Full-Screen Lightbox Modal for Hero Photo Slider (Minimalist Thin Border, Unobstructed Image, Touch/Key Swipe) -->
+<div id="hero-lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden items-center justify-center p-2 sm:p-4">
+  <div class="relative max-w-5xl w-full bg-black/80 border border-gold-400/40 rounded-2xl p-2 sm:p-3 text-center space-y-3 shadow-2xl overflow-hidden" id="hero-lb-container">
+
+    <!-- Top Right Close Button -->
+    <button id="close-hero-lightbox" class="absolute top-3 right-3 text-white text-base font-bold w-9 h-9 bg-emerald-900/90 rounded-full flex items-center justify-center border border-gold-400/60 hover:bg-emerald-800 transition-colors z-30 shadow">
       ✕
     </button>
-    <div class="relative max-h-[75vh] overflow-hidden rounded-2xl border border-emerald-800 bg-black/50 p-2 flex items-center justify-center">
-      <img id="hero-lb-img" src="" alt="Foto Fullscreen" class="max-h-[70vh] mx-auto object-contain rounded-xl" />
 
-      <!-- Lightbox Prev / Next Buttons -->
-      <button id="hero-lb-prev" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/70 border border-gold-400 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold-400 hover:text-emerald-950 transition-colors">
-        ◀
-      </button>
-      <button id="hero-lb-next" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/70 border border-gold-400 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold-400 hover:text-emerald-950 transition-colors">
-        ▶
-      </button>
+    <!-- Unobstructed Image Box with Touch Swipe & Click-Area Navigation -->
+    <div class="relative max-h-[82vh] overflow-hidden rounded-xl bg-black flex items-center justify-center select-none" id="hero-lb-image-box">
+      <!-- Click Left 30% for Prev, Right 30% for Next -->
+      <div id="hero-lb-area-prev" class="absolute left-0 top-0 bottom-0 w-1/3 z-20 cursor-pointer" title="Geser ke kiri / Foto sebelumnya"></div>
+      <div id="hero-lb-area-next" class="absolute right-0 top-0 bottom-0 w-1/3 z-20 cursor-pointer" title="Geser ke kanan / Foto selanjutnya"></div>
+
+      <img id="hero-lb-img" src="" alt="Foto Fullscreen" class="max-h-[80vh] w-auto mx-auto object-contain rounded-lg transition-all duration-300" />
     </div>
-    <div class="space-y-0.5">
-      <div id="hero-lb-title" class="text-base font-extrabold text-gold-300 font-serif">Foto Galeri YPPBH</div>
-      <div id="hero-lb-sub" class="text-xs text-emerald-200">Mojogeneng, Jatirejo, Mojokerto</div>
+
+    <!-- Minimalist Caption Bar -->
+    <div class="space-y-0.5 pt-1 border-t border-emerald-900/60">
+      <div id="hero-lb-title" class="text-sm sm:text-base font-extrabold text-gold-300 font-serif">Foto YPPBH</div>
+      <div id="hero-lb-sub" class="text-[11px] text-emerald-200">Usap layar atau tekan panah keyboard untuk geser foto</div>
     </div>
+
   </div>
 </div>
 
@@ -337,7 +345,7 @@ export const HERO_SLIDES = [
     });
   });
 
-  // Touch Swipe Support for Mobile
+  // Touch Swipe Support for Hero Slider
   let startX = 0;
   sliderBox?.addEventListener('touchstart', (e) => {
     startX = e.touches[0].clientX;
@@ -346,7 +354,7 @@ export const HERO_SLIDES = [
   sliderBox?.addEventListener('touchend', (e) => {
     const endX = e.changedTouches[0].clientX;
     const diffX = startX - endX;
-    if (Math.abs(diffX) > 40) {
+    if (Math.abs(diffX) > 35) {
       if (diffX > 0) updateSlide(currentIdx + 1);
       else updateSlide(currentIdx - 1);
     }
@@ -368,15 +376,23 @@ export const HERO_SLIDES = [
   const lbTitle = document.getElementById('hero-lb-title');
   const lbSub = document.getElementById('hero-lb-sub');
   const lbClose = document.getElementById('close-hero-lightbox');
-  const lbPrev = document.getElementById('hero-lb-prev');
-  const lbNext = document.getElementById('hero-lb-next');
+  const lbAreaPrev = document.getElementById('hero-lb-area-prev');
+  const lbAreaNext = document.getElementById('hero-lb-area-next');
+  const lbImageBox = document.getElementById('hero-lb-image-box');
 
   let lbIdx = 0;
 
   const updateLb = (idx: number) => {
     lbIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
     const item = HERO_SLIDES[lbIdx];
-    if (lbImg) lbImg.src = item.gambar;
+    if (lbImg) {
+      lbImg.style.opacity = '0.3';
+      setTimeout(() => {
+        lbImg.src = item.gambar;
+        lbImg.alt = item.judul;
+        lbImg.style.opacity = '1';
+      }, 100);
+    }
     if (lbTitle) lbTitle.innerText = item.judul;
     if (lbSub) lbSub.innerText = item.sub;
   };
@@ -397,8 +413,34 @@ export const HERO_SLIDES = [
     }
   });
 
-  lbPrev?.addEventListener('click', () => updateLb(lbIdx - 1));
-  lbNext?.addEventListener('click', () => updateLb(lbIdx + 1));
+  lbAreaPrev?.addEventListener('click', () => updateLb(lbIdx - 1));
+  lbAreaNext?.addEventListener('click', () => updateLb(lbIdx + 1));
+
+  // Lightbox Touch Swipe & Keyboard Navigation
+  let lbStartX = 0;
+  lbImageBox?.addEventListener('touchstart', (e) => {
+    lbStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  lbImageBox?.addEventListener('touchend', (e) => {
+    const lbEndX = e.changedTouches[0].clientX;
+    const diffX = lbStartX - lbEndX;
+    if (Math.abs(diffX) > 35) {
+      if (diffX > 0) updateLb(lbIdx + 1);
+      else updateLb(lbIdx - 1);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (lbModal && !lbModal.classList.contains('hidden')) {
+      if (e.key === 'ArrowRight') updateLb(lbIdx + 1);
+      if (e.key === 'ArrowLeft') updateLb(lbIdx - 1);
+      if (e.key === 'Escape') {
+        lbModal.classList.remove('flex');
+        lbModal.classList.add('hidden');
+      }
+    }
+  });
 
   // Promo Popup Modal Close Handler
   const promoPopup = document.getElementById('promo-popup');
