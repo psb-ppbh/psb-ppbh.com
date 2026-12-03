@@ -21,15 +21,15 @@ import { YAYASAN_INFO } from '../data/psbData';
         <div class="w-20 h-1.5 bg-gold-500 mx-auto rounded-full"></div>
       </div>
 
-      <!-- Audio Control Panel (Female Voice Narrator & Ambient Music) -->
+      <!-- Audio Control Panel (Natural Female Voice Narrator & Soft Ambient Music) -->
       <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white p-5 rounded-3xl border-2 border-gold-400 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gold-400 text-emerald-950 font-bold text-xl flex items-center justify-center shadow">
+          <div class="w-12 h-12 rounded-2xl bg-gold-400 text-emerald-950 font-bold text-2xl flex items-center justify-center shadow">
             🎙️
           </div>
           <div class="text-left">
-            <div class="text-xs font-extrabold text-gold-300 uppercase tracking-wider">Fitur Narator Presentasi</div>
-            <div class="text-xs text-emerald-100">Suara Narator Wanita Halus & Musik Latar Ilustrasi</div>
+            <div class="text-xs font-extrabold text-gold-300 uppercase tracking-wider">Fitur Narator Presentasi Interaktif</div>
+            <div class="text-xs text-emerald-100">Suara Narator Wanita Halus Natural & Musik Ilustrasi Latar</div>
           </div>
         </div>
 
@@ -37,17 +37,17 @@ import { YAYASAN_INFO } from '../data/psbData';
           <button
             type="button"
             id="toggle-voice-btn"
-            class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 border border-gold-400/60 rounded-xl text-xs font-extrabold text-white flex items-center gap-2 shadow cursor-pointer"
+            class="px-4 py-2.5 bg-emerald-900 hover:bg-emerald-800 border border-gold-400/60 rounded-xl text-xs font-extrabold text-white flex items-center gap-2 shadow cursor-pointer transition-colors"
           >
-            <span id="voice-icon">🔊</span> <span id="voice-status">Narator Suara: AKTIF</span>
+            <span id="voice-icon">🔊</span> <span id="voice-status">Suara Narator: AKTIF</span>
           </button>
 
           <button
             type="button"
             id="toggle-music-btn"
-            class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 border border-gold-400/60 rounded-xl text-xs font-extrabold text-white flex items-center gap-2 shadow cursor-pointer"
+            class="px-4 py-2.5 bg-emerald-900 hover:bg-emerald-800 border border-gold-400/60 rounded-xl text-xs font-extrabold text-white flex items-center gap-2 shadow cursor-pointer transition-colors"
           >
-            <span id="music-icon">🎵</span> <span id="music-status">Musik Latar: OFF</span>
+            <span id="music-icon">🎵</span> <span id="music-status">Musik Latar: AKTIF</span>
           </button>
         </div>
       </div>
@@ -57,14 +57,14 @@ import { YAYASAN_INFO } from '../data/psbData';
         <button
           type="button"
           id="tab-pendaftar"
-          class="px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer"
+          class="px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer"
         >
           📱 PILAR 1: Pengalaman Pendaftar
         </button>
         <button
           type="button"
           id="tab-panitia"
-          class="px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer"
+          class="px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer"
         >
           📱 PILAR 2: Pengalaman Panitia
         </button>
@@ -79,7 +79,7 @@ import { YAYASAN_INFO } from '../data/psbData';
             <span class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-widest block" id="stage-pillar-label">PILAR 1: PENGALAMAN PENDAFTAR</span>
             <h3 class="text-xl sm:text-2xl font-extrabold font-serif text-emerald-950" id="stage-step-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h3>
           </div>
-          <span class="px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-xs rounded-full shadow" id="stage-step-badge">Langkah 1 dari 4</span>
+          <span class="px-3.5 py-1 bg-gold-400 text-emerald-950 font-extrabold text-xs rounded-full shadow" id="stage-step-badge">Langkah 1 dari 4</span>
         </div>
 
         <!-- Simulated Interactive Phone / Screen Mockup -->
@@ -87,7 +87,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
           <!-- Mockup Visual Display -->
           <div class="lg:col-span-6 flex justify-center">
-            <div class="w-full max-w-sm bg-emerald-950 border-4 border-emerald-900 rounded-[2.5rem] p-4 shadow-2xl space-y-4 text-white relative overflow-hidden" id="phone-screen-mockup">
+            <div class="w-full max-w-sm bg-emerald-950 border-4 border-emerald-900 rounded-[2.5rem] p-5 shadow-2xl space-y-4 text-white relative overflow-hidden" id="phone-screen-mockup">
               <!-- Content inserted dynamically -->
             </div>
           </div>
@@ -95,21 +95,24 @@ import { YAYASAN_INFO } from '../data/psbData';
           <!-- Explanation Copy & Audio Trigger -->
           <div class="lg:col-span-6 space-y-5 text-left">
             <div class="p-5 bg-cream-50 border border-sage-200 rounded-2xl space-y-2">
-              <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider">🎙️ Narasi Penjelasan:</div>
+              <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center justify-between">
+                <span>🎙️ Narasi Penjelasan Resmi:</span>
+                <span class="text-[10px] text-emerald-700 font-mono">Suara Wanita Halus</span>
+              </div>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-serif text-justify" id="stage-narration-text">
                 Calon wali santri membuka website resmi psb-yppbh.com melalui browser smartphone. Wali santri cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik tanpa direpotkan mengunggah berkas persyaratan di awal.
               </p>
             </div>
 
             <!-- Simulation Controls -->
-            <div class="flex items-center gap-3 pt-2">
-              <button type="button" id="prev-step-btn" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
+            <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+              <button type="button" id="prev-step-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
                 ◀ Sebelum
               </button>
-              <button type="button" id="play-step-btn" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 font-extrabold text-xs shadow-lg hover:shadow-gold-500/20 transition-all cursor-pointer">
-                ▶ Putar Suara Narator & Tampilkan Animasi
+              <button type="button" id="play-step-btn" class="w-full flex-1 py-4 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs shadow-lg transition-all cursor-pointer">
+                ▶ Putar Narator & Musik Latar 🎵
               </button>
-              <button type="button" id="next-step-btn" class="px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer">
+              <button type="button" id="next-step-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer">
                 Lanjut ➔
               </button>
             </div>
@@ -125,9 +128,9 @@ import { YAYASAN_INFO } from '../data/psbData';
 
 <script is:inline>
   var isVoiceActive = true;
-  var isMusicActive = false;
+  var isMusicActive = true;
   var audioCtx = null;
-  var musicOsc = null;
+  var musicTimer = null;
 
   var currentPillar = 'pendaftar'; // 'pendaftar' or 'panitia'
   var currentStepIdx = 0;
@@ -136,7 +139,7 @@ import { YAYASAN_INFO } from '../data/psbData';
     {
       title: "1. Pendaftaran Cepat & Tanpa Beban di HP",
       badge: "Langkah 1 dari 4",
-      narration: "Calon wali santri membuka website resmi psb-yppbh.com melalui browser smartphone. Wali santri cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik tanpa direpotkan mengunggah berkas persyaratan di awal.",
+      narration: "Calon wali santri membuka website resmi psb-yppbh.com melalui browser smartphone. Wali santri cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik, tanpa direpotkan mengunggah berkas persyaratan di awal.",
       mockupHtml: `
         <div class="text-center space-y-2 border-b border-emerald-800 pb-3">
           <div class="text-[10px] text-gold-400 font-bold">psb-yppbh.com</div>
@@ -257,9 +260,9 @@ import { YAYASAN_INFO } from '../data/psbData';
       `
     },
     {
-      title: "3. Pemeriksaan Berkas Dokumen R2 Santri",
+      title: "3. Pemeriksaan Berkas Dokumen Santri",
       badge: "Langkah 3 dari 4",
-      narration: "Panitia dapat memeriksa dokumen persyaratan Kartu Keluarga, KTP, dan Ijazah yang diunggah wali santri secara rapi dan terenkripsi dari portal dash.psb-yppbh.com.",
+      narration: "Panitia dapat memeriksa dokumen persyaratan Kartu Keluarga, KTP, dan Ijazah yang diunggah wali santri secara rapi dan aman dari portal dash.psb-yppbh.com.",
       mockupHtml: `
         <div class="p-3 bg-white text-slate-800 rounded-2xl space-y-2 text-left text-xs border border-gold-400">
           <div class="font-bold text-emerald-950 border-b pb-1">Dokumen Berkas Pendaftar</div>
@@ -292,12 +295,15 @@ import { YAYASAN_INFO } from '../data/psbData';
 
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'id-ID';
-    utterance.pitch = 1.05;
-    utterance.rate = 0.92;
+    utterance.pitch = 1.0;
+    utterance.rate = 0.88; // Warm, smooth, natural female cadence
 
     var voices = window.speechSynthesis.getVoices();
-    var idVoice = voices.find(v => v.lang.includes('id') || v.name.includes('Indonesian') || v.name.includes('Gadis') || v.name.includes('Female'));
-    if (idVoice) utterance.voice = idVoice;
+    // Prioritize natural female Indonesian voices
+    var femaleVoice = voices.find(v => (v.lang.includes('id') || v.lang.includes('ID')) && (v.name.includes('Google') || v.name.includes('Damayanti') || v.name.includes('Gadis') || v.name.includes('Female') || v.name.includes('Indonesi')));
+    if (femaleVoice) {
+      utterance.voice = femaleVoice;
+    }
 
     window.speechSynthesis.speak(utterance);
   }
@@ -312,25 +318,38 @@ import { YAYASAN_INFO } from '../data/psbData';
         audioCtx.resume();
       }
 
-      if (musicOsc) musicOsc.stop();
+      stopSoftAmbientMusic();
 
-      musicOsc = audioCtx.createOscillator();
-      var gainNode = audioCtx.createGain();
+      // Soft soothing pentatonic chord notes (C4, E4, G4, B4, D5)
+      var freqs = [261.63, 329.63, 392.00, 493.88, 587.33];
+      var now = audioCtx.currentTime;
 
-      musicOsc.type = 'sine';
-      musicOsc.frequency.setValueAtTime(440, audioCtx.currentTime); // Soft A4 chime
-      gainNode.gain.setValueAtTime(0.02, audioCtx.currentTime); // Very soft volume
+      freqs.forEach(function(f, i) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
 
-      musicOsc.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      musicOsc.start();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+
+        // Soft, relaxing volume envelope
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.015, now + 1.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.0);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now + i * 0.3);
+        osc.stop(now + 5.5);
+      });
+
+      // Repeat chord melody every 5 seconds
+      musicTimer = setTimeout(playSoftAmbientMusic, 5200);
     } catch(e) {}
   }
 
   function stopSoftAmbientMusic() {
-    if (musicOsc) {
-      try { musicOsc.stop(); } catch(e) {}
-    }
+    if (musicTimer) clearTimeout(musicTimer);
   }
 
   function renderStage() {
@@ -348,16 +367,16 @@ import { YAYASAN_INFO } from '../data/psbData';
   document.getElementById('tab-pendaftar').addEventListener('click', function() {
     currentPillar = 'pendaftar';
     currentStepIdx = 0;
-    this.className = 'px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer';
-    document.getElementById('tab-panitia').className = 'px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer';
+    this.className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer';
+    document.getElementById('tab-panitia').className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer';
     renderStage();
   });
 
   document.getElementById('tab-panitia').addEventListener('click', function() {
     currentPillar = 'panitia';
     currentStepIdx = 0;
-    this.className = 'px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer';
-    document.getElementById('tab-pendaftar').className = 'px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer';
+    this.className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer';
+    document.getElementById('tab-pendaftar').className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer';
     renderStage();
   });
 
@@ -366,6 +385,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       currentStepIdx--;
       renderStage();
       speakNarration(document.getElementById('stage-narration-text').innerText);
+      playSoftAmbientMusic();
     }
   });
 
@@ -375,6 +395,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       currentStepIdx++;
       renderStage();
       speakNarration(document.getElementById('stage-narration-text').innerText);
+      playSoftAmbientMusic();
     }
   });
 
@@ -385,7 +406,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   document.getElementById('toggle-voice-btn').addEventListener('click', function() {
     isVoiceActive = !isVoiceActive;
-    document.getElementById('voice-status').innerText = 'Narator Suara: ' + (isVoiceActive ? 'AKTIF' : 'OFF');
+    document.getElementById('voice-status').innerText = 'Suara Narator: ' + (isVoiceActive ? 'AKTIF' : 'OFF');
     if (!isVoiceActive && ('speechSynthesis' in window)) window.speechSynthesis.cancel();
   });
 
@@ -396,9 +417,12 @@ import { YAYASAN_INFO } from '../data/psbData';
     else stopSoftAmbientMusic();
   });
 
-  // Initial Load
-  window.speechSynthesis.onvoiceschanged = function() {
-    window.speechSynthesis.getVoices();
-  };
+  // Load Voices
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = function() {
+      window.speechSynthesis.getVoices();
+    };
+  }
+
   renderStage();
 </script>
