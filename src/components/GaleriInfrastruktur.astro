@@ -1,51 +1,69 @@
 ---
 export const GALERI_FASILITAS = [
   {
-    judul: 'Gedung MTs Salafiyah',
+    judul: 'Gedung MA Bidayatul Hidayah',
     kategori: 'Sekolah',
-    gambar: '/Gedung-MTS.jpg',
-    deskripsi: 'Gedung pembelajaran terpadu Madrasah Tsanawiyah Salafiyah Mojogeneng.'
+    gambar: '/Gedung-MA.webp',
+    deskripsi: 'Gedung utama tempat pembelajaran Madrasah Aliyah Bidayatul Hidayah.'
   },
   {
     judul: 'Gedung Utama SMK Bidayatul Hidayah',
     kategori: 'Sekolah',
-    gambar: '/Gedung-smk.jpg',
+    gambar: '/Gedung-smk.webp',
     deskripsi: 'Gedung laboratorium dan ruang teori modern SMK Bidayatul Hidayah (DKV).'
   },
   {
-    judul: 'Gedung MA Bidayatul Hidayah (Suasana Pagi)',
+    judul: 'Gedung MTs Salafiyah',
     kategori: 'Sekolah',
-    gambar: '/Gedumg-MA-pagi.jpg',
-    deskripsi: 'Suasana pagi hari lingkungan pembelajaran Madrasah Aliyah Bidayatul Hidayah.'
+    gambar: '/Gedung-MTS.webp',
+    deskripsi: 'Gedung pembelajaran terpadu Madrasah Tsanawiyah Salafiyah Mojogeneng.'
   },
   {
-    judul: 'Gedung MA Bidayatul Hidayah (Suasana Sore)',
+    judul: 'Gedung MI Salafiyah Bidayatul Hidayah',
     kategori: 'Sekolah',
-    gambar: '/Gedung-MA-sore-hari.jpg',
-    deskripsi: 'Suasana sore hari komplek MA Bidayatul Hidayah Mojogeneng.'
+    gambar: '/Gedung-MI.webp',
+    deskripsi: 'Gedung pembelajaran terpadu Madrasah Ibtidaiyah Salafiyah Mojogeneng.'
+  },
+  {
+    judul: 'Gedung RA Tsamrotut Tufulliyah',
+    kategori: 'Sekolah',
+    gambar: '/Gedung-RA.webp',
+    deskripsi: 'Gedung pendidikan anak usia dini dan taman kanak-kanak YPPBH.'
+  },
+  {
+    judul: 'Gedung Madin (Madrasah Diniyah)',
+    kategori: 'Sekolah',
+    gambar: '/Gedung-MADIN.webp',
+    deskripsi: 'Gedung pembelajaran diniyah & pendalaman kajian kitab kuning salaf.'
+  },
+  {
+    judul: 'Gedung GOR (Tahap Pembangunan)',
+    kategori: 'Komplek',
+    gambar: '/Gedung-GOR-pembangunan.webp',
+    deskripsi: 'Pembangunan Gedung Olahraga (GOR) & Aula Serbaguna Terpadu YPPBH.'
   },
   {
     judul: 'Kantor Layanan Utama PSB-YPPBH',
     kategori: 'Kantor',
-    gambar: '/Kantor-PSB-YPPBH.jpg',
+    gambar: '/Kantor-PSB-YPPBH.webp',
     deskripsi: 'Pusat pelayanan pendaftaran online & offline terpadu YPPBH Mojogeneng.'
   },
   {
     judul: 'Kantor Layanan SMK Bidayatul Hidayah',
     kategori: 'Kantor',
-    gambar: '/kantor-smk.jpg',
+    gambar: '/kantor-smk.webp',
     deskripsi: 'Ruang administrasi & pelayanan pendaftaran khusus SMK Bidayatul Hidayah.'
   },
   {
     judul: 'Landscape Komplek di Kampung Qur\'an',
     kategori: 'Komplek',
-    gambar: "/landscape-komplek-lembga-ditengah2-kampung-Qur'an.jpg",
+    gambar: "/landscape-komplek-lembga-ditengah2-kampung-Qur'an.webp",
     deskripsi: 'Pemandangan asri komplek pendidikan YPPBH di tengah lingkungan Kampung Qur\'an Mojogeneng.'
   },
   {
     judul: 'Momen Peresmian SMK Bidayatul Hidayah',
     kategori: 'Komplek',
-    gambar: '/peresmian-smk.jpg',
+    gambar: '/peresmian-smk.webp',
     deskripsi: 'Dokumentasi peresmian gedung SMK Bidayatul Hidayah Mojogeneng.'
   }
 ];
@@ -70,7 +88,7 @@ export const GALERI_FASILITAS = [
 
     <!-- Filter Buttons -->
     <div class="mt-8 flex flex-wrap justify-center gap-2" id="galeri-filter-btns">
-      <button data-filter="all" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-emerald-800 text-white shadow-md">Semua Foto (8)</button>
+      <button data-filter="all" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-emerald-800 text-white shadow-md">Semua Foto (11)</button>
       <button data-filter="Sekolah" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Gedung Sekolah</button>
       <button data-filter="Kantor" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Kantor Layanan</button>
       <button data-filter="Komplek" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Komplek Pesantren</button>
@@ -78,7 +96,7 @@ export const GALERI_FASILITAS = [
 
     <!-- Gallery Grid -->
     <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galeri-grid">
-      {GALERI_FASILITAS.map((item, idx) => (
+      {GALERI_FASILITAS.map((item) => (
         <div
           class="galeri-card bg-white rounded-3xl border border-sage-200 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
           data-kategori={item.kategori}
@@ -94,6 +112,11 @@ export const GALERI_FASILITAS = [
             <div class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-950/80 backdrop-blur-md text-gold-300 text-[10px] font-extrabold rounded-lg border border-gold-400/40 uppercase">
               {item.kategori}
             </div>
+            {item.judul.includes('Pembangunan') && (
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 bg-amber-500 text-emerald-950 text-[10px] font-extrabold rounded-lg shadow">
+                🏗️ Tahap Pembangunan
+              </div>
+            )}
           </div>
 
           <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
