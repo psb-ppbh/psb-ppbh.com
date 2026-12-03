@@ -36,8 +36,9 @@ export const YAYASAN_INFO = {
   domainResmi: "psb-yppbh.com",
   domainAdmin: "dash.psb-yppbh.com",
   pendiri: "KH. Moh. Yahdi Mathlab (Alm)",
+  ketuaYayasan: "KH. Agus Salim Yahdi",
   tahunBerdiri: 1948,
-  pengasuh: ["KH. Agus Salim Yahdi", "Kiai Nur Hasan"],
+  pengasuh: ["Kiai Nur Hasan"],
   alamat: "Jl. Pesantren, Mojogeneng, Kec. Jatirejo, Kab. Mojokerto - Kode Pos 61373",
   teleponWA: "081252304644",
   teleponWAFormatted: "0812 5230 4644",
@@ -122,6 +123,7 @@ export const KOMPLEK_ASRAMA: KomplekAsrama[] = [
   { id: 12, nama: 'Asrama Al Qurthuby Putri', kategori: 'Putri', kriteriaJenjang: 'Jenjang MI ke atas' },
   { id: 13, nama: 'Asrama Darus Salam', kategori: 'Putra', kriteriaJenjang: 'Jenjang MTs ke atas' },
   { id: 14, nama: 'Asrama Hidayatus Sibyan', kategori: 'Putra', kriteriaJenjang: 'Khusus Asrama Anak-anak Putra (Hanya MI)' },
+  { id: 15, nama: 'Asrama Kanzul Haq', kategori: 'Putri', kriteriaJenjang: 'Jenjang MI ke atas' },
 ];
 
 export const KEGIATAN_SANTRI = [
@@ -213,8 +215,8 @@ export const LINI_MASA_HISTORY = [
   {
     tahun: '2000-an',
     badge: 'Peluasan Asrama',
-    judul: 'Pertumbuhan 14 Komplek Asrama',
-    deskripsi: 'Pengembangan fasilitas hunian santri hingga menaungi 14 komplek asrama putra & putri berbasis pesantren.'
+    judul: 'Pertumbuhan 15 Komplek Asrama',
+    deskripsi: 'Pengembangan fasilitas hunian santri hingga menaungi 15 komplek asrama putra & putri berbasis pesantren.'
   },
   {
     tahun: '2020-an',
@@ -239,8 +241,8 @@ export const ARTIKEL_PESANTREN = [
     ringkasan: 'Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng resmi membuka pendaftaran siswa baru online terpadu untuk jenjang RA, MI, MTs, MA, dan SMK.'
   },
   {
-    slug: '14-komplek-asrama-ppbh',
-    judul: 'Mengenal 14 Komplek Asrama Fasilitas Bermukim Santri YPPBH',
+    slug: '15-komplek-asrama-ppbh',
+    judul: 'Mengenal 15 Komplek Asrama Fasilitas Bermukim Santri YPPBH',
     tanggal: '15 Februari 2027',
     kategori: 'Fasilitas',
     ringkasan: 'Ulasan fasilitas hunian santri putra dan putri di Mojogeneng dengan kriteria jenjang MI hingga MTs/MA/SMK ke atas.'
