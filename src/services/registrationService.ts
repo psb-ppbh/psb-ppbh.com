@@ -38,6 +38,13 @@ export class RegistrationRepository {
   static async submitQuickLead(data: Partial<PendaftarData>): Promise<{ success: boolean; id: string; message: string }> {
     const pendaftarId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
 
+    const payload = {
+      id: pendaftarId,
+      nama_lengkap: data.namaLengkap || 'Siswa Baru',
+      nomor_wa: data.nomorWa || '-',
+      lembaga_pilihan: data.lembagaPilihan || 'Sekolah Formal YPPBH'
+    };
+
     try {
       // 1. Direct REST API POST to Supabase PostgreSQL pendaftaran table
       await fetch(`${SUPABASE_URL}/rest/v1/pendaftaran`, {
@@ -48,15 +55,7 @@ export class RegistrationRepository {
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({
-          id: pendaftarId,
-          nama_lengkap: data.namaLengkap,
-          nomor_wa: data.nomorWa,
-          lembaga_pilihan: data.lembagaPilihan,
-          komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
-          status: 'Lead',
-          status_pembayaran: 'Belum Lunas'
-        })
+        body: JSON.stringify(payload)
       });
 
       // 2. Save to localStorage
@@ -117,14 +116,7 @@ export class RegistrationRepository {
         body: JSON.stringify({
           nama_lengkap: data.namaLengkap,
           nomor_wa: data.nomorWa,
-          lembaga_pilihan: data.lembagaPilihan,
-          komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
-          nik: data.nik || null,
-          nokk: data.nokk || null,
-          sekolah_asal: data.sekolahAsal || null,
-          alamat: data.alamatLengkap || null,
-          nama_ortu: data.namaOrangTua || null,
-          status: 'Pending'
+          lembaga_pilihan: data.lembagaPilihan
         })
       });
 
