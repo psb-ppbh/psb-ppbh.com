@@ -21,7 +21,38 @@ import { YAYASAN_INFO } from '../data/psbData';
         <div class="w-20 h-1.5 bg-gold-500 mx-auto rounded-full"></div>
       </div>
 
-      <!-- Audio Control Panel (Natural Female Voice Narrator & Soft Ambient Music) -->
+      <!-- Main Auto-Play Video Presentation Trigger Banner -->
+      <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4 relative overflow-hidden">
+        <div class="space-y-1">
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO OTOMATIS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-serif text-emerald-950">
+            Putar Presentasi Alur Kerja 1-Klik
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-900 font-semibold max-w-xl mx-auto">
+            Cukup 1 kali klik, presentasi akan berjalan otomatis dari Langkah 1 s.d. Selesai dilengkapi narator suara wanita dan musik latar!
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-1">
+          <button
+            type="button"
+            id="btn-autoplay-start"
+            class="w-full sm:w-auto px-8 py-4 bg-emerald-950 hover:bg-emerald-900 text-gold-300 border-2 border-gold-400 font-extrabold text-sm sm:text-base rounded-2xl shadow-xl transition-all hover:scale-105 cursor-pointer flex items-center justify-center gap-3"
+          >
+            <span class="text-xl">🎬</span> <span>PUTAR PRESENTASI OTOMATIS (1-KLIK)</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-autoplay-stop"
+            class="hidden w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs rounded-2xl shadow transition-all cursor-pointer"
+          >
+            ⏸️ Jeda Presentasi Otomatis
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio Control Settings (Female Voice Narrator & Ambient Music) -->
       <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white p-5 rounded-3xl border-2 border-gold-400 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-gold-400 text-emerald-950 font-bold text-2xl flex items-center justify-center shadow">
@@ -82,19 +113,27 @@ import { YAYASAN_INFO } from '../data/psbData';
           <span class="px-3.5 py-1 bg-gold-400 text-emerald-950 font-extrabold text-xs rounded-full shadow" id="stage-step-badge">Langkah 1 dari 4</span>
         </div>
 
-        <!-- Simulated Interactive Phone / Screen Mockup -->
+        <!-- Simulated Interactive Phone 3D Mockup -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-          <!-- Mockup Visual Display -->
+          <!-- Mockup Visual Display (Modern 3D Smartphone Frame) -->
           <div class="lg:col-span-6 flex justify-center">
-            <div class="w-full max-w-sm bg-emerald-950 border-4 border-emerald-900 rounded-[2.5rem] p-5 shadow-2xl space-y-4 text-white relative overflow-hidden" id="phone-screen-mockup">
-              <!-- Content inserted dynamically -->
+            <div class="w-full max-w-sm bg-slate-900 border-[10px] border-slate-900 rounded-[2.8rem] p-4 shadow-2xl space-y-3 text-white relative overflow-hidden ring-4 ring-emerald-800/40">
+              <!-- Smartphone Punch-Hole Camera Notch -->
+              <div class="w-16 h-3.5 bg-slate-900 rounded-full mx-auto mb-1 border border-slate-800 flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+              </div>
+
+              <!-- Inner Phone Screen Content -->
+              <div id="phone-screen-mockup" class="bg-emerald-950 rounded-[2rem] p-4 space-y-3 min-h-[320px] flex flex-col justify-between border border-emerald-800/80 shadow-inner">
+                <!-- Content inserted dynamically -->
+              </div>
             </div>
           </div>
 
           <!-- Explanation Copy & Audio Trigger -->
           <div class="lg:col-span-6 space-y-5 text-left">
-            <div class="p-5 bg-cream-50 border border-sage-200 rounded-2xl space-y-2">
+            <div class="p-5 bg-cream-50 border border-sage-200 rounded-2xl space-y-2 shadow-sm">
               <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center justify-between">
                 <span>🎙️ Narasi Penjelasan Resmi:</span>
                 <span class="text-[10px] text-emerald-700 font-mono">Suara Wanita Halus</span>
@@ -129,6 +168,8 @@ import { YAYASAN_INFO } from '../data/psbData';
 <script is:inline>
   var isVoiceActive = true;
   var isMusicActive = true;
+  var isAutoplayRunning = false;
+
   var audioCtx = null;
   var musicTimer = null;
 
@@ -146,7 +187,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       title: '2. Penerbitan Kartu Digital & QR Code Unik',
       badge: 'Langkah 2 dari 4',
       narration: 'Seketika pendaftaran berhasil dikirim, sistem menerbitkan Kartu Pendaftaran Digital resmi lengkap dengan QR Code unik. Kartu ini dapat disimpan langsung di smartphone orang tua siswa atau dicetak untuk dibawa saat tes seleksi.',
-      mockupHtml: '<div class="bg-gradient-to-br from-emerald-950 to-emerald-900 border border-gold-400 p-3 rounded-2xl space-y-2 text-left text-xs"><div class="flex justify-between items-center border-b border-emerald-800 pb-2"><span class="text-[9px] text-gold-400 font-bold">KARTU DIGITAL YPPBH</span><span class="bg-gold-400 text-emerald-950 px-1.5 py-0.5 rounded font-mono font-bold text-[9px]">YPPBH-2027-101928</span></div><div><div class="text-[9px] text-emerald-300">NAMA SISWA:</div><div class="font-bold text-white">Muhammad Bahrul Ulum</div></div><div class="flex justify-between items-center pt-2 border-t border-emerald-800"><span class="text-[9px] text-emerald-200">Scan QR Code Verifikasi:</span><div class="w-10 h-10 bg-white p-1 rounded border border-gold-400 text-emerald-950 font-bold text-[8px] flex items-center justify-center text-center">QR OK</div></div></div>'
+      mockupHtml: '<div class="bg-gradient-to-br from-emerald-950 to-emerald-900 border-2 border-gold-400 p-3 rounded-2xl space-y-2 text-left text-xs"><div class="flex justify-between items-center border-b border-emerald-800 pb-2"><span class="text-[9px] text-gold-400 font-bold">KARTU DIGITAL YPPBH</span><span class="bg-gold-400 text-emerald-950 px-1.5 py-0.5 rounded font-mono font-bold text-[9px]">YPPBH-2027-101928</span></div><div><div class="text-[9px] text-emerald-300">NAMA SISWA:</div><div class="font-bold text-white">Muhammad Bahrul Ulum</div></div><div class="flex justify-between items-center pt-2 border-t border-emerald-800"><span class="text-[9px] text-emerald-200">Scan QR Code Verifikasi:</span><div class="w-10 h-10 bg-white p-1 rounded border border-gold-400 text-emerald-950 font-bold text-[8px] flex items-center justify-center text-center shadow">QR OK</div></div></div>'
     },
     {
       title: '3. Upload Berkas Persyaratan Dari Rumah',
@@ -158,7 +199,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       title: '4. Kepastian Verifikasi Berkas & Lunas',
       badge: 'Langkah 4 dari 4',
       narration: 'Kapan pun QR Code pada kartu pendaftaran digital di-scan oleh siapa pun, halaman verifikasi resmi langsung menampilkan tanda centang hijau: Kartu Terverifikasi Resmi - Pembayaran Lunas dan Berkas Lengkap.',
-      mockupHtml: '<div class="bg-white text-slate-800 p-4 rounded-2xl text-center space-y-2 border-2 border-gold-400 shadow"><div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-300 text-lg font-bold flex items-center justify-center mx-auto">✓</div><div class="text-xs font-extrabold text-emerald-950">KARTU TERVERIFIKASI RESMI</div><div class="px-2 py-1 bg-emerald-100 text-emerald-900 rounded-lg font-bold text-[10px]">✅ LUNAS & BERKAS LENGKAP</div></div>'
+      mockupHtml: '<div class="bg-white text-slate-800 p-4 rounded-2xl text-center space-y-2 border-2 border-gold-400 shadow-xl"><div class="w-12 h-12 rounded-full bg-emerald-900 text-gold-300 text-xl font-bold flex items-center justify-center mx-auto shadow">✓</div><div class="text-xs font-extrabold text-emerald-950">KARTU TERVERIFIKASI RESMI</div><div class="px-2.5 py-1 bg-emerald-100 text-emerald-900 rounded-lg font-bold text-[10px]">✅ LUNAS & BERKAS LENGKAP</div></div>'
     }
   ];
 
@@ -173,13 +214,13 @@ import { YAYASAN_INFO } from '../data/psbData';
       title: '2. Verifikasi Pembayaran 1-Klik di HP',
       badge: 'Langkah 2 dari 4',
       narration: 'Setelah menghubungi orang tua siswa dan menerima konfirmasi transfer biaya pendaftaran Rp 200.000, panitia cukup menekan 1 tombol di HP Android untuk mengubah status pendaftar menjadi Lunas secara seketika.',
-      mockupHtml: '<div class="p-4 bg-emerald-900 border border-gold-400 rounded-2xl text-center space-y-2 text-xs"><div class="text-white font-bold">Konfirmasi Pembayaran Rp 200.000</div><div class="p-2 bg-gold-400 text-emerald-950 font-extrabold rounded-xl shadow cursor-pointer">✓ Tandai Lunas Pembayaran</div></div>'
+      mockupHtml: '<div class="p-4 bg-emerald-900 border-2 border-gold-400 rounded-2xl text-center space-y-2 text-xs"><div class="text-white font-bold">Konfirmasi Pembayaran Rp 200.000</div><div class="p-2.5 bg-gold-400 text-emerald-950 font-extrabold rounded-xl shadow cursor-pointer">✓ Tandai Lunas Pembayaran</div></div>'
     },
     {
       title: '3. Pemeriksaan Berkas Dokumen Siswa Baru',
       badge: 'Langkah 3 dari 4',
       narration: 'Panitia dapat memeriksa dokumen persyaratan Kartu Keluarga, KTP, dan Ijazah yang diunggah orang tua siswa secara rapi dan aman dari portal dash.psb-yppbh.com.',
-      mockupHtml: '<div class="p-3 bg-white text-slate-800 rounded-2xl space-y-2 text-left text-xs border border-gold-400"><div class="font-bold text-emerald-950 border-b pb-1">Dokumen Berkas Pendaftar</div><div class="flex gap-1.5"><span class="px-2 py-1 bg-emerald-100 text-emerald-900 font-bold rounded text-[9px]">📄 KK</span><span class="px-2 py-1 bg-emerald-100 text-emerald-900 font-bold rounded text-[9px]">🪪 KTP</span><span class="px-2 py-1 bg-emerald-100 text-emerald-900 font-bold rounded text-[9px]">🎓 Ijazah</span></div></div>'
+      mockupHtml: '<div class="p-3 bg-white text-slate-800 rounded-2xl space-y-2 text-left text-xs border-2 border-gold-400 shadow"><div class="font-bold text-emerald-950 border-b pb-1">Dokumen Berkas Pendaftar</div><div class="flex gap-1.5"><span class="px-2 py-1 bg-emerald-100 text-emerald-900 font-bold rounded text-[9px]">📄 KK</span><span class="px-2 py-1 bg-emerald-100 text-emerald-900 font-bold rounded text-[9px]">🪪 KTP</span><span class="px-2 py-1 bg-emerald-100 text-emerald-900 font-bold rounded text-[9px]">🎓 Ijazah</span></div></div>'
     },
     {
       title: '4. Ekspor Rekapitulasi Laporan Excel (.xlsx)',
@@ -189,8 +230,11 @@ import { YAYASAN_INFO } from '../data/psbData';
     }
   ];
 
-  function speakNarration(text) {
-    if (!isVoiceActive || !('speechSynthesis' in window)) return;
+  function speakNarration(text, onComplete) {
+    if (!isVoiceActive || !('speechSynthesis' in window)) {
+      if (onComplete) setTimeout(onComplete, 5000);
+      return;
+    }
     window.speechSynthesis.cancel();
 
     var utterance = new SpeechSynthesisUtterance(text);
@@ -203,8 +247,12 @@ import { YAYASAN_INFO } from '../data/psbData';
       return (v.lang.includes('id') || v.lang.includes('ID')) &&
              (v.name.includes('Google') || v.name.includes('Damayanti') || v.name.includes('Gadis') || v.name.includes('Female') || v.name.includes('Indonesi'));
     });
-    if (femaleVoice) {
-      utterance.voice = femaleVoice;
+    if (femaleVoice) utterance.voice = femaleVoice;
+
+    if (onComplete) {
+      utterance.onend = function() {
+        setTimeout(onComplete, 1200);
+      };
     }
 
     window.speechSynthesis.speak(utterance);
@@ -255,20 +303,62 @@ import { YAYASAN_INFO } from '../data/psbData';
     var steps = currentPillar === 'pendaftar' ? pendaftarSteps : panitiaSteps;
     var item = steps[currentStepIdx];
 
-    var labelEl = document.getElementById('stage-pillar-label');
-    var titleEl = document.getElementById('stage-step-title');
-    var badgeEl = document.getElementById('stage-step-badge');
-    var textEl = document.getElementById('stage-narration-text');
-    var mockupEl = document.getElementById('phone-screen-mockup');
+    document.getElementById('stage-pillar-label').innerText = currentPillar === 'pendaftar' ? 'PILAR 1: PENGALAMAN PENDAFTAR' : 'PILAR 2: PENGALAMAN PANITIA';
+    document.getElementById('stage-step-title').innerText = item.title;
+    document.getElementById('stage-step-badge').innerText = item.badge;
+    document.getElementById('stage-narration-text').innerText = item.narration;
+    document.getElementById('phone-screen-mockup').innerHTML = item.mockupHtml;
+  }
 
-    if (labelEl) labelEl.innerText = currentPillar === 'pendaftar' ? 'PILAR 1: PENGALAMAN PENDAFTAR' : 'PILAR 2: PENGALAMAN PANITIA';
-    if (titleEl) titleEl.innerText = item.title;
-    if (badgeEl) badgeEl.innerText = item.badge;
-    if (textEl) textEl.innerText = item.narration;
-    if (mockupEl) mockupEl.innerHTML = item.mockupHtml;
+  function advanceAutoplay() {
+    if (!isAutoplayRunning) return;
+
+    var steps = currentPillar === 'pendaftar' ? pendaftarSteps : panitiaSteps;
+
+    if (currentStepIdx < steps.length - 1) {
+      currentStepIdx++;
+      renderStage();
+      speakNarration(document.getElementById('stage-narration-text').innerText, advanceAutoplay);
+    } else if (currentPillar === 'pendaftar') {
+      currentPillar = 'panitia';
+      currentStepIdx = 0;
+      document.getElementById('tab-panitia').className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer';
+      document.getElementById('tab-pendaftar').className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer';
+      renderStage();
+      speakNarration(document.getElementById('stage-narration-text').innerText, advanceAutoplay);
+    } else {
+      stopAutoplay();
+      alert('🎉 Presentasi Simulasi Alur Layanan Terpadu PSB YPPBH Selesai!');
+    }
+  }
+
+  function stopAutoplay() {
+    isAutoplayRunning = false;
+    document.getElementById('btn-autoplay-start').classList.remove('hidden');
+    document.getElementById('btn-autoplay-stop').classList.add('hidden');
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    stopSoftAmbientMusic();
   }
 
   // Event Handlers
+  document.getElementById('btn-autoplay-start').addEventListener('click', function() {
+    isAutoplayRunning = true;
+    currentPillar = 'pendaftar';
+    currentStepIdx = 0;
+
+    document.getElementById('tab-pendaftar').className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-gold-300 border-2 border-gold-400 shadow-md cursor-pointer';
+    document.getElementById('tab-panitia').className = 'px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-slate-700 border border-slate-300 hover:bg-emerald-50 cursor-pointer';
+
+    document.getElementById('btn-autoplay-start').classList.add('hidden');
+    document.getElementById('btn-autoplay-stop').classList.remove('hidden');
+
+    renderStage();
+    playSoftAmbientMusic();
+    speakNarration(document.getElementById('stage-narration-text').innerText, advanceAutoplay);
+  });
+
+  document.getElementById('btn-autoplay-stop').addEventListener('click', stopAutoplay);
+
   document.getElementById('tab-pendaftar').addEventListener('click', function() {
     currentPillar = 'pendaftar';
     currentStepIdx = 0;
