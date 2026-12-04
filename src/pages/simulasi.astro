@@ -26,12 +26,12 @@ import { YAYASAN_INFO } from '../data/psbData';
         <!-- STATE 1: INITIAL GOLD PRESENTATION TRIGGER BANNER -->
         <div id="banner-state-initial" class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
           <div class="space-y-1.5">
-            <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI 1-KLIK (TANPA SCROLL)</span>
+            <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO OTOMATIS & ANTI-TIDUR</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
               Putar Presentasi Alur Kerja 1-Klik
             </h2>
             <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-              Ketuk tombol di bawah ini, area ini akan langsung berganti menjadi layar presentasi otomatis dari awal sampai selesai dilengkapi narator suara wanita dan musik latar.
+              Ketuk tombol di bawah ini, layar otomatis menjadi Layar Penuh Video (Anti-Tidur) dari awal sampai selesai dilengkapi narator suara dan musik latar.
             </p>
           </div>
 
@@ -41,12 +41,12 @@ import { YAYASAN_INFO } from '../data/psbData';
               id="btn-start-autoplay-top"
               class="w-full sm:w-auto px-8 py-4 bg-emerald-950 hover:bg-emerald-900 text-gold-300 border-2 border-gold-400 font-extrabold text-sm sm:text-base rounded-2xl shadow-xl transition-all hover:scale-105 cursor-pointer inline-flex items-center justify-center gap-3"
             >
-              <span class="text-2xl">🎬</span> <span>PUTAR PRESENTASI OTOMATIS SEKARANG</span>
+              <span class="text-2xl">🎬</span> <span>PUTAR PRESENTASI LAYAR PENUH (1-KLIK)</span>
             </button>
           </div>
         </div>
 
-        <!-- STATE 2: ACTIVE TRANSFORMED PRESENTATION SCREEN (SWAPPED IN-PLACE, NO SCROLL) -->
+        <!-- STATE 2: ACTIVE TRANSFORMED PRESENTATION SCREEN (FULLSCREEN READY, NO SCROLL) -->
         <div id="banner-state-active" class="hidden bg-white border-2 border-gold-400 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6 relative">
 
           <!-- Small Sleek Top Control Bar -->
@@ -54,6 +54,7 @@ import { YAYASAN_INFO } from '../data/psbData';
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-emerald-600 animate-ping"></span>
               <span class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider font-serif" id="stage-pillar-label">PILAR 1: PENGALAMAN PENDAFTAR</span>
+              <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-md border border-emerald-300 hidden sm:inline-block">🔒 Screen Wake-Lock: Anti-Tidur</span>
             </div>
 
             <!-- Small Pause/Stop Button -->
@@ -63,7 +64,7 @@ import { YAYASAN_INFO } from '../data/psbData';
               class="px-3.5 py-1.5 bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs rounded-xl shadow transition-all flex items-center gap-1.5 cursor-pointer"
               title="Jeda Simulasi"
             >
-              <span>⏸️</span> <span>Jeda</span>
+              <span>⏸️</span> <span>Jeda / Keluar</span>
             </button>
           </div>
 
@@ -144,6 +145,7 @@ import { YAYASAN_INFO } from '../data/psbData';
   var isVoiceActive = true;
   var isMusicActive = true;
   var isAutoplayRunning = false;
+  var wakeLock = null;
 
   var audioCtx = null;
   var musicTimer = null;
@@ -156,7 +158,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       title: '1. Pendaftaran Cepat & Tanpa Beban di HP',
       badge: 'Langkah 1 dari 4',
       narration: 'Calon orang tua siswa membuka website resmi psb-yppbh.com melalui browser smartphone. Orang tua siswa cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik, tanpa direpotkan mengunggah berkas persyaratan di awal.',
-      mockupHtml: '<div class="text-center space-y-2 border-b border-emerald-800 pb-2"><div class="text-[10px] text-gold-400 font-mono font-bold bg-emerald-900 px-2 py-0.5 rounded-full inline-block border border-gold-400/40">🌐 https://psb-yppbh.com</div><div class="text-xs font-bold font-serif text-white flex items-center justify-center gap-1.5"><span>👨‍👩‍👦 Orang Tua Siswa Mendaftar</span></div></div><div class="space-y-2 text-xs text-left"><div class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NAMA CALON SISWA:</span><span class="font-extrabold text-white">Muhammad Bahrul Ulum</span></div><div class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NO. WHATSAPP WALI:</span><span class="font-extrabold text-white">081234567890</span></div><div class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">SEKOLAH FORMAL:</span><span class="font-extrabold text-gold-300">MTs Salafiyah</span></div><div class="p-2.5 bg-gradient-to-r from-gold-400 to-amber-400 text-emerald-950 font-extrabold text-center rounded-xl shadow mt-2 flex items-center justify-center gap-2"><span>✍️ Mengetik 30 Detik...</span> <span>➔</span></div></div>'
+      mockupHtml: '<div class="text-center space-y-2 border-b border-emerald-800 pb-3"><div class="text-[10px] text-gold-400 font-mono font-bold bg-emerald-900 px-2 py-0.5 rounded-full inline-block border border-gold-400/40">🌐 https://psb-yppbh.com</div><div class="text-xs font-bold font-serif text-white flex items-center justify-center gap-1.5"><span>👨‍👩‍👦 Orang Tua Siswa Mendaftar</span></div></div><div class="space-y-2 text-xs text-left"><div class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NAMA CALON SISWA:</span><span class="font-extrabold text-white">Muhammad Bahrul Ulum</span></div><div class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NO. WHATSAPP WALI:</span><span class="font-extrabold text-white">081234567890</span></div><div class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">SEKOLAH FORMAL:</span><span class="font-extrabold text-gold-300">MTs Salafiyah</span></div><div class="p-2.5 bg-gradient-to-r from-gold-400 to-amber-400 text-emerald-950 font-extrabold text-center rounded-xl shadow mt-2 flex items-center justify-center gap-2"><span>✍️ Mengetik 30 Detik...</span> <span>➔</span></div></div>'
     },
     {
       title: '2. Penerbitan Kartu Digital & QR Code Unik',
@@ -204,6 +206,45 @@ import { YAYASAN_INFO } from '../data/psbData';
       mockupHtml: '<div class="p-4 bg-emerald-900 border-2 border-gold-400 rounded-2xl text-center space-y-2.5 text-xs shadow-xl"><div class="text-gold-300 font-extrabold">Rekapitulasi Laporan Excel</div><div class="p-3 bg-emerald-800 text-white font-extrabold rounded-xl shadow border border-gold-400/40 flex items-center justify-center gap-2"><span>📊</span> <span>Download Rekap_PSB_YPPBH_2027.xlsx</span></div></div>'
     }
   ];
+
+  // Request HTML5 Screen Wake-Lock API to prevent phone display from sleeping
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        wakeLock = await navigator.wakeLock.request('screen');
+      }
+    } catch (err) {}
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock !== null) {
+      try { wakeLock.release(); } catch(e) {}
+      wakeLock = null;
+    }
+  }
+
+  // Request Fullscreen Mode for Phone Video Experience
+  function requestFullscreenMode() {
+    var stageEl = document.getElementById('main-presentation-stage');
+    if (!stageEl) return;
+    try {
+      if (stageEl.requestFullscreen) {
+        stageEl.requestFullscreen();
+      } else if (stageEl.webkitRequestFullscreen) {
+        stageEl.webkitRequestFullscreen();
+      }
+    } catch(e) {}
+  }
+
+  function exitFullscreenMode() {
+    try {
+      if (document.exitFullscreen && document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen && document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      }
+    } catch(e) {}
+  }
 
   function speakNarration(text, onComplete) {
     if (!isVoiceActive || !('speechSynthesis' in window)) {
@@ -310,6 +351,12 @@ import { YAYASAN_INFO } from '../data/psbData';
     currentPillar = 'pendaftar';
     currentStepIdx = 0;
 
+    // Request Screen Wake Lock (Anti-Tidur Layar HP)
+    requestWakeLock();
+
+    // Request Fullscreen Mode for Video Presentation Experience
+    requestFullscreenMode();
+
     // Morph Banner into Transformed Active Presentation Stage in-place
     document.getElementById('banner-state-initial').classList.add('hidden');
     document.getElementById('banner-state-active').classList.remove('hidden');
@@ -321,6 +368,9 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   function stopAutoplay() {
     isAutoplayRunning = false;
+    releaseWakeLock();
+    exitFullscreenMode();
+
     document.getElementById('banner-state-active').classList.add('hidden');
     document.getElementById('banner-state-initial').classList.remove('hidden');
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
