@@ -90,14 +90,17 @@ const {
 
     <meta name="theme-color" content="#1B4D3E" />
 
-    <!-- Strict Static Single Page Mobile & Desktop PDF Print CSS -->
+    <!-- Strict Single Page PDF Print CSS (Eliminates Blank 2nd Page on Mobile) -->
     <style is:global>
       @media print {
         @page {
           size: A4 portrait;
-          margin: 10mm;
+          margin: 0 !important;
         }
         html, body {
+          height: 100vh !important;
+          max-height: 100vh !important;
+          overflow: hidden !important;
           background: #ffffff !important;
           margin: 0 !important;
           padding: 0 !important;
@@ -109,20 +112,23 @@ const {
           display: none !important;
         }
         #global-reg-modal {
-          display: block !important;
-          position: static !important;
-          inset: auto !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          position: fixed !important;
+          inset: 0 !important;
           background: #ffffff !important;
           padding: 0 !important;
           margin: 0 !important;
-          width: 100% !important;
-          height: auto !important;
-          box-shadow: none !important;
-          border: none !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          max-height: 100vh !important;
+          overflow: hidden !important;
+          z-index: 999999 !important;
         }
         #global-reg-modal > div {
           max-width: 100% !important;
-          margin: 0 !important;
+          margin: 0 auto !important;
           padding: 0 !important;
           border: none !important;
           background: #ffffff !important;
@@ -141,9 +147,9 @@ const {
         }
         #m-card-digital-pass {
           display: block !important;
-          margin: 20px auto !important;
-          width: 100% !important;
-          max-width: 520px !important;
+          margin: 0 auto !important;
+          width: 90% !important;
+          max-width: 500px !important;
           border: 3px solid #facc15 !important;
           background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #052e16 100%) !important;
           color: #ffffff !important;
@@ -553,7 +559,10 @@ const {
         (document.getElementById('m-card-nama') as HTMLElement).innerText = nama;
         (document.getElementById('m-card-wa') as HTMLElement).innerText = wa;
         (document.getElementById('m-card-lembaga') as HTMLElement).innerText = lembaga;
-        (document.getElementById('m-card-qr') as HTMLImageElement).src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://psb-yppbh.com/verify?id=' + currentLeadId)}`;
+
+        // Generate Scannable QR Code URL containing Student ID, Name, WA, and School Name
+        const qrVerificationUrl = `https://psb-yppbh.com/verify?id=${currentLeadId}&nama=${encodeURIComponent(nama)}&wa=${encodeURIComponent(wa)}&lembaga=${encodeURIComponent(lembaga)}`;
+        (document.getElementById('m-card-qr') as HTMLImageElement).src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrVerificationUrl)}`;
 
         const waText = encodeURIComponent(`Assalamu'alaikum Panitia PSB YPPBH, saya telah mendaftar online.\n*ID Pendaftaran:* ${currentLeadId}\n*Nama:* ${nama}\n*Sekolah:* ${lembaga}`);
         (document.getElementById('m-wa-confirm-btn') as HTMLAnchorElement).href = `https://wa.me/6281252304644?text=${waText}`;
@@ -656,9 +665,11 @@ const {
           logoImg.crossOrigin = 'anonymous';
           logoImg.src = '/logo-ppbh.png';
 
+          const qrVerificationUrl = `https://psb-yppbh.com/verify?id=${currentLeadId || 'YPPBH-2027-647846'}&nama=${encodeURIComponent(currentNama || 'Muhammad Bahrul Ulum')}&wa=${encodeURIComponent(currentWa || '081234567890')}&lembaga=${encodeURIComponent(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah')}`;
+
           const qrImg = new Image();
           qrImg.crossOrigin = 'anonymous';
-          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://psb-yppbh.com/verify?id=' + (currentLeadId || 'YPPBH-2027-647846'))}`;
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrVerificationUrl)}`;
 
           let loadedCount = 0;
           const triggerInstantDownload = () => {

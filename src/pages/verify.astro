@@ -88,6 +88,9 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   const urlParams = new URLSearchParams(window.location.search);
   const pendaftarId = urlParams.get('id') || 'YPPBH-2027-001';
+  const paramNama = urlParams.get('nama');
+  const paramWa = urlParams.get('wa');
+  const paramLembaga = urlParams.get('lembaga');
 
   (document.getElementById('verify-id') as HTMLElement).innerText = pendaftarId;
 
@@ -97,7 +100,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
       let studentData: any = null;
 
-      // 1. Try Supabase
+      // 1. Try Supabase Database first
       const { data } = await supabase
         .from('pendaftaran')
         .select('*')
@@ -126,6 +129,16 @@ import { YAYASAN_INFO } from '../data/psbData';
             };
           }
         }
+      }
+
+      // 3. Fallback to URL parameters passed in QR Code
+      if (!studentData && (paramNama || paramLembaga)) {
+        studentData = {
+          nama: paramNama || 'Siswa Baru Terdaftar',
+          lembaga: paramLembaga || 'Sekolah Formal YPPBH',
+          wa: paramWa || '-',
+          statusBayar: 'Belum Lunas'
+        };
       }
 
       if (studentData) {
@@ -157,15 +170,15 @@ import { YAYASAN_INFO } from '../data/psbData';
           }
         }
       } else {
-        (document.getElementById('verify-nama') as HTMLElement).innerText = 'Siswa Baru Terdaftar';
-        (document.getElementById('verify-lembaga') as HTMLElement).innerText = 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-        (document.getElementById('verify-wa') as HTMLElement).innerText = '-';
+        (document.getElementById('verify-nama') as HTMLElement).innerText = paramNama || 'Calon Siswa Terverifikasi';
+        (document.getElementById('verify-lembaga') as HTMLElement).innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
+        (document.getElementById('verify-wa') as HTMLElement).innerText = paramWa || '-';
       }
 
     } catch (e) {
-      (document.getElementById('verify-nama') as HTMLElement).innerText = 'Siswa Baru Terdaftar';
-      (document.getElementById('verify-lembaga') as HTMLElement).innerText = 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-      (document.getElementById('verify-wa') as HTMLElement).innerText = '-';
+      (document.getElementById('verify-nama') as HTMLElement).innerText = paramNama || 'Calon Siswa Terverifikasi';
+      (document.getElementById('verify-lembaga') as HTMLElement).innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
+      (document.getElementById('verify-wa') as HTMLElement).innerText = paramWa || '-';
     }
   }
 
