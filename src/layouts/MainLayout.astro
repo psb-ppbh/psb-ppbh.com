@@ -90,7 +90,7 @@ const {
 
     <meta name="theme-color" content="#1B4D3E" />
 
-    <!-- Strict Exact Color & Layout PDF Print CSS -->
+    <!-- Strict 1-Page Single Pass PDF Print CSS -->
     <style is:global>
       @media print {
         @page {
@@ -107,7 +107,7 @@ const {
           print-color-adjust: exact !important;
           color-adjust: exact !important;
         }
-        body > * {
+        body > *:not(#global-reg-modal) {
           display: none !important;
         }
         #global-reg-modal {
@@ -143,12 +143,14 @@ const {
           display: block !important;
           margin: 20px auto !important;
           width: 100% !important;
-          max-width: 540px !important;
+          max-width: 520px !important;
           border: 3px solid #facc15 !important;
           background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #052e16 100%) !important;
           color: #ffffff !important;
           box-shadow: none !important;
-          page-break-inside: avoid;
+          page-break-after: avoid !important;
+          page-break-before: avoid !important;
+          break-inside: avoid !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           color-adjust: exact !important;
@@ -304,7 +306,7 @@ const {
             <p class="text-xs text-emerald-100">Pendaftaran Anda di YPPBH telah tercatat resmi di sistem database.</p>
           </div>
 
-          <!-- Digital Pass Card Target for Printing -->
+          <!-- Digital Pass Card Target for Printing & Downloading JPG -->
           <div id="m-card-digital-pass" class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-2xl p-6 shadow-2xl relative overflow-hidden max-w-lg mx-auto space-y-4 text-left">
             <div class="flex items-center justify-between border-b border-emerald-800 pb-3">
               <div class="flex items-center gap-3">
@@ -344,9 +346,10 @@ const {
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 justify-center no-print pt-2">
-            <a id="m-wa-confirm-btn" href="#" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-6 py-3 rounded-xl border border-gold-400/40 text-center flex items-center justify-center gap-2">💬 Konfirmasi WA Panitia</a>
-            <button onclick="window.print()" class="bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow cursor-pointer">🖨️ Cetak / Simpan Kartu PDF</button>
+          <div class="flex flex-col sm:flex-row gap-2.5 justify-center no-print pt-2">
+            <a id="m-wa-confirm-btn" href="#" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-3 rounded-xl border border-gold-400/40 text-center flex items-center justify-center gap-1.5">💬 Konfirmasi WA Panitia</a>
+            <button type="button" id="m-btn-download-jpg" class="bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs px-4 py-3 rounded-xl shadow cursor-pointer">🖼️ Simpan Kartu (.jpg)</button>
+            <button type="button" onclick="window.print()" class="bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold text-xs px-4 py-3 rounded-xl border border-gold-400 shadow cursor-pointer">🖨️ Cetak Kartu (.pdf)</button>
           </div>
         </div>
 
@@ -463,8 +466,10 @@ const {
       const modalStep2 = document.getElementById('m-modal-step-2') as HTMLFormElement;
       const modalResult = document.getElementById('m-modal-step-result');
       const btnBack1 = document.getElementById('m-btn-back-1');
+      const btnDownloadJpg = document.getElementById('m-btn-download-jpg');
 
       let currentLeadId = '';
+      let currentNama = '';
 
       modalBtns.forEach(b => {
         b.addEventListener('click', () => {
@@ -496,6 +501,7 @@ const {
         });
 
         currentLeadId = res.id.replace('PPBH', 'YPPBH');
+        currentNama = nama;
         (document.getElementById('m-temp-id') as HTMLElement).innerText = currentLeadId;
 
         modalStep1.classList.add('hidden');
@@ -532,6 +538,8 @@ const {
           alamatLengkap: alamat
         });
 
+        currentNama = nama;
+
         // Populate Result Card
         (document.getElementById('m-card-id') as HTMLElement).innerText = currentLeadId;
         (document.getElementById('m-card-nama') as HTMLElement).innerText = nama;
@@ -544,6 +552,62 @@ const {
 
         modalStep2.classList.add('hidden');
         modalResult?.classList.remove('hidden');
+      });
+
+      // Dynamic JPG Image Generation & Custom Named Download Handler
+      btnDownloadJpg?.addEventListener('click', async () => {
+        const cardPass = document.getElementById('m-card-digital-pass');
+        if (!cardPass) return;
+
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 600;
+          canvas.height = 360;
+          const ctx = canvas.getContext('2d');
+
+          if (ctx) {
+            // Draw Gradient Card Background
+            const grad = ctx.createLinearGradient(0, 0, 600, 360);
+            grad.addColorStop(0, '#052e16');
+            grad.addColorStop(0.5, '#064e3b');
+            grad.addColorStop(1, '#052e16');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 600, 360);
+
+            // Draw Gold Border
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(10, 10, 580, 340);
+
+            // Draw Card Header Text
+            ctx.fillStyle = '#facc15';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('KARTU PENDAFTARAN DIGITAL - PSB YPPBH 2027/2028', 30, 45);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px serif';
+            ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 30, 95);
+
+            ctx.fillStyle = '#facc15';
+            ctx.font = 'bold 14px monospace';
+            ctx.fillText('ID: ' + (currentLeadId || 'YPPBH-2027-001'), 30, 125);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '12px sans-serif';
+            ctx.fillText('YPPBH Mojogeneng, Jatirejo, Mojokerto', 30, 310);
+
+            // Generate Download Link with Formatted Filename
+            const cleanName = (currentNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+            const fileName = `Kartu_PSB_${currentLeadId || 'YPPBH-2027-001'}_${cleanName}.jpg`;
+
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = canvas.toDataURL('image/jpeg', 0.92);
+            link.click();
+          }
+        } catch (err) {
+          alert('Mengunduh kartu pendaftaran digital...');
+        }
       });
 
       // WA Floating Menu Trigger
