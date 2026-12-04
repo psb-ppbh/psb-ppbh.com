@@ -33,11 +33,11 @@ export class RegistrationRepository {
    * Tahap 1: Quick Lead capture
    */
   static async submitQuickLead(data: Partial<PendaftarData>): Promise<{ success: boolean; id: string; message: string }> {
-    try {
-      const pendaftarId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
+    const pendaftarId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
 
-      // Post to Supabase PostgreSQL database
-      const { error } = await supabase.from('pendaftaran').insert([
+    try {
+      // Post to Supabase PostgreSQL database with upsert
+      const { error } = await supabase.from('pendaftaran').upsert([
         {
           id: pendaftarId,
           nama_lengkap: data.namaLengkap,
@@ -48,10 +48,10 @@ export class RegistrationRepository {
           status_pembayaran: 'Belum Lunas',
           created_at: new Date().toISOString(),
         }
-      ]);
+      ], { onConflict: 'id' });
 
       if (error) {
-        console.warn('Supabase info:', error.message);
+        console.warn('Supabase insert info:', error.message);
       }
 
       // Save to localStorage using standardized key yppbh_registrations
@@ -73,10 +73,21 @@ export class RegistrationRepository {
         message: 'Lead pendaftaran berhasil disimpan!',
       };
     } catch (err) {
-      const fallbackId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
+      if (typeof window !== 'undefined') {
+        const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
+        stored.push({
+          ...data,
+          id: pendaftarId,
+          status: 'Lead',
+          statusPembayaran: 'Belum Lunas',
+          date: new Date().toISOString()
+        });
+        localStorage.setItem('yppbh_registrations', JSON.stringify(stored));
+      }
+
       return {
         success: true,
-        id: fallbackId,
+        id: pendaftarId,
         message: 'Pendaftaran tersimpan secara lokal!',
       };
     }
@@ -86,9 +97,9 @@ export class RegistrationRepository {
    * Tahap 2: Complete registration data
    */
   static async submitCompleteData(data: PendaftarData): Promise<{ success: boolean; id: string }> {
-    try {
-      const targetId = data.id || ('YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000));
+    const targetId = data.id || ('YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000));
 
+    try {
       const { error } = await supabase.from('pendaftaran').upsert([
         {
           id: targetId,
@@ -96,17 +107,17 @@ export class RegistrationRepository {
           nomor_wa: data.nomorWa,
           lembaga_pilihan: data.lembagaPilihan,
           komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
-          nik: data.nik,
-          nokk: data.nokk,
-          sekolah_asal: data.sekolahAsal,
-          alamat: data.alamatLengkap,
-          nama_ortu: data.namaOrangTua,
+          nik: data.nik || null,
+          nokk: data.nokk || null,
+          sekolah_asal: data.sekolahAsal || null,
+          alamat: data.alamatLengkap || null,
+          nama_ortu: data.namaOrangTua || null,
           status: 'Pending',
           updated_at: new Date().toISOString(),
         }
-      ]);
+      ], { onConflict: 'id' });
 
-      if (error) console.warn('Supabase upsert info:', error.message);
+      if (error) console.warn('Supabase complete info:', error.message);
 
       // Also update localStorage using standardized key yppbh_registrations
       if (typeof window !== 'undefined') {
@@ -122,7 +133,7 @@ export class RegistrationRepository {
 
       return { success: true, id: targetId };
     } catch (err) {
-      return { success: true, id: data.id || 'YPPBH-2027-OK' };
+      return { success: true, id: targetId };
     }
   }
 
