@@ -90,7 +90,7 @@ const {
 
     <meta name="theme-color" content="#1B4D3E" />
 
-    <!-- Strict 1-Page Single Pass PDF Print CSS -->
+    <!-- Strict 1-Page Single Card Mobile & Desktop PDF Print CSS -->
     <style is:global>
       @media print {
         @page {
@@ -98,7 +98,8 @@ const {
           margin: 0;
         }
         html, body {
-          height: 100vh !important;
+          height: 100% !important;
+          max-height: 100vh !important;
           overflow: hidden !important;
           background: #ffffff !important;
           margin: 0 !important;
@@ -112,13 +113,14 @@ const {
         }
         #global-reg-modal {
           display: block !important;
-          position: fixed !important;
-          inset: 0 !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
           background: #ffffff !important;
           padding: 20px !important;
           margin: 0 !important;
-          width: 100vw !important;
-          height: 100vh !important;
           overflow: hidden !important;
           z-index: 999999 !important;
         }
@@ -150,6 +152,8 @@ const {
           box-shadow: none !important;
           page-break-after: avoid !important;
           page-break-before: avoid !important;
+          break-after: avoid !important;
+          break-before: avoid !important;
           break-inside: avoid !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
@@ -470,6 +474,8 @@ const {
 
       let currentLeadId = '';
       let currentNama = '';
+      let currentWa = '';
+      let currentLembaga = '';
 
       modalBtns.forEach(b => {
         b.addEventListener('click', () => {
@@ -502,6 +508,8 @@ const {
 
         currentLeadId = res.id.replace('PPBH', 'YPPBH');
         currentNama = nama;
+        currentWa = wa;
+        currentLembaga = lembaga;
         (document.getElementById('m-temp-id') as HTMLElement).innerText = currentLeadId;
 
         modalStep1.classList.add('hidden');
@@ -539,6 +547,8 @@ const {
         });
 
         currentNama = nama;
+        currentWa = wa;
+        currentLembaga = lembaga;
 
         // Populate Result Card
         (document.getElementById('m-card-id') as HTMLElement).innerText = currentLeadId;
@@ -554,59 +564,140 @@ const {
         modalResult?.classList.remove('hidden');
       });
 
-      // Dynamic JPG Image Generation & Custom Named Download Handler
-      btnDownloadJpg?.addEventListener('click', async () => {
-        const cardPass = document.getElementById('m-card-digital-pass');
-        if (!cardPass) return;
-
+      // Complete 100% Accurate High-Res JPG Digital Card Generator
+      btnDownloadJpg?.addEventListener('click', () => {
         try {
           const canvas = document.createElement('canvas');
-          canvas.width = 600;
-          canvas.height = 360;
+          canvas.width = 700;
+          canvas.height = 420;
           const ctx = canvas.getContext('2d');
 
-          if (ctx) {
-            // Draw Gradient Card Background
-            const grad = ctx.createLinearGradient(0, 0, 600, 360);
-            grad.addColorStop(0, '#052e16');
-            grad.addColorStop(0.5, '#064e3b');
-            grad.addColorStop(1, '#052e16');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 600, 360);
+          if (!ctx) return;
 
-            // Draw Gold Border
-            ctx.strokeStyle = '#facc15';
-            ctx.lineWidth = 6;
-            ctx.strokeRect(10, 10, 580, 340);
+          // 1. Fill Deep Emerald Gradient Card Background
+          const grad = ctx.createLinearGradient(0, 0, 700, 420);
+          grad.addColorStop(0, '#022c22');
+          grad.addColorStop(0.5, '#064e3b');
+          grad.addColorStop(1, '#022c22');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 700, 420);
 
-            // Draw Card Header Text
-            ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 12px sans-serif';
-            ctx.fillText('KARTU PENDAFTARAN DIGITAL - PSB YPPBH 2027/2028', 30, 45);
+          // 2. Draw Gold Border Frame
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(12, 12, 676, 396);
 
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 18px serif';
-            ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 30, 95);
+          // 3. Draw Header Title & Badge
+          ctx.fillStyle = '#facc15';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('KARTU PENDAFTARAN DIGITAL', 80, 42);
 
-            ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 14px monospace';
-            ctx.fillText('ID: ' + (currentLeadId || 'YPPBH-2027-001'), 30, 125);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 16px serif';
+          ctx.fillText('PSB YPPBH TP. 2027/2028', 80, 64);
 
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '12px sans-serif';
-            ctx.fillText('YPPBH Mojogeneng, Jatirejo, Mojokerto', 30, 310);
+          // Gold ID Badge Pill
+          ctx.fillStyle = '#eab308';
+          ctx.beginPath();
+          ctx.roundRect(490, 28, 170, 36, 10);
+          ctx.fill();
 
-            // Generate Download Link with Formatted Filename
-            const cleanName = (currentNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
-            const fileName = `Kartu_PSB_${currentLeadId || 'YPPBH-2027-001'}_${cleanName}.jpg`;
+          ctx.fillStyle = '#022c22';
+          ctx.font = 'bold 13px monospace';
+          ctx.fillText(currentLeadId || 'YPPBH-2027-647846', 502, 51);
 
-            const link = document.createElement('a');
-            link.download = fileName;
-            link.href = canvas.toDataURL('image/jpeg', 0.92);
-            link.click();
-          }
+          // Divider Line
+          ctx.strokeStyle = '#065f46';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(30, 85);
+          ctx.lineTo(670, 85);
+          ctx.stroke();
+
+          // 4. Draw Student Details
+          // Label Nama
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('NAMA SISWA BARU:', 30, 115);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 18px serif';
+          ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 30, 142);
+
+          // Label WA
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('NO. WHATSAPP WALI:', 380, 115);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 16px monospace';
+          ctx.fillText(currentWa || '081234567890', 380, 142);
+
+          // Label Sekolah Formal
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('LEMBAGA SEKOLAH FORMAL:', 30, 185);
+          ctx.fillStyle = '#facc15';
+          ctx.font = 'bold 17px serif';
+          ctx.fillText(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah', 30, 212);
+
+          // Bottom Divider
+          ctx.strokeStyle = '#065f46';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(30, 260);
+          ctx.lineTo(670, 260);
+          ctx.stroke();
+
+          // 5. Draw Footer Address
+          ctx.fillStyle = '#a7f3d0';
+          ctx.font = '13px sans-serif';
+          ctx.fillText('YPPBH Mojogeneng, Jatirejo, Mojokerto', 30, 295);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'italic 11px sans-serif';
+          ctx.fillText('Harap tunjukkan kartu ini saat tes seleksi', 30, 320);
+
+          // 6. Asynchronously Load YPPBH Logo & QR Code before downloading
+          const logoImg = new Image();
+          logoImg.crossOrigin = 'anonymous';
+          logoImg.src = '/logo-ppbh.png';
+
+          const qrImg = new Image();
+          qrImg.crossOrigin = 'anonymous';
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://psb-yppbh.com/verify?id=' + (currentLeadId || 'YPPBH-2027-647846'))}`;
+
+          let loadedCount = 0;
+          const checkReadyAndDownload = () => {
+            loadedCount++;
+            if (loadedCount >= 2) {
+              // Draw Logo
+              ctx.drawImage(logoImg, 30, 25, 40, 40);
+
+              // Draw White Box & QR Code
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.roundRect(550, 275, 110, 110, 8);
+              ctx.fill();
+              ctx.drawImage(qrImg, 558, 283, 94, 94);
+
+              // Trigger Download
+              const cleanName = (currentNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+              const fileName = `Kartu_PSB_${currentLeadId || 'YPPBH-2027-647846'}_${cleanName}.jpg`;
+
+              const link = document.createElement('a');
+              link.download = fileName;
+              link.href = canvas.toDataURL('image/jpeg', 0.95);
+              link.click();
+            }
+          };
+
+          logoImg.onload = checkReadyAndDownload;
+          qrImg.onload = checkReadyAndDownload;
+
+          logoImg.onerror = checkReadyAndDownload;
+          qrImg.onerror = checkReadyAndDownload;
+
         } catch (err) {
-          alert('Mengunduh kartu pendaftaran digital...');
+          alert('Gagal membuat file kartu JPG.');
         }
       });
 
