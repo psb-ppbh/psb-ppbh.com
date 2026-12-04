@@ -23,12 +23,12 @@ import { YAYASAN_INFO } from '../data/psbData';
       <!-- MAIN GOLD PRESENTATION TRIGGER BANNER -->
       <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
         <div class="space-y-1.5">
-          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH CINEMA</span>
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH NATIVE</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
             Putar Presentasi Alur Kerja 1-Klik
           </h2>
           <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-            Ketuk tombol di bawah ini, layar otomatis menjadi Video Cinema Layar Penuh (Tanpa Header / Tanpa Scroll) dari awal sampai selesai dilengkapi narator suara dan musik latar.
+            Ketuk tombol di bawah ini, layar otomatis masuk Mode Native Fullscreen (Sembunyikan Tab & Browser Bar) layaknya menonton video cinema lengkap dengan narator suara dan musik latar.
           </p>
         </div>
 
@@ -62,8 +62,8 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
-  <!-- TRUE FULLSCREEN CINEMA THEATER OVERLAY (FIXED INSET 0 - NO HEADER, NO FOOTER, NO SCROLL) -->
-  <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] bg-black text-white hidden flex-col justify-between p-4 sm:p-6 overflow-hidden select-none">
+  <!-- TRUE OS NATIVE FULLSCREEN CINEMA OVERLAY (HIDES BROWSER BARS & TABS) -->
+  <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] bg-black text-white hidden flex-col justify-between p-4 sm:p-6 overflow-hidden select-none w-screen h-screen">
 
     <!-- Top Cinema Header Bar -->
     <div class="flex items-center justify-between border-b border-emerald-800/80 pb-3 gap-2">
@@ -241,6 +241,32 @@ import { YAYASAN_INFO } from '../data/psbData';
     }
   }
 
+  function requestOSNativeFullscreen() {
+    var elem = document.getElementById('fullscreen-cinema-overlay');
+    if (!elem) return;
+    try {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+    } catch(e) {}
+  }
+
+  function exitOSNativeFullscreen() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    } catch(e) {}
+  }
+
   function animateGSAPStep() {
     if (typeof gsap === 'undefined') return;
 
@@ -399,14 +425,17 @@ import { YAYASAN_INFO } from '../data/psbData';
     currentStepIdx = 0;
 
     requestWakeLock();
-    document.body.style.overflow = 'hidden'; // Lock background scrolling
+    document.body.style.overflow = 'hidden';
 
-    // Open Fixed Fullscreen Cinema Overlay
+    // Show Fixed Fullscreen Cinema Overlay
     var overlay = document.getElementById('fullscreen-cinema-overlay');
     if (overlay) {
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
     }
+
+    // Trigger OS Native Fullscreen API
+    requestOSNativeFullscreen();
 
     renderStage();
     playSoftAmbientMusic();
@@ -416,7 +445,9 @@ import { YAYASAN_INFO } from '../data/psbData';
   function stopAutoplay() {
     isAutoplayRunning = false;
     releaseWakeLock();
-    document.body.style.overflow = 'auto'; // Restore background scrolling
+    exitOSNativeFullscreen();
+
+    document.body.style.overflow = 'auto';
 
     var overlay = document.getElementById('fullscreen-cinema-overlay');
     if (overlay) {
