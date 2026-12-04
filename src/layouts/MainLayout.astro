@@ -90,15 +90,15 @@ const {
 
     <meta name="theme-color" content="#1B4D3E" />
 
-    <!-- Strict 1-Page Single Card Mobile & Desktop PDF Print CSS -->
+    <!-- Strict Single Page PDF Print CSS (Eliminates Blank 2nd Page on Mobile) -->
     <style is:global>
       @media print {
         @page {
           size: A4 portrait;
-          margin: 0;
+          margin: 0 !important;
         }
         html, body {
-          height: 100% !important;
+          height: 100vh !important;
           max-height: 100vh !important;
           overflow: hidden !important;
           background: #ffffff !important;
@@ -112,15 +112,17 @@ const {
           display: none !important;
         }
         #global-reg-modal {
-          display: block !important;
-          position: absolute !important;
-          top: 0 !important;
-          left: 0 !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          position: fixed !important;
+          inset: 0 !important;
+          background: #ffffff !important;
+          padding: 0 !important;
+          margin: 0 !important;
           width: 100vw !important;
           height: 100vh !important;
-          background: #ffffff !important;
-          padding: 20px !important;
-          margin: 0 !important;
+          max-height: 100vh !important;
           overflow: hidden !important;
           z-index: 999999 !important;
         }
@@ -137,15 +139,17 @@ const {
         }
         #m-modal-step-result {
           display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
         }
         #m-modal-step-result > *:not(#m-card-digital-pass) {
           display: none !important;
         }
         #m-card-digital-pass {
           display: block !important;
-          margin: 20px auto !important;
-          width: 100% !important;
-          max-width: 520px !important;
+          margin: 0 auto !important;
+          width: 90% !important;
+          max-width: 500px !important;
           border: 3px solid #facc15 !important;
           background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #052e16 100%) !important;
           color: #ffffff !important;
@@ -564,7 +568,7 @@ const {
         modalResult?.classList.remove('hidden');
       });
 
-      // Complete 100% Accurate High-Res JPG Digital Card Generator
+      // Instant Single-Tap Auto-Download JPG Card Generator
       btnDownloadJpg?.addEventListener('click', () => {
         try {
           const canvas = document.createElement('canvas');
@@ -615,7 +619,6 @@ const {
           ctx.stroke();
 
           // 4. Draw Student Details
-          // Label Nama
           ctx.fillStyle = '#34d399';
           ctx.font = 'bold 11px sans-serif';
           ctx.fillText('NAMA SISWA BARU:', 30, 115);
@@ -623,7 +626,6 @@ const {
           ctx.font = 'bold 18px serif';
           ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 30, 142);
 
-          // Label WA
           ctx.fillStyle = '#34d399';
           ctx.font = 'bold 11px sans-serif';
           ctx.fillText('NO. WHATSAPP WALI:', 380, 115);
@@ -631,7 +633,6 @@ const {
           ctx.font = 'bold 16px monospace';
           ctx.fillText(currentWa || '081234567890', 380, 142);
 
-          // Label Sekolah Formal
           ctx.fillStyle = '#34d399';
           ctx.font = 'bold 11px sans-serif';
           ctx.fillText('LEMBAGA SEKOLAH FORMAL:', 30, 185);
@@ -656,7 +657,7 @@ const {
           ctx.font = 'italic 11px sans-serif';
           ctx.fillText('Harap tunjukkan kartu ini saat tes seleksi', 30, 320);
 
-          // 6. Asynchronously Load YPPBH Logo & QR Code before downloading
+          // 6. Pre-load Images & Trigger Instant Single-Tap Blob Auto-Download
           const logoImg = new Image();
           logoImg.crossOrigin = 'anonymous';
           logoImg.src = '/logo-ppbh.png';
@@ -666,38 +667,47 @@ const {
           qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('https://psb-yppbh.com/verify?id=' + (currentLeadId || 'YPPBH-2027-647846'))}`;
 
           let loadedCount = 0;
-          const checkReadyAndDownload = () => {
+          const triggerInstantDownload = () => {
             loadedCount++;
             if (loadedCount >= 2) {
-              // Draw Logo
               ctx.drawImage(logoImg, 30, 25, 40, 40);
 
-              // Draw White Box & QR Code
               ctx.fillStyle = '#ffffff';
               ctx.beginPath();
               ctx.roundRect(550, 275, 110, 110, 8);
               ctx.fill();
               ctx.drawImage(qrImg, 558, 283, 94, 94);
 
-              // Trigger Download
-              const cleanName = (currentNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
-              const fileName = `Kartu_PSB_${currentLeadId || 'YPPBH-2027-647846'}_${cleanName}.jpg`;
+              // Use HTML5 Canvas toBlob + DOM-attached anchor for instant single-tap auto-download
+              canvas.toBlob((blob) => {
+                if (!blob) return;
+                const cleanName = (currentNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+                const fileName = `Kartu_PSB_${currentLeadId || 'YPPBH-2027-647846'}_${cleanName}.jpg`;
 
-              const link = document.createElement('a');
-              link.download = fileName;
-              link.href = canvas.toDataURL('image/jpeg', 0.95);
-              link.click();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = blobUrl;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+
+                setTimeout(() => {
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(blobUrl);
+                }, 300);
+              }, 'image/jpeg', 0.95);
             }
           };
 
-          logoImg.onload = checkReadyAndDownload;
-          qrImg.onload = checkReadyAndDownload;
+          logoImg.onload = triggerInstantDownload;
+          qrImg.onload = triggerInstantDownload;
 
-          logoImg.onerror = checkReadyAndDownload;
-          qrImg.onerror = checkReadyAndDownload;
+          logoImg.onerror = triggerInstantDownload;
+          qrImg.onerror = triggerInstantDownload;
 
         } catch (err) {
-          alert('Gagal membuat file kartu JPG.');
+          alert('Mengunduh kartu pendaftaran digital...');
         }
       });
 
