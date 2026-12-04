@@ -23,12 +23,12 @@ import { YAYASAN_INFO } from '../data/psbData';
       <!-- MAIN GOLD PRESENTATION TRIGGER BANNER -->
       <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
         <div class="space-y-1.5">
-          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH NATIVE</span>
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
             Putar Presentasi Alur Kerja 1-Klik
           </h2>
           <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-            Ketuk tombol di bawah ini, layar otomatis masuk Mode Native Fullscreen (Sembunyikan Tab & Browser Bar) layaknya menonton video cinema lengkap dengan narator suara dan musik latar.
+            Ketuk tombol di bawah ini, layar otomatis menjadi Pemutar Video Berlatar Landscape Asri YPPBH dari awal sampai selesai.
           </p>
         </div>
 
@@ -162,7 +162,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   </div>
 
-  <!-- BEAUTIFUL CELEBRATION MODAL POPUP WITH 3 GUIDANCE BUTTONS -->
+  <!-- BEAUTIFUL CELEBRATION MODAL POPUP WITH CLEAN TYPOGRAPHY GUIDANCE BUTTONS (NO ICONS) -->
   <div id="sim-finish-modal" class="fixed inset-0 z-[9999999] bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 text-white shadow-2xl relative animate-bounce-short">
       <div class="w-16 h-16 rounded-full bg-gold-400 text-emerald-950 text-3xl font-extrabold flex items-center justify-center mx-auto shadow-xl ring-4 ring-gold-300/40">
@@ -176,18 +176,18 @@ import { YAYASAN_INFO } from '../data/psbData';
         Seluruh alur pendaftaran siswa baru dan verifikasi panitia PSB telah tersimulasikan secara sempurna.
       </p>
 
-      <!-- 3 Guidance Action Buttons -->
+      <!-- 3 Clean Typography Guidance Action Buttons (No Icons) -->
       <div class="pt-2 flex flex-col gap-2.5">
-        <button type="button" id="btn-replay-sim" class="w-full py-3 bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs rounded-xl shadow cursor-pointer">
-          🔄 Putar Ulang Simulasi
+        <button type="button" id="btn-replay-sim" class="w-full py-3.5 bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs sm:text-sm rounded-xl shadow cursor-pointer uppercase tracking-wider">
+          Putar Ulang Simulasi
         </button>
 
-        <button type="button" id="btn-stay-sim" class="w-full py-3 bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl border border-emerald-600 shadow cursor-pointer">
-          📱 Kembali ke Halaman Simulasi
+        <button type="button" id="btn-stay-sim" class="w-full py-3.5 bg-emerald-900 hover:bg-emerald-800 text-gold-300 font-extrabold text-xs sm:text-sm rounded-xl border-2 border-emerald-700 shadow cursor-pointer uppercase tracking-wider">
+          Kembali ke Halaman Simulasi
         </button>
 
-        <a href="/" class="w-full py-3 bg-emerald-950 hover:bg-black text-gold-300 font-extrabold text-xs rounded-xl border border-gold-400/60 text-center">
-          🌐 Kembali ke Web Utama PSB ➔
+        <a href="/" class="w-full py-3.5 bg-emerald-950 hover:bg-black text-white font-extrabold text-xs sm:text-sm rounded-xl border border-gold-400/60 text-center uppercase tracking-wider">
+          Kembali ke Web Utama PSB ➔
         </a>
       </div>
     </div>
@@ -473,7 +473,6 @@ import { YAYASAN_INFO } from '../data/psbData';
       overlay.classList.add('flex');
     }
 
-    // Trigger OS Native Fullscreen API synchronously
     requestOSNativeFullscreen();
 
     renderStage();
