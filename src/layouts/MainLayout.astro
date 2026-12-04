@@ -90,7 +90,7 @@ const {
 
     <meta name="theme-color" content="#1B4D3E" />
 
-    <!-- Strict 1-Page PDF Print CSS -->
+    <!-- Strict Exact Color & Layout PDF Print CSS -->
     <style is:global>
       @media print {
         @page {
@@ -103,6 +103,9 @@ const {
           background: #ffffff !important;
           margin: 0 !important;
           padding: 0 !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
         }
         body > * {
           display: none !important;
@@ -138,17 +141,23 @@ const {
         }
         #m-card-digital-pass {
           display: block !important;
-          margin: 10px auto !important;
+          margin: 20px auto !important;
           width: 100% !important;
-          max-width: 520px !important;
-          border: 2px solid #000000 !important;
-          background: #ffffff !important;
-          color: #000000 !important;
+          max-width: 540px !important;
+          border: 3px solid #facc15 !important;
+          background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #052e16 100%) !important;
+          color: #ffffff !important;
           box-shadow: none !important;
           page-break-inside: avoid;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+          border-radius: 20px !important;
         }
         #m-card-digital-pass * {
-          color: #000000 !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
         }
       }
     </style>
@@ -231,7 +240,7 @@ const {
 
           <!-- Asrama Note -->
           <div class="p-3 bg-emerald-950/80 border border-emerald-800 rounded-xl text-[11px] text-emerald-200 leading-relaxed">
-            ℹ️ <strong>Catatan Bermukim:</strong> Pendaftaran murni untuk sekolah formal. Jika siswa hendak mondok di salah satu dari 14 Komplek Asrama YPPBH, pendaftaran dilakukan offline di kantor komplek masing-masing.
+            ℹ️ <strong>Catatan Bermukim:</strong> Pendaftaran murni untuk sekolah formal. Jika siswa hendak mondok di salah satu dari 15 Komplek Asrama YPPBH, pendaftaran dilakukan offline di kantor komplek masing-masing.
           </div>
 
           <button
