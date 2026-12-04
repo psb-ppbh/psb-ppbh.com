@@ -27,7 +27,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
         <a href="/#profil" class="text-emerald-100 hover:text-gold-300 transition-colors">Profil Tokoh</a>
         <a href="/#lembaga" class="text-emerald-100 hover:text-gold-300 transition-colors">5 Sekolah</a>
-        <a href="/#komplek" class="text-emerald-100 hover:text-gold-300 transition-colors">14 Asrama</a>
+        <a href="/#komplek" class="text-emerald-100 hover:text-gold-300 transition-colors">15 Asrama</a>
         <a href="/#syarat" class="text-emerald-100 hover:text-gold-300 transition-colors">Syarat & Alur</a>
         <a href="/#forum" class="text-emerald-100 hover:text-gold-300 transition-colors flex items-center gap-1.5">
           <span>Forum Q&A</span>
@@ -41,7 +41,7 @@ import { YAYASAN_INFO } from '../data/psbData';
           type="button"
           class="open-reg-modal-btn bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-600 text-emerald-950 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-gold-500/20 transition-all hover:-translate-y-0.5 cursor-pointer"
         >
-          Daftar PSB 2027/2028
+          Daftar PSB {YAYASAN_INFO.tahunAjaran}
         </button>
       </div>
 
@@ -49,7 +49,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       <button
         id="mobile-menu-btn"
         type="button"
-        class="lg:hidden p-2 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-800 focus:outline-none"
+        class="lg:hidden p-2 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-800 focus:outline-none cursor-pointer"
         aria-label="Toggle Menu"
       >
         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -60,31 +60,31 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
-  <!-- Mobile Menu Drawer -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-emerald-950 border-b border-emerald-800 px-4 pt-2 pb-6 space-y-3">
-    <a href="/#profil" class="block text-emerald-100 hover:text-gold-300 py-2">Profil Tokoh Pesantren</a>
-    <a href="/#lembaga" class="block text-emerald-100 hover:text-gold-300 py-2">5 Sekolah Formal</a>
-    <a href="/#komplek" class="block text-emerald-100 hover:text-gold-300 py-2">14 Komplek Asrama</a>
-    <a href="/#syarat" class="block text-emerald-100 hover:text-gold-300 py-2">Syarat & Alur Pendaftaran</a>
-    <a href="/#forum" class="block text-emerald-100 hover:text-gold-300 py-2">Forum Diskusi Q&A</a>
-    <button type="button" class="open-reg-modal-btn w-full bg-gold-400 text-emerald-950 text-center font-bold py-3 rounded-xl mt-4 cursor-pointer">Daftar PSB 2027/2028 Sekarang</button>
+  <!-- Mobile Menu Drawer Overlay (Absolute Positioned so it overlays smoothly without pushing running text) -->
+  <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 right-0 z-50 bg-emerald-950 border-b-2 border-gold-400 px-6 py-6 space-y-3 shadow-2xl animate-fade-in">
+    <a href="/#profil" class="block text-emerald-100 hover:text-gold-300 py-2 border-b border-emerald-900 text-sm font-bold">Profil Tokoh Pesantren</a>
+    <a href="/#lembaga" class="block text-emerald-100 hover:text-gold-300 py-2 border-b border-emerald-900 text-sm font-bold">5 Sekolah Formal</a>
+    <a href="/#komplek" class="block text-emerald-100 hover:text-gold-300 py-2 border-b border-emerald-900 text-sm font-bold">15 Komplek Asrama</a>
+    <a href="/#syarat" class="block text-emerald-100 hover:text-gold-300 py-2 border-b border-emerald-900 text-sm font-bold">Syarat & Alur Pendaftaran</a>
+    <a href="/#forum" class="block text-emerald-100 hover:text-gold-300 py-2 border-b border-emerald-900 text-sm font-bold">Forum Diskusi Q&A</a>
+    <button type="button" class="open-reg-modal-btn w-full bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 text-center font-extrabold py-3.5 rounded-xl mt-4 cursor-pointer shadow-lg">Daftar PSB {YAYASAN_INFO.tahunAjaran} Sekarang ➔</button>
   </div>
 
-  <!-- Continuous Slow Running Text Marquee Banner (Pinned Inside Sticky Header) -->
+  <!-- Continuous Slow Running Text Marquee Banner -->
   <div class="bg-emerald-950 border-t border-b border-gold-400/40 text-white text-xs py-1.5 px-4 overflow-hidden flex items-center gap-3">
     <div class="px-2.5 py-0.5 bg-gold-400 text-emerald-950 font-extrabold rounded-md text-[10px] uppercase tracking-wider whitespace-nowrap shrink-0 shadow">
       📢 PESAN PANITIA
     </div>
     <div class="overflow-hidden whitespace-nowrap w-full">
       <div class="inline-block animate-marquee-seamless font-medium text-emerald-100">
-        Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi.
+        Pendaftaran Resmi TP {YAYASAN_INFO.tahunAjaran} Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pendaftaran Resmi TP {YAYASAN_INFO.tahunAjaran} Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Pilihan 5 Jenjang Sekolah Formal (RA, MI, MTs, MA, SMK DKV) • Silakan klik tombol "Daftar PSB" untuk mengisi formulir pendaftaran digital resmi.
       </div>
     </div>
   </div>
 
 </header>
 
-<!-- Left-Aligned White Card Container for Official Ministry Logos (Normal Flow: Scrolls naturally with page) -->
+<!-- Left-Aligned White Card Container for Official Ministry Logos -->
 <div class="bg-emerald-950/40 py-2.5 px-4 border-b border-emerald-800/60">
   <div class="max-w-7xl mx-auto flex justify-start">
 
