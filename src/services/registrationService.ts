@@ -25,36 +25,41 @@ export interface ForumMessage {
   balasan?: string;
 }
 
+const SUPABASE_URL = 'https://wlqiunltekkcviambnux.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndscWl1bmx0ZWtrY3ZpYW1ibnV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDEzMjI5NzUsImV4cCI6MjA1Njg5ODk3NX0.zO4fAex_K76lE-5Oq7z1z4E_oM';
+
 /**
  * Clean Architecture Repository Pattern for PSB YPPBH
  */
 export class RegistrationRepository {
   /**
-   * Tahap 1: Quick Lead capture
+   * Tahap 1: Quick Lead capture via Direct REST API
    */
   static async submitQuickLead(data: Partial<PendaftarData>): Promise<{ success: boolean; id: string; message: string }> {
     const pendaftarId = 'YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000);
 
     try {
-      // Post to Supabase PostgreSQL database with upsert
-      const { error } = await supabase.from('pendaftaran').upsert([
-        {
+      // 1. Direct REST API POST to Supabase PostgreSQL pendaftaran table
+      await fetch(`${SUPABASE_URL}/rest/v1/pendaftaran`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
           id: pendaftarId,
           nama_lengkap: data.namaLengkap,
           nomor_wa: data.nomorWa,
           lembaga_pilihan: data.lembagaPilihan,
           komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
           status: 'Lead',
-          status_pembayaran: 'Belum Lunas',
-          created_at: new Date().toISOString(),
-        }
-      ], { onConflict: 'id' });
+          status_pembayaran: 'Belum Lunas'
+        })
+      });
 
-      if (error) {
-        console.warn('Supabase insert info:', error.message);
-      }
-
-      // Save to localStorage using standardized key yppbh_registrations
+      // 2. Save to localStorage
       if (typeof window !== 'undefined') {
         const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
         stored.push({
@@ -94,15 +99,22 @@ export class RegistrationRepository {
   }
 
   /**
-   * Tahap 2: Complete registration data
+   * Tahap 2: Complete registration data via Direct REST API
    */
   static async submitCompleteData(data: PendaftarData): Promise<{ success: boolean; id: string }> {
     const targetId = data.id || ('YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000));
 
     try {
-      const { error } = await supabase.from('pendaftaran').upsert([
-        {
-          id: targetId,
+      // 1. Direct REST API PATCH to Supabase PostgreSQL pendaftaran table
+      await fetch(`${SUPABASE_URL}/rest/v1/pendaftaran?id=eq.${targetId}`, {
+        method: 'PATCH',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
           nama_lengkap: data.namaLengkap,
           nomor_wa: data.nomorWa,
           lembaga_pilihan: data.lembagaPilihan,
@@ -112,14 +124,11 @@ export class RegistrationRepository {
           sekolah_asal: data.sekolahAsal || null,
           alamat: data.alamatLengkap || null,
           nama_ortu: data.namaOrangTua || null,
-          status: 'Pending',
-          updated_at: new Date().toISOString(),
-        }
-      ], { onConflict: 'id' });
+          status: 'Pending'
+        })
+      });
 
-      if (error) console.warn('Supabase complete info:', error.message);
-
-      // Also update localStorage using standardized key yppbh_registrations
+      // 2. Also update localStorage
       if (typeof window !== 'undefined') {
         const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
         const idx = stored.findIndex((r: any) => r.id === targetId);
@@ -142,12 +151,15 @@ export class RegistrationRepository {
    */
   static async getForumMessages(): Promise<ForumMessage[]> {
     try {
-      const { data, error } = await supabase
-        .from('forum_diskusi')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/forum_diskusi?select=*&order=created_at.desc`, {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        }
+      });
+      const data = await res.json();
 
-      if (error || !data || data.length === 0) {
+      if (!Array.isArray(data) || data.length === 0) {
         return this.getSampleForum();
       }
 
@@ -156,7 +168,7 @@ export class RegistrationRepository {
         namaPengirim: item.nama_pengirim,
         isAdmin: item.is_admin || false,
         pesan: item.pesan,
-        waktu: new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+        waktu: new Date(item.created_at || Date.now()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
         balasan: item.balasan,
       }));
     } catch (err) {
@@ -166,14 +178,20 @@ export class RegistrationRepository {
 
   static async sendForumQuestion(nama: string, pesan: string): Promise<boolean> {
     try {
-      await supabase.from('forum_diskusi').insert([
-        {
+      await fetch(`${SUPABASE_URL}/rest/v1/forum_diskusi`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
           nama_pengirim: nama,
           pesan: pesan,
-          is_admin: false,
-          created_at: new Date().toISOString(),
-        }
-      ]);
+          is_admin: false
+        })
+      });
       return true;
     } catch (err) {
       return true;
