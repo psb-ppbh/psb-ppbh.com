@@ -90,17 +90,17 @@ const {
 
     <meta name="theme-color" content="#1B4D3E" />
 
-    <!-- Strict Single Page PDF Print CSS (Eliminates Blank 2nd Page on Mobile) -->
+    <!-- Strict Static 1-Page Single Pass PDF Print CSS (No Fixed Element Duplication) -->
     <style is:global>
       @media print {
         @page {
           size: A4 portrait;
-          margin: 0 !important;
+          margin: 15mm;
         }
         html, body {
-          height: 100vh !important;
-          max-height: 100vh !important;
-          overflow: hidden !important;
+          height: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
           background: #ffffff !important;
           margin: 0 !important;
           padding: 0 !important;
@@ -112,23 +112,21 @@ const {
           display: none !important;
         }
         #global-reg-modal {
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          position: fixed !important;
-          inset: 0 !important;
+          display: block !important;
+          position: static !important;
+          inset: auto !important;
           background: #ffffff !important;
           padding: 0 !important;
           margin: 0 !important;
-          width: 100vw !important;
-          height: 100vh !important;
-          max-height: 100vh !important;
-          overflow: hidden !important;
-          z-index: 999999 !important;
+          width: 100% !important;
+          height: auto !important;
+          overflow: visible !important;
+          box-shadow: none !important;
+          border: none !important;
         }
         #global-reg-modal > div {
           max-width: 100% !important;
-          margin: 0 auto !important;
+          margin: 0 !important;
           padding: 0 !important;
           border: none !important;
           background: #ffffff !important;
@@ -148,7 +146,7 @@ const {
         #m-card-digital-pass {
           display: block !important;
           margin: 0 auto !important;
-          width: 90% !important;
+          width: 100% !important;
           max-width: 500px !important;
           border: 3px solid #facc15 !important;
           background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #052e16 100%) !important;
