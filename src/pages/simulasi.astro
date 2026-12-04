@@ -23,7 +23,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       <!-- MAIN GOLD PRESENTATION TRIGGER BANNER -->
       <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
         <div class="space-y-1.5">
-          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LANDSCAPE YPPBH</span>
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
             Putar Presentasi Alur Kerja 1-Klik
           </h2>
@@ -62,7 +62,7 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
-  <!-- BRIGHT LANDSCAPE BACKGROUND VIDEO PLAYER OVERLAY (ASRI LANDSCAPE YPPBH + MOBILE OPTIMIZED) -->
+  <!-- BRIGHT LANDSCAPE BACKGROUND VIDEO PLAYER OVERLAY (NO BROWSER FULLSCREEN NOTIFICATION) -->
   <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] hidden flex-col justify-between p-3 sm:p-6 overflow-y-auto select-none w-screen h-screen">
 
     <!-- Background Landscape Image with Soft Bright Ambient Overlay -->
@@ -89,7 +89,7 @@ import { YAYASAN_INFO } from '../data/psbData';
         </div>
       </div>
 
-      <!-- Center Video Stage (3D Phone Mockup & Narration Card in Mobile-Optimized Grid) -->
+      <!-- Center Video Stage (3D Phone Mockup & High Contrast Narration Card) -->
       <div class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-4 sm:gap-8 my-auto max-w-5xl mx-auto w-full overflow-y-auto py-1">
 
         <!-- 3D Smartphone Display -->
@@ -105,10 +105,15 @@ import { YAYASAN_INFO } from '../data/psbData';
           </div>
         </div>
 
-        <!-- Narration Text Box in Bright Elegant Theme -->
+        <!-- Narration Text Box in High Contrast Card -->
         <div class="w-full lg:max-w-md space-y-3 text-left">
-          <h2 class="text-lg sm:text-2xl font-extrabold font-serif text-emerald-950 leading-tight" id="c-stage-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h2>
 
+          <!-- High Contrast Title Badge Box -->
+          <div class="p-3 sm:p-4 bg-emerald-950 text-gold-300 border-2 border-gold-400 rounded-2xl shadow-xl">
+            <h2 class="text-base sm:text-xl font-extrabold font-serif" id="c-stage-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h2>
+          </div>
+
+          <!-- Narration Text Card -->
           <div class="p-4 bg-white/95 backdrop-blur-md border-2 border-emerald-800/60 rounded-2xl sm:rounded-3xl space-y-1.5 shadow-xl">
             <div class="text-[10px] sm:text-[11px] font-bold text-emerald-900 uppercase tracking-wider flex items-center justify-between">
               <span>🎙️ Narasi Penjelasan Resmi YPPBH:</span>
@@ -121,11 +126,11 @@ import { YAYASAN_INFO } from '../data/psbData';
 
       </div>
 
-      <!-- Bottom Real Video Player Control Bar (Mobile-Responsive Buttons) -->
+      <!-- Bottom Real Video Player Control Bar -->
       <div class="bg-white/95 backdrop-blur-md border-2 border-emerald-800/40 p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl max-w-3xl mx-auto w-full flex items-center justify-between gap-1.5 sm:gap-3 shadow-2xl">
         <div class="flex items-center gap-1 sm:gap-2">
           <button type="button" id="c-prev-btn" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer border border-slate-300">
-            ◀
+            ◀ Sebelum
           </button>
 
           <button type="button" id="c-pause-btn" class="px-3 sm:px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1 whitespace-nowrap">
@@ -138,8 +143,8 @@ import { YAYASAN_INFO } from '../data/psbData';
         </button>
 
         <div class="flex items-center gap-1 sm:gap-2">
-          <button type="button" id="c-next-btn" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer">
-            ➔
+          <button type="button" id="c-next-btn" class="px-3 sm:px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer shadow">
+            Lanjut ➔
           </button>
 
           <button
@@ -157,7 +162,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   </div>
 
-  <!-- BEAUTIFUL CELEBRATION MODAL POPUP WHEN SIMULATION FINISHES -->
+  <!-- BEAUTIFUL CELEBRATION MODAL POPUP WITH 3 GUIDANCE BUTTONS -->
   <div id="sim-finish-modal" class="fixed inset-0 z-[9999999] bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 text-white shadow-2xl relative animate-bounce-short">
       <div class="w-16 h-16 rounded-full bg-gold-400 text-emerald-950 text-3xl font-extrabold flex items-center justify-center mx-auto shadow-xl ring-4 ring-gold-300/40">
@@ -170,12 +175,19 @@ import { YAYASAN_INFO } from '../data/psbData';
       <p class="text-xs text-emerald-100 leading-relaxed">
         Seluruh alur pendaftaran siswa baru dan verifikasi panitia PSB telah tersimulasikan secara sempurna.
       </p>
-      <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-        <button type="button" id="btn-replay-sim" class="px-5 py-3 bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs rounded-xl shadow cursor-pointer">
+
+      <!-- 3 Guidance Action Buttons -->
+      <div class="pt-2 flex flex-col gap-2.5">
+        <button type="button" id="btn-replay-sim" class="w-full py-3 bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs rounded-xl shadow cursor-pointer">
           🔄 Putar Ulang Simulasi
         </button>
-        <a href="/" class="px-5 py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs rounded-xl border border-emerald-600 text-center">
-          Kembali ke Web Utama ➔
+
+        <button type="button" id="btn-stay-sim" class="w-full py-3 bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl border border-emerald-600 shadow cursor-pointer">
+          📱 Kembali ke Halaman Simulasi
+        </button>
+
+        <a href="/" class="w-full py-3 bg-emerald-950 hover:bg-black text-gold-300 font-extrabold text-xs rounded-xl border border-gold-400/60 text-center">
+          🌐 Kembali ke Web Utama PSB ➔
         </a>
       </div>
     </div>
@@ -267,32 +279,6 @@ import { YAYASAN_INFO } from '../data/psbData';
     }
   }
 
-  function requestOSNativeFullscreen() {
-    var elem = document.getElementById('fullscreen-cinema-overlay');
-    if (!elem) return;
-    try {
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen();
-      } else if (elem.webkitRequestFullscreen) {
-        elem.webkitRequestFullscreen();
-      } else if (elem.msRequestFullscreen) {
-        elem.msRequestFullscreen();
-      }
-    } catch(e) {}
-  }
-
-  function exitOSNativeFullscreen() {
-    try {
-      if (document.fullscreenElement || document.webkitFullscreenElement) {
-        if (document.exitFullscreen) {
-          document.exitFullscreen();
-        } else if (document.webkitExitFullscreen) {
-          document.webkitExitFullscreen();
-        }
-      }
-    } catch(e) {}
-  }
-
   function animateGSAPStep() {
     if (typeof gsap === 'undefined') return;
 
@@ -354,7 +340,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       };
     }
 
-    // Pre-warm speech before speaking
+    // Pre-warm speech
     setTimeout(function() {
       window.speechSynthesis.speak(utterance);
     }, 100);
@@ -465,8 +451,6 @@ import { YAYASAN_INFO } from '../data/psbData';
       overlay.classList.add('flex');
     }
 
-    requestOSNativeFullscreen();
-
     renderStage();
     playSoftAmbientMusic();
     speakNarration(document.getElementById('c-stage-text').innerText, advanceAutoplay);
@@ -492,7 +476,6 @@ import { YAYASAN_INFO } from '../data/psbData';
     isAutoplayRunning = false;
     isVideoPaused = false;
     releaseWakeLock();
-    exitOSNativeFullscreen();
 
     document.body.style.overflow = 'auto';
 
@@ -514,6 +497,10 @@ import { YAYASAN_INFO } from '../data/psbData';
   document.getElementById('btn-replay-sim').addEventListener('click', function() {
     hideFinishModal();
     startFullscreenCinema();
+  });
+
+  document.getElementById('btn-stay-sim').addEventListener('click', function() {
+    hideFinishModal();
   });
 
   document.getElementById('c-prev-btn').addEventListener('click', function() {
