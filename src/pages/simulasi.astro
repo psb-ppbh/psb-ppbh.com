@@ -23,12 +23,12 @@ import { YAYASAN_INFO } from '../data/psbData';
       <!-- MAIN GOLD PRESENTATION TRIGGER BANNER -->
       <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
         <div class="space-y-1.5">
-          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH NATIVE</span>
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO TEMA TERANG & NATIVE FULLSCREEN</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
             Putar Presentasi Alur Kerja 1-Klik
           </h2>
           <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-            Ketuk tombol di bawah ini, layar otomatis masuk Mode Native Fullscreen (Sembunyikan Tab & Browser Bar) layaknya menonton video cinema lengkap dengan narator suara dan musik latar.
+            Ketuk tombol di bawah ini, layar otomatis menjadi Video Tema Terang Elegan Layar Penuh dari awal sampai selesai dilengkapi kontrol video, narator suara, dan musik latar.
           </p>
         </div>
 
@@ -62,30 +62,22 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
-  <!-- TRUE OS NATIVE FULLSCREEN CINEMA OVERLAY (HIDES BROWSER BARS & TABS) -->
-  <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] bg-black text-white hidden flex-col justify-between p-4 sm:p-6 overflow-hidden select-none w-screen h-screen">
+  <!-- BRIGHT ELEGANT THEME FULLSCREEN VIDEO PLAYER OVERLAY (NO DARK BACKGROUND, REAL VIDEO CONTROLS) -->
+  <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] bg-cream-50 text-slate-800 hidden flex-col justify-between p-4 sm:p-6 overflow-hidden select-none w-screen h-screen">
 
-    <!-- Top Cinema Header Bar -->
-    <div class="flex items-center justify-between border-b border-emerald-800/80 pb-3 gap-2">
+    <!-- Top Video Header Bar -->
+    <div class="flex items-center justify-between border-b-2 border-emerald-800/20 pb-3 gap-2">
       <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
-        <span class="text-xs font-extrabold text-gold-300 uppercase tracking-wider font-serif" id="c-stage-pillar">PILAR 1: PENGALAMAN PENDAFTAR</span>
+        <span class="w-3 h-3 rounded-full bg-emerald-600 animate-ping"></span>
+        <span class="text-xs sm:text-sm font-extrabold text-emerald-950 uppercase tracking-wider font-serif" id="c-stage-pillar">PILAR 1: PENGALAMAN PENDAFTAR</span>
       </div>
 
       <div class="flex items-center gap-3">
-        <span class="px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[11px] rounded-full shadow" id="c-stage-badge">Langkah 1 dari 4</span>
-        <button
-          type="button"
-          id="btn-close-cinema"
-          class="w-9 h-9 rounded-full bg-emerald-900 hover:bg-emerald-800 border border-gold-400/60 text-white font-bold flex items-center justify-center shadow cursor-pointer"
-          title="Keluar Layar Penuh"
-        >
-          ✕
-        </button>
+        <span class="px-3.5 py-1 bg-gold-400 text-emerald-950 font-extrabold text-xs rounded-full shadow" id="c-stage-badge">Langkah 1 dari 4</span>
       </div>
     </div>
 
-    <!-- Center Stage (3D Phone Mockup & Narration Card) -->
+    <!-- Center Video Stage (3D Phone Mockup & Narration Card in Bright Theme) -->
     <div class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-6 my-auto max-w-5xl mx-auto w-full overflow-y-auto py-2">
 
       <!-- 3D Smartphone Display -->
@@ -101,13 +93,13 @@ import { YAYASAN_INFO } from '../data/psbData';
         </div>
       </div>
 
-      <!-- Narration Text Box -->
+      <!-- Narration Text Box in Bright Elegant Theme -->
       <div class="w-full lg:max-w-md space-y-4 text-left">
-        <h2 class="text-xl sm:text-2xl font-extrabold font-serif text-gold-300" id="c-stage-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h2>
+        <h2 class="text-xl sm:text-3xl font-extrabold font-serif text-emerald-950" id="c-stage-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h2>
 
-        <div class="p-4 bg-emerald-950/90 border border-emerald-800 rounded-2xl space-y-2 shadow-lg">
-          <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">🎙️ Narasi Penjelasan Resmi:</div>
-          <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed font-serif text-justify" id="c-stage-text">
+        <div class="p-5 bg-white border-2 border-emerald-700/60 rounded-3xl space-y-2 shadow-lg">
+          <div class="text-[11px] font-bold text-emerald-900 uppercase tracking-wider">🎙️ Narasi Penjelasan Resmi:</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-serif text-justify" id="c-stage-text">
             Calon orang tua siswa membuka website resmi psb-yppbh.com melalui browser smartphone. Orang tua siswa cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik tanpa direpotkan mengunggah berkas persyaratan di awal.
           </p>
         </div>
@@ -115,19 +107,36 @@ import { YAYASAN_INFO } from '../data/psbData';
 
     </div>
 
-    <!-- Bottom Cinema Control Bar -->
-    <div class="border-t border-emerald-900 pt-3 max-w-3xl mx-auto w-full flex items-center justify-between gap-3">
-      <button type="button" id="c-prev-btn" class="px-4 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs cursor-pointer border border-emerald-700">
-        ◀ Sebelum
+    <!-- Bottom Real Video Player Control Bar (Play / Pause / Exit Buttons) -->
+    <div class="bg-white border-2 border-emerald-800/30 p-3 sm:p-4 rounded-3xl max-w-3xl mx-auto w-full flex items-center justify-between gap-3 shadow-xl">
+      <div class="flex items-center gap-2">
+        <button type="button" id="c-prev-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer border border-slate-300">
+          ◀ Sebelum
+        </button>
+
+        <button type="button" id="c-pause-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1">
+          <span id="c-pause-icon">⏸️</span> <span id="c-pause-text">Jeda Video</span>
+        </button>
+      </div>
+
+      <button type="button" id="c-play-btn" class="px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1">
+        <span>▶ Ulangi Narator</span>
       </button>
 
-      <button type="button" id="c-play-btn" class="px-6 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs shadow cursor-pointer">
-        ▶ Ulangi Suara & Musik 🎵
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" id="c-next-btn" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer">
+          Lanjut ➔
+        </button>
 
-      <button type="button" id="c-next-btn" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer border border-emerald-600">
-        Lanjut ➔
-      </button>
+        <button
+          type="button"
+          id="btn-close-cinema"
+          class="px-3.5 py-2 bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs rounded-xl shadow transition-all cursor-pointer flex items-center gap-1"
+          title="Keluar Mode Video"
+        >
+          <span>⏹️</span> <span class="hidden sm:inline">Keluar Video</span>
+        </button>
+      </div>
     </div>
 
   </div>
@@ -164,6 +173,7 @@ import { YAYASAN_INFO } from '../data/psbData';
   var isVoiceActive = true;
   var isMusicActive = true;
   var isAutoplayRunning = false;
+  var isVideoPaused = false;
   var wakeLock = null;
 
   var audioCtx = null;
@@ -322,7 +332,9 @@ import { YAYASAN_INFO } from '../data/psbData';
 
     if (onComplete) {
       utterance.onend = function() {
-        setTimeout(onComplete, 1200);
+        if (!isVideoPaused) {
+          setTimeout(onComplete, 1200);
+        }
       };
     }
 
@@ -384,7 +396,7 @@ import { YAYASAN_INFO } from '../data/psbData';
   }
 
   function advanceAutoplay() {
-    if (!isAutoplayRunning) return;
+    if (!isAutoplayRunning || isVideoPaused) return;
 
     var steps = currentPillar === 'pendaftar' ? pendaftarSteps : panitiaSteps;
 
@@ -421,20 +433,19 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   function startFullscreenCinema() {
     isAutoplayRunning = true;
+    isVideoPaused = false;
     currentPillar = 'pendaftar';
     currentStepIdx = 0;
 
     requestWakeLock();
     document.body.style.overflow = 'hidden';
 
-    // Show Fixed Fullscreen Cinema Overlay
     var overlay = document.getElementById('fullscreen-cinema-overlay');
     if (overlay) {
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
     }
 
-    // Trigger OS Native Fullscreen API
     requestOSNativeFullscreen();
 
     renderStage();
@@ -442,8 +453,25 @@ import { YAYASAN_INFO } from '../data/psbData';
     speakNarration(document.getElementById('c-stage-text').innerText, advanceAutoplay);
   }
 
+  function togglePauseVideo() {
+    isVideoPaused = !isVideoPaused;
+    var icon = document.getElementById('c-pause-icon');
+    var text = document.getElementById('c-pause-text');
+
+    if (isVideoPaused) {
+      if ('speechSynthesis' in window) window.speechSynthesis.pause();
+      if (icon) icon.innerText = '▶';
+      if (text) text.innerText = 'Lanjut Video';
+    } else {
+      if ('speechSynthesis' in window) window.speechSynthesis.resume();
+      if (icon) icon.innerText = '⏸️';
+      if (text) text.innerText = 'Jeda Video';
+    }
+  }
+
   function stopAutoplay() {
     isAutoplayRunning = false;
+    isVideoPaused = false;
     releaseWakeLock();
     exitOSNativeFullscreen();
 
@@ -462,6 +490,7 @@ import { YAYASAN_INFO } from '../data/psbData';
   // Event Handlers
   document.getElementById('btn-start-fullscreen-cinema').addEventListener('click', startFullscreenCinema);
   document.getElementById('btn-close-cinema').addEventListener('click', stopAutoplay);
+  document.getElementById('c-pause-btn').addEventListener('click', togglePauseVideo);
 
   document.getElementById('btn-replay-sim').addEventListener('click', function() {
     hideFinishModal();
