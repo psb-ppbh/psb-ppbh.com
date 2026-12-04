@@ -23,12 +23,12 @@ import { YAYASAN_INFO } from '../data/psbData';
       <!-- MAIN GOLD PRESENTATION TRIGGER BANNER -->
       <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
         <div class="space-y-1.5">
-          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH</span>
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LAYAR PENUH NATIVE</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
             Putar Presentasi Alur Kerja 1-Klik
           </h2>
           <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-            Ketuk tombol di bawah ini, layar otomatis menjadi Pemutar Video Berlatar Landscape Asri YPPBH dari awal sampai selesai.
+            Ketuk tombol di bawah ini, layar otomatis masuk Mode Native Fullscreen (Sembunyikan Tab & Browser Bar) layaknya menonton video cinema lengkap dengan narator suara dan musik latar.
           </p>
         </div>
 
@@ -242,7 +242,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       title: '1. Pemantauan Pendaftar Baru dari HP Android',
       badge: 'Langkah 1 dari 4',
       narration: 'Panitia PSB di lapangan dapat memantau setiap calon siswa yang mendaftar baru secara real-time langsung melalui aplikasi Android psb-app di HP masing-masing, tanpa harus selalu membuka laptop.',
-      mockupHtml: '<div class="text-center space-y-2 border-b border-emerald-800 pb-3"><div class="text-[10px] text-gold-400 font-bold flex items-center justify-center gap-1"><span>📱 Aplikasi Android psb-app</span> <span id="gsap-bell-badge" class="bg-red-500 text-white px-1.5 py-0.2 rounded-full text-[8px]">🔔 1 Baru</span></div><div class="text-xs font-bold font-serif text-white">Monitoring Panitia HP</div></div><div id="gsap-panitia-card" class="p-3 bg-emerald-900/90 rounded-2xl space-y-1.5 text-left text-xs border border-emerald-700/80"><div class="flex justify-between items-center"><span class="font-extrabold text-white">Muhammad Bahrul Ulum</span><span class="px-2 py-0.5 bg-amber-500/20 text-gold-300 text-[9px] rounded font-bold border border-gold-400/40">Belum Lunas</span></div><div class="text-[10px] text-emerald-200">MTs Salafiyah • 081234567890</div></div>'
+      mockupHtml: '<div class="text-center space-y-2 border-b border-emerald-800 pb-2"><div class="text-[10px] text-gold-400 font-bold flex items-center justify-center gap-1"><span>📱 Aplikasi Android psb-app</span> <span id="gsap-bell-badge" class="bg-red-500 text-white px-1.5 py-0.2 rounded-full text-[8px]">🔔 1 Baru</span></div><div class="text-xs font-bold font-serif text-white">Monitoring Panitia HP</div></div><div id="gsap-panitia-card" class="p-3 bg-emerald-900/90 rounded-2xl space-y-1.5 text-left text-xs border border-emerald-700/80"><div class="flex justify-between items-center"><span class="font-extrabold text-white">Muhammad Bahrul Ulum</span><span class="px-2 py-0.5 bg-amber-500/20 text-gold-300 text-[9px] rounded font-bold border border-gold-400/40">Belum Lunas</span></div><div class="text-[10px] text-emerald-200">MTs Salafiyah • 081234567890</div></div>'
     },
     {
       title: '2. Verifikasi Pembayaran 1-Klik di HP',
@@ -280,15 +280,12 @@ import { YAYASAN_INFO } from '../data/psbData';
   }
 
   function requestOSNativeFullscreen() {
-    var elem = document.getElementById('fullscreen-cinema-overlay');
-    if (!elem) return;
+    var docEl = document.documentElement;
+    if (!docEl) return;
     try {
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen();
-      } else if (elem.webkitRequestFullscreen) {
-        elem.webkitRequestFullscreen();
-      } else if (elem.msRequestFullscreen) {
-        elem.msRequestFullscreen();
+      var req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen || docEl.mozRequestFullScreen;
+      if (req) {
+        req.call(docEl).catch(function(err) {});
       }
     } catch(e) {}
   }
@@ -476,6 +473,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       overlay.classList.add('flex');
     }
 
+    // Trigger OS Native Fullscreen API synchronously
     requestOSNativeFullscreen();
 
     renderStage();
