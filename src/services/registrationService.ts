@@ -5,7 +5,7 @@ export interface PendaftarData {
   namaLengkap: string;
   nomorWa: string;
   lembagaPilihan: string;
-  komplekPilihan: string;
+  komplekPilihan?: string;
   nik?: string;
   nokk?: string;
   sekolahAsal?: string;
@@ -26,7 +26,7 @@ export interface ForumMessage {
 }
 
 const SUPABASE_URL = 'https://wlqiunltekkcviambnux.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndscWl1bmx0ZWtrY3ZpYW1ibnV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDEzMjI5NzUsImV4cCI6MjA1Njg5ODk3NX0.zO4fAex_K76lE-5Oq7z1z4E_oM';
+const SUPABASE_KEY = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
 
 /**
  * Clean Architecture Repository Pattern for PSB YPPBH
@@ -42,11 +42,13 @@ export class RegistrationRepository {
       id: pendaftarId,
       nama_lengkap: data.namaLengkap || 'Siswa Baru',
       nomor_wa: data.nomorWa || '-',
-      lembaga_pilihan: data.lembagaPilihan || 'Sekolah Formal YPPBH'
+      lembaga_pilihan: data.lembagaPilihan || 'Sekolah Formal YPPBH',
+      komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
+      status: 'Lead'
     };
 
     try {
-      // 1. Direct REST API POST to Supabase PostgreSQL pendaftaran table
+      // Direct REST API POST with valid publishable API Key
       await fetch(`${SUPABASE_URL}/rest/v1/pendaftaran`, {
         method: 'POST',
         headers: {
@@ -58,7 +60,7 @@ export class RegistrationRepository {
         body: JSON.stringify(payload)
       });
 
-      // 2. Save to localStorage
+      // Save to localStorage
       if (typeof window !== 'undefined') {
         const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
         stored.push({
@@ -104,7 +106,6 @@ export class RegistrationRepository {
     const targetId = data.id || ('YPPBH-2027-' + Math.floor(100000 + Math.random() * 900000));
 
     try {
-      // 1. Direct REST API PATCH to Supabase PostgreSQL pendaftaran table
       await fetch(`${SUPABASE_URL}/rest/v1/pendaftaran?id=eq.${targetId}`, {
         method: 'PATCH',
         headers: {
@@ -116,11 +117,17 @@ export class RegistrationRepository {
         body: JSON.stringify({
           nama_lengkap: data.namaLengkap,
           nomor_wa: data.nomorWa,
-          lembaga_pilihan: data.lembagaPilihan
+          lembaga_pilihan: data.lembagaPilihan,
+          komplek_pilihan: data.komplekPilihan || 'Non-Asrama / Sekolah',
+          nik: data.nik || null,
+          nokk: data.nokk || null,
+          sekolah_asal: data.sekolahAsal || null,
+          alamat: data.alamatLengkap || null,
+          nama_ortu: data.namaOrangTua || null,
+          status: 'Pending'
         })
       });
 
-      // 2. Also update localStorage
       if (typeof window !== 'undefined') {
         const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
         const idx = stored.findIndex((r: any) => r.id === targetId);
