@@ -20,18 +20,18 @@ import { YAYASAN_INFO } from '../data/psbData';
         </p>
       </div>
 
-      <!-- DYNAMIC TOP PRESENTATION STAGE BOX (GSAP & VECTOR ANIMATED) -->
+      <!-- DYNAMIC TOP PRESENTATION STAGE BOX (NO SCROLLING NEEDED) -->
       <div id="main-presentation-stage" class="relative overflow-hidden transition-all duration-500">
 
         <!-- STATE 1: INITIAL GOLD PRESENTATION TRIGGER BANNER -->
         <div id="banner-state-initial" class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
           <div class="space-y-1.5">
-            <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI GSAP ANIMATED 1-KLIK</span>
+            <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO OTOMATIS & LAYAR PENUH</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
               Putar Presentasi Alur Kerja 1-Klik
             </h2>
             <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-              Ketuk tombol di bawah ini, area ini akan langsung berganti menjadi layar presentasi otomatis berbasis animasi GSAP vektor dari awal sampai selesai.
+              Ketuk tombol di bawah ini, layar otomatis menjadi Layar Penuh Video (Anti-Tidur) dari awal sampai selesai dilengkapi narator suara dan musik latar.
             </p>
           </div>
 
@@ -46,7 +46,7 @@ import { YAYASAN_INFO } from '../data/psbData';
           </div>
         </div>
 
-        <!-- STATE 2: ACTIVE TRANSFORMED PRESENTATION SCREEN (GSAP + LOTTIE VECTOR ANIMATED) -->
+        <!-- STATE 2: ACTIVE TRANSFORMED PRESENTATION SCREEN (SWAPPED IN-PLACE, NO SCROLL) -->
         <div id="banner-state-active" class="hidden bg-white border-2 border-gold-400 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6 relative">
 
           <!-- Small Sleek Top Control Bar -->
@@ -54,7 +54,6 @@ import { YAYASAN_INFO } from '../data/psbData';
             <div class="flex items-center gap-2">
               <span class="w-3 h-3 rounded-full bg-emerald-600 animate-ping"></span>
               <span class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider font-serif" id="stage-pillar-label">PILAR 1: PENGALAMAN PENDAFTAR</span>
-              <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-md border border-emerald-300 hidden sm:inline-block">⚡ GSAP 60FPS Engine</span>
             </div>
 
             <!-- Small Pause/Stop Button -->
@@ -64,7 +63,7 @@ import { YAYASAN_INFO } from '../data/psbData';
               class="px-3.5 py-1.5 bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs rounded-xl shadow transition-all flex items-center gap-1.5 cursor-pointer"
               title="Jeda Simulasi"
             >
-              <span>⏸️</span> <span>Jeda</span>
+              <span>⏸️</span> <span>Jeda / Keluar</span>
             </button>
           </div>
 
@@ -77,15 +76,15 @@ import { YAYASAN_INFO } from '../data/psbData';
           <!-- Screen Grid (3D Phone Mockup & Narration Text) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
 
-            <!-- 3D Smartphone Display with Rich GSAP Vektor Visuals -->
+            <!-- 3D Smartphone Display -->
             <div class="lg:col-span-6 flex justify-center">
               <div class="w-full max-w-sm bg-slate-900 border-[8px] border-slate-900 rounded-[2.8rem] p-3.5 shadow-2xl space-y-2 text-white relative overflow-hidden ring-4 ring-emerald-800/40">
                 <div class="w-14 h-3 bg-slate-900 rounded-full mx-auto mb-1 border border-slate-800 flex items-center justify-center">
                   <div class="w-2 h-2 rounded-full bg-slate-800"></div>
                 </div>
 
-                <div id="phone-screen-mockup" class="bg-emerald-950 rounded-[2rem] p-4 space-y-3 min-h-[330px] flex flex-col justify-between border border-emerald-800/80 shadow-inner relative overflow-hidden">
-                  <!-- Dynamic GSAP Vector Mockup Content -->
+                <div id="phone-screen-mockup" class="bg-emerald-950 rounded-[2rem] p-4 space-y-3 min-h-[320px] flex flex-col justify-between border border-emerald-800/80 shadow-inner relative overflow-hidden">
+                  <!-- Dynamic Mockup Content -->
                 </div>
               </div>
             </div>
@@ -140,6 +139,30 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
+  <!-- BEAUTIFUL CELEBRATION MODAL POPUP WHEN SIMULATION FINISHES -->
+  <div id="sim-finish-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 text-white shadow-2xl relative animate-bounce-short">
+      <div class="w-16 h-16 rounded-full bg-gold-400 text-emerald-950 text-3xl font-extrabold flex items-center justify-center mx-auto shadow-xl ring-4 ring-gold-300/40">
+        🎉
+      </div>
+      <div class="space-y-1.5">
+        <span class="text-[10px] font-extrabold text-gold-300 uppercase tracking-widest block">PRESENTASI YPPBH SELESAI</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold font-serif text-white">Simulasi Alur Kerja Selesai!</h3>
+      </div>
+      <p class="text-xs text-emerald-100 leading-relaxed">
+        Seluruh alur pendaftaran siswa baru dan verifikasi panitia PSB telah tersimulasikan secara sempurna.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+        <button type="button" id="btn-replay-sim" class="px-5 py-3 bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs rounded-xl shadow cursor-pointer">
+          🔄 Putar Ulang Simulasi
+        </button>
+        <a href="/" class="px-5 py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs rounded-xl border border-emerald-600 text-center">
+          Kembali ke Web Utama ➔
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Include GreenSock GSAP Animation Library -->
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </MainLayout>
@@ -161,7 +184,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       title: '1. Pendaftaran Cepat & Tanpa Beban di HP',
       badge: 'Langkah 1 dari 4',
       narration: 'Calon orang tua siswa membuka website resmi psb-yppbh.com melalui browser smartphone. Orang tua siswa cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik, tanpa direpotkan mengunggah berkas persyaratan di awal.',
-      mockupHtml: '<div class="text-center space-y-2 border-b border-emerald-800 pb-2"><div class="text-[10px] text-gold-400 font-mono font-bold bg-emerald-900 px-2 py-0.5 rounded-full inline-block border border-gold-400/40">🌐 https://psb-yppbh.com</div><div class="text-xs font-bold font-serif text-white flex items-center justify-center gap-1.5"><span>👨‍👩‍👦 Orang Tua Siswa Mendaftar</span></div></div><div class="space-y-2 text-xs text-left"><div id="gsap-input-1" class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NAMA CALON SISWA:</span><span class="font-extrabold text-white">Muhammad Bahrul Ulum</span></div><div id="gsap-input-2" class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NO. WHATSAPP WALI:</span><span class="font-extrabold text-white">081234567890</span></div><div id="gsap-input-3" class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">SEKOLAH FORMAL:</span><span class="font-extrabold text-gold-300">MTs Salafiyah</span></div><div id="gsap-hand-btn" class="p-2.5 bg-gradient-to-r from-gold-400 to-amber-400 text-emerald-950 font-extrabold text-center rounded-xl shadow mt-2 flex items-center justify-center gap-2"><span>✍️ Mengetik 30 Detik...</span> <span>➔</span></div></div>'
+      mockupHtml: '<div class="text-center space-y-2 border-b border-emerald-800 pb-3"><div class="text-[10px] text-gold-400 font-mono font-bold bg-emerald-900 px-2 py-0.5 rounded-full inline-block border border-gold-400/40">🌐 https://psb-yppbh.com</div><div class="text-xs font-bold font-serif text-white flex items-center justify-center gap-1.5"><span>👨‍旬‍👦 Orang Tua Siswa Mendaftar</span></div></div><div class="space-y-2 text-xs text-left"><div id="gsap-input-1" class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NAMA CALON SISWA:</span><span class="font-extrabold text-white">Muhammad Bahrul Ulum</span></div><div id="gsap-input-2" class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">NO. WHATSAPP WALI:</span><span class="font-extrabold text-white">081234567890</span></div><div id="gsap-input-3" class="p-2 bg-emerald-900/90 rounded-xl border border-emerald-700/80"><span class="text-[9px] text-emerald-300 block font-bold">SEKOLAH FORMAL:</span><span class="font-extrabold text-gold-300">MTs Salafiyah</span></div><div id="gsap-hand-btn" class="p-2.5 bg-gradient-to-r from-gold-400 to-amber-400 text-emerald-950 font-extrabold text-center rounded-xl shadow mt-2 flex items-center justify-center gap-2"><span>✍️ Mengetik 30 Detik...</span> <span>➔</span></div></div>'
     },
     {
       title: '2. Penerbitan Kartu Digital & QR Code Unik',
@@ -210,7 +233,42 @@ import { YAYASAN_INFO } from '../data/psbData';
     }
   ];
 
-  // Trigger GSAP Vector Animations for each step
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        wakeLock = await navigator.wakeLock.request('screen');
+      }
+    } catch (err) {}
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock !== null) {
+      try { wakeLock.release(); } catch(e) {}
+      wakeLock = null;
+    }
+  }
+
+  function requestFullscreenMode() {
+    var docEl = document.documentElement;
+    try {
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen();
+      } else if (docEl.webkitRequestFullscreen) {
+        docEl.webkitRequestFullscreen();
+      }
+    } catch(e) {}
+  }
+
+  function exitFullscreenMode() {
+    try {
+      if (document.exitFullscreen && document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen && document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      }
+    } catch(e) {}
+  }
+
   function animateGSAPStep() {
     if (typeof gsap === 'undefined') return;
 
@@ -343,7 +401,23 @@ import { YAYASAN_INFO } from '../data/psbData';
       speakNarration(document.getElementById('stage-narration-text').innerText, advanceAutoplay);
     } else {
       stopAutoplay();
-      alert('🎉 Presentasi Simulasi Alur Layanan Terpadu PSB YPPBH Selesai!');
+      showFinishModal();
+    }
+  }
+
+  function showFinishModal() {
+    var modal = document.getElementById('sim-finish-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function hideFinishModal() {
+    var modal = document.getElementById('sim-finish-modal');
+    if (modal) {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
     }
   }
 
@@ -351,6 +425,9 @@ import { YAYASAN_INFO } from '../data/psbData';
     isAutoplayRunning = true;
     currentPillar = 'pendaftar';
     currentStepIdx = 0;
+
+    requestWakeLock();
+    requestFullscreenMode();
 
     document.getElementById('banner-state-initial').classList.add('hidden');
     document.getElementById('banner-state-active').classList.remove('hidden');
@@ -362,6 +439,9 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   function stopAutoplay() {
     isAutoplayRunning = false;
+    releaseWakeLock();
+    exitFullscreenMode();
+
     document.getElementById('banner-state-active').classList.add('hidden');
     document.getElementById('banner-state-initial').classList.remove('hidden');
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -371,6 +451,11 @@ import { YAYASAN_INFO } from '../data/psbData';
   // Event Handlers
   document.getElementById('btn-start-autoplay-top').addEventListener('click', startAutoplayInPlace);
   document.getElementById('btn-pause-top').addEventListener('click', stopAutoplay);
+
+  document.getElementById('btn-replay-sim').addEventListener('click', function() {
+    hideFinishModal();
+    startAutoplayInPlace();
+  });
 
   document.getElementById('prev-step-btn').addEventListener('click', function() {
     if (currentStepIdx > 0) {
