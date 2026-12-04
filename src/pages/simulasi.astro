@@ -23,12 +23,12 @@ import { YAYASAN_INFO } from '../data/psbData';
       <!-- MAIN GOLD PRESENTATION TRIGGER BANNER -->
       <div class="bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-emerald-950 p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-2xl text-center space-y-4">
         <div class="space-y-1.5">
-          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO TEMA TERANG & NATIVE FULLSCREEN</span>
+          <span class="px-3 py-1 bg-emerald-950 text-gold-300 text-[10px] font-extrabold uppercase rounded-full tracking-widest">MODE PRESENTASI VIDEO LANDSCAPE YPPBH</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-serif text-emerald-950">
             Putar Presentasi Alur Kerja 1-Klik
           </h2>
           <p class="text-xs sm:text-sm text-emerald-950 font-semibold max-w-xl mx-auto">
-            Ketuk tombol di bawah ini, layar otomatis menjadi Video Tema Terang Elegan Layar Penuh dari awal sampai selesai dilengkapi kontrol video, narator suara, dan musik latar.
+            Ketuk tombol di bawah ini, layar otomatis menjadi Pemutar Video Berlatar Landscape Asri YPPBH dari awal sampai selesai.
           </p>
         </div>
 
@@ -62,87 +62,103 @@ import { YAYASAN_INFO } from '../data/psbData';
     </div>
   </div>
 
-  <!-- BRIGHT ELEGANT THEME FULLSCREEN VIDEO PLAYER OVERLAY (NO DARK BACKGROUND, REAL VIDEO CONTROLS) -->
-  <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] bg-cream-50 text-slate-800 hidden flex-col justify-between p-4 sm:p-6 overflow-hidden select-none w-screen h-screen">
+  <!-- BRIGHT LANDSCAPE BACKGROUND VIDEO PLAYER OVERLAY (ASRI LANDSCAPE YPPBH + MOBILE OPTIMIZED) -->
+  <div id="fullscreen-cinema-overlay" class="fixed inset-0 z-[999999] hidden flex-col justify-between p-3 sm:p-6 overflow-y-auto select-none w-screen h-screen">
 
-    <!-- Top Video Header Bar -->
-    <div class="flex items-center justify-between border-b-2 border-emerald-800/20 pb-3 gap-2">
-      <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-emerald-600 animate-ping"></span>
-        <span class="text-xs sm:text-sm font-extrabold text-emerald-950 uppercase tracking-wider font-serif" id="c-stage-pillar">PILAR 1: PENGALAMAN PENDAFTAR</span>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <span class="px-3.5 py-1 bg-gold-400 text-emerald-950 font-extrabold text-xs rounded-full shadow" id="c-stage-badge">Langkah 1 dari 4</span>
-      </div>
+    <!-- Background Landscape Image with Soft Bright Ambient Overlay -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="/landscape-komplek-lembga-ditengah2-kampung-Qur'an.webp"
+        alt="Landscape YPPBH"
+        class="w-full h-full object-cover filter brightness-90 scale-105 transition-transform duration-1000"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-cream-100/90 via-cream-100/85 to-cream-100/95"></div>
     </div>
 
-    <!-- Center Video Stage (3D Phone Mockup & Narration Card in Bright Theme) -->
-    <div class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-6 my-auto max-w-5xl mx-auto w-full overflow-y-auto py-2">
+    <div class="relative z-10 flex flex-col justify-between h-full space-y-4">
 
-      <!-- 3D Smartphone Display -->
-      <div class="w-full max-w-sm flex justify-center shrink-0">
-        <div class="w-full bg-slate-900 border-[8px] border-slate-900 rounded-[2.8rem] p-3.5 shadow-2xl space-y-2 text-white relative overflow-hidden ring-4 ring-emerald-800/40">
-          <div class="w-14 h-3 bg-slate-900 rounded-full mx-auto mb-1 border border-slate-800 flex items-center justify-center">
-            <div class="w-2 h-2 rounded-full bg-slate-800"></div>
-          </div>
+      <!-- Top Video Header Bar -->
+      <div class="bg-emerald-950 text-white px-4 py-3 rounded-2xl border-2 border-gold-400 flex items-center justify-between shadow-xl gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-gold-400 animate-ping"></span>
+          <span class="text-xs sm:text-sm font-extrabold text-gold-300 uppercase tracking-wider font-serif" id="c-stage-pillar">PILAR 1: PENGALAMAN PENDAFTAR</span>
+        </div>
 
-          <div id="c-phone-screen" class="bg-emerald-950 rounded-[2rem] p-4 space-y-3 min-h-[300px] flex flex-col justify-between border border-emerald-800/80 shadow-inner">
-            <!-- Dynamic Mockup Content -->
-          </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[11px] rounded-full shadow shrink-0" id="c-stage-badge">Langkah 1 dari 4</span>
         </div>
       </div>
 
-      <!-- Narration Text Box in Bright Elegant Theme -->
-      <div class="w-full lg:max-w-md space-y-4 text-left">
-        <h2 class="text-xl sm:text-3xl font-extrabold font-serif text-emerald-950" id="c-stage-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h2>
+      <!-- Center Video Stage (3D Phone Mockup & Narration Card in Mobile-Optimized Grid) -->
+      <div class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-4 sm:gap-8 my-auto max-w-5xl mx-auto w-full overflow-y-auto py-1">
 
-        <div class="p-5 bg-white border-2 border-emerald-700/60 rounded-3xl space-y-2 shadow-lg">
-          <div class="text-[11px] font-bold text-emerald-900 uppercase tracking-wider">🎙️ Narasi Penjelasan Resmi:</div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-serif text-justify" id="c-stage-text">
-            Calon orang tua siswa membuka website resmi psb-yppbh.com melalui browser smartphone. Orang tua siswa cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik tanpa direpotkan mengunggah berkas persyaratan di awal.
-          </p>
+        <!-- 3D Smartphone Display -->
+        <div class="w-full max-w-[320px] sm:max-w-sm flex justify-center shrink-0">
+          <div class="w-full bg-slate-900 border-[6px] sm:border-[8px] border-slate-900 rounded-[2.5rem] sm:rounded-[2.8rem] p-3 shadow-2xl space-y-2 text-white relative overflow-hidden ring-4 ring-emerald-800/40">
+            <div class="w-12 sm:w-14 h-2.5 sm:h-3 bg-slate-900 rounded-full mx-auto mb-1 border border-slate-800 flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+            </div>
+
+            <div id="c-phone-screen" class="bg-emerald-950 rounded-[1.8rem] sm:rounded-[2rem] p-3.5 sm:p-4 space-y-2.5 sm:space-y-3 min-h-[260px] sm:min-h-[300px] flex flex-col justify-between border border-emerald-800/80 shadow-inner">
+              <!-- Dynamic Mockup Content -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Narration Text Box in Bright Elegant Theme -->
+        <div class="w-full lg:max-w-md space-y-3 text-left">
+          <h2 class="text-lg sm:text-2xl font-extrabold font-serif text-emerald-950 leading-tight" id="c-stage-title">1. Pendaftaran Cepat & Tanpa Beban di HP</h2>
+
+          <div class="p-4 bg-white/95 backdrop-blur-md border-2 border-emerald-800/60 rounded-2xl sm:rounded-3xl space-y-1.5 shadow-xl">
+            <div class="text-[10px] sm:text-[11px] font-bold text-emerald-900 uppercase tracking-wider flex items-center justify-between">
+              <span>🎙️ Narasi Penjelasan Resmi YPPBH:</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed font-serif text-justify" id="c-stage-text">
+              Calon orang tua siswa membuka website resmi psb-yppbh.com melalui browser smartphone. Orang tua siswa cukup mengisi Nama Calon Siswa, Nomor WhatsApp Wali, dan Pilihan Sekolah Formal dalam waktu 30 detik tanpa direpotkan mengunggah berkas persyaratan di awal.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Real Video Player Control Bar (Mobile-Responsive Buttons) -->
+      <div class="bg-white/95 backdrop-blur-md border-2 border-emerald-800/40 p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl max-w-3xl mx-auto w-full flex items-center justify-between gap-1.5 sm:gap-3 shadow-2xl">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" id="c-prev-btn" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer border border-slate-300">
+            ◀
+          </button>
+
+          <button type="button" id="c-pause-btn" class="px-3 sm:px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1 whitespace-nowrap">
+            <span id="c-pause-icon">⏸️</span> <span id="c-pause-text">Jeda</span>
+          </button>
+        </div>
+
+        <button type="button" id="c-play-btn" class="px-3 sm:px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1 whitespace-nowrap">
+          <span>▶ Ulangi</span>
+        </button>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" id="c-next-btn" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer">
+            ➔
+          </button>
+
+          <button
+            type="button"
+            id="btn-close-cinema"
+            class="px-3 sm:px-3.5 py-2 bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs rounded-xl shadow transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap"
+            title="Keluar Mode Video"
+          >
+            <span>⏹️</span> <span class="hidden sm:inline">Keluar</span>
+          </button>
         </div>
       </div>
 
-    </div>
-
-    <!-- Bottom Real Video Player Control Bar (Play / Pause / Exit Buttons) -->
-    <div class="bg-white border-2 border-emerald-800/30 p-3 sm:p-4 rounded-3xl max-w-3xl mx-auto w-full flex items-center justify-between gap-3 shadow-xl">
-      <div class="flex items-center gap-2">
-        <button type="button" id="c-prev-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer border border-slate-300">
-          ◀ Sebelum
-        </button>
-
-        <button type="button" id="c-pause-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1">
-          <span id="c-pause-icon">⏸️</span> <span id="c-pause-text">Jeda Video</span>
-        </button>
-      </div>
-
-      <button type="button" id="c-play-btn" class="px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-emerald-950 font-extrabold text-xs shadow cursor-pointer flex items-center gap-1">
-        <span>▶ Ulangi Narator</span>
-      </button>
-
-      <div class="flex items-center gap-2">
-        <button type="button" id="c-next-btn" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs cursor-pointer">
-          Lanjut ➔
-        </button>
-
-        <button
-          type="button"
-          id="btn-close-cinema"
-          class="px-3.5 py-2 bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs rounded-xl shadow transition-all cursor-pointer flex items-center gap-1"
-          title="Keluar Mode Video"
-        >
-          <span>⏹️</span> <span class="hidden sm:inline">Keluar Video</span>
-        </button>
-      </div>
     </div>
 
   </div>
 
   <!-- BEAUTIFUL CELEBRATION MODAL POPUP WHEN SIMULATION FINISHES -->
-  <div id="sim-finish-modal" class="fixed inset-0 z-[9999999] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+  <div id="sim-finish-modal" class="fixed inset-0 z-[9999999] bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 text-white shadow-2xl relative animate-bounce-short">
       <div class="w-16 h-16 rounded-full bg-gold-400 text-emerald-950 text-3xl font-extrabold flex items-center justify-center mx-auto shadow-xl ring-4 ring-gold-300/40">
         🎉
@@ -338,7 +354,10 @@ import { YAYASAN_INFO } from '../data/psbData';
       };
     }
 
-    window.speechSynthesis.speak(utterance);
+    // Pre-warm speech before speaking
+    setTimeout(function() {
+      window.speechSynthesis.speak(utterance);
+    }, 100);
   }
 
   function playSoftAmbientMusic() {
@@ -461,11 +480,11 @@ import { YAYASAN_INFO } from '../data/psbData';
     if (isVideoPaused) {
       if ('speechSynthesis' in window) window.speechSynthesis.pause();
       if (icon) icon.innerText = '▶';
-      if (text) text.innerText = 'Lanjut Video';
+      if (text) text.innerText = 'Lanjut';
     } else {
       if ('speechSynthesis' in window) window.speechSynthesis.resume();
       if (icon) icon.innerText = '⏸️';
-      if (text) text.innerText = 'Jeda Video';
+      if (text) text.innerText = 'Jeda';
     }
   }
 
@@ -534,7 +553,7 @@ import { YAYASAN_INFO } from '../data/psbData';
     else stopSoftAmbientMusic();
   });
 
-  // Load Voices
+  // Pre-load Voices
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = function() {
       window.speechSynthesis.getVoices();
