@@ -2,7 +2,7 @@
 import { LINI_MASA_HISTORY } from '../data/psbData';
 ---
 
-<section id="linimasa" class="py-16 sm:py-20 bg-light-soft text-slate-800 relative">
+<section id="linimasa" class="py-12 sm:py-16 bg-light-soft text-slate-800 relative">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
@@ -19,38 +19,38 @@ import { LINI_MASA_HISTORY } from '../data/psbData';
       <div class="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
     </div>
 
-    <!-- Timeline List Mobile & Desktop Optimized -->
-    <div class="mt-12 sm:mt-16 relative">
+    <!-- Timeline List Mobile & Desktop Optimized (Tightly Spaced for Desktop Comfort) -->
+    <div class="mt-8 sm:mt-12 relative">
       <!-- Center Vertical Line on Desktop / Left Line on Mobile -->
-      <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-emerald-200 rounded-full"></div>
+      <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-emerald-300/80 rounded-full"></div>
 
-      <div class="space-y-8 sm:space-y-12">
+      <div class="space-y-6 sm:space-y-5 lg:space-y-4">
         {LINI_MASA_HISTORY.map((item, idx) => (
-          <div class={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-8 pl-10 sm:pl-0 ${
+          <div class={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-6 pl-10 sm:pl-0 ${
             idx % 2 === 0 ? 'sm:flex-row-reverse' : ''
           }`}>
 
-            <!-- Content Box -->
-            <div class="w-full sm:w-[45%] bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md space-y-2.5 hover:border-emerald-700 transition-all">
+            <!-- Content Box (Compact Padding for Fast Eye Scanning & Smooth Scroll) -->
+            <div class="w-full sm:w-[46%] bg-white p-4 sm:p-5 lg:p-6 rounded-3xl border-2 border-slate-200/80 shadow-sm hover:shadow-md space-y-2 hover:border-emerald-600 transition-all">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xl sm:text-2xl font-extrabold text-emerald-900 font-serif">{item.tahun}</span>
+                <span class="text-lg sm:text-xl font-extrabold text-emerald-900 font-serif">{item.tahun}</span>
                 {item.badge && (
-                  <span class="px-2.5 py-0.5 bg-gold-400 text-emerald-950 text-[10px] font-extrabold rounded-full uppercase tracking-wider shrink-0">
+                  <span class="px-2.5 py-0.5 bg-gold-400 text-emerald-950 text-[10px] font-extrabold rounded-full uppercase tracking-wider shrink-0 shadow-xs">
                     {item.badge}
                   </span>
                 )}
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-800 font-serif leading-snug">{item.judul}</h3>
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 font-serif leading-snug">{item.judul}</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.deskripsi}</p>
             </div>
 
             <!-- Timeline Point Icon -->
-            <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-900 border-2 sm:border-4 border-gold-400 shadow-md flex items-center justify-center text-white text-xs font-bold shrink-0 z-10">
+            <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-950 border-2 sm:border-3 border-gold-400 shadow-md flex items-center justify-center text-gold-300 text-xs font-mono font-extrabold shrink-0 z-10">
               {idx + 1}
             </div>
 
             <!-- Empty Spacer Side for Balance on Desktop -->
-            <div class="hidden sm:block w-[45%]"></div>
+            <div class="hidden sm:block w-[46%]"></div>
 
           </div>
         ))}

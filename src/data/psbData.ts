@@ -227,7 +227,7 @@ export const LINI_MASA_HISTORY = [
     tahun: '2020-an',
     badge: 'Awal Pendirian SMK',
     judul: 'Rintisan Oleh KH. Agus Salim Yahdi',
-    deskripsi: 'Pencanangan Pendirian Lembaga SMK DKV. Pengembangan berawal dari amanat para orang tua siswa dan wali santri, serta dukungan seluruh jajaran Yayasan Bidayatul Hidayah hingga pada tahun 2025 SMK DKV resmi mulai beroperasi menyelenggarakan pendidikan Sekolah Menengah Kejuruan .. Alhamdulillah..'
+    deskripsi: 'Pencanangan Pendirian Lembaga SMK DKV. Pengembangan berawal dari amanat para orang tua siswa dan wali santri, serta dukungan seluruh jajaran Yayasan Bidayatul Hidayah hingga pada tahun 2025 SMK DKV resmi mulai beroperasi menyelenggarakan pendidikan Sekolah Menengah Kejuruan.'
   },
   {
     tahun: '2027',
