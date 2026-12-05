@@ -508,7 +508,8 @@ const {
           komplekPilihan: 'Non-Asrama / Sekolah'
         });
 
-        currentLeadId = res.id.replace('PPBH', 'YPPBH');
+        // Set ID directly without duplicate replace
+        currentLeadId = res.id;
         currentNama = nama;
         currentWa = wa;
         currentLembaga = lembaga;
