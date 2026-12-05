@@ -95,6 +95,20 @@
   let allMessages: ForumMessage[] = [];
   let isExpanded = false;
 
+  function getVotedIds(): string[] {
+    try {
+      return JSON.parse(localStorage.getItem('yppbh_forum_voted_ids') || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveVotedIds(ids: string[]) {
+    try {
+      localStorage.setItem('yppbh_forum_voted_ids', JSON.stringify(ids));
+    } catch (e) {}
+  }
+
   function getSavedLikes(): Record<string, number> {
     try {
       return JSON.parse(localStorage.getItem('yppbh_forum_likes') || '{}');
@@ -131,6 +145,7 @@
     if (!container) return;
 
     const visibleMessages = isExpanded ? allMessages : allMessages.slice(0, 3);
+    const votedIds = getVotedIds();
 
     if (countBadge) {
       countBadge.innerText = `${allMessages.length} Pertanyaan`;
@@ -140,51 +155,85 @@
       foldBtnText.innerText = isExpanded ? `Lipat Diskusi (${allMessages.length} Pertanyaan)` : `Tampilkan Lebih Banyak Diskusi (${allMessages.length} Pertanyaan)`;
     }
 
-    container.innerHTML = visibleMessages.map(msg => `
-      <div class="p-4 sm:p-5 bg-cream-50/80 border-2 border-emerald-200/80 rounded-2xl space-y-3 shadow-xs hover:border-gold-400 transition-colors">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-extrabold text-emerald-950 flex items-center gap-1.5 text-xs sm:text-sm">
-            <span>👤</span> ${msg.namaPengirim}
-          </span>
-          <span class="text-[10px] text-slate-500 font-mono font-bold bg-white px-2 py-0.5 rounded-md border border-slate-200">${msg.waktu}</span>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${msg.pesan}</p>
+    container.innerHTML = visibleMessages.map(msg => {
+      const hasVoted = votedIds.includes(msg.id);
 
-        ${msg.balasan ? `
-          <div class="mt-2 pt-2 border-t border-emerald-200/80 bg-emerald-100/70 p-3.5 rounded-xl text-xs space-y-1">
-            <div class="font-extrabold text-emerald-950 flex items-center gap-1">
-              <span>💬</span> <span class="text-emerald-900">Balasan Panitia PSB PPBH:</span>
-            </div>
-            <p class="text-slate-900 font-semibold leading-relaxed">${msg.balasan}</p>
+      return `
+        <div class="p-4 sm:p-5 bg-cream-50/80 border-2 border-emerald-200/80 rounded-2xl space-y-3 shadow-xs hover:border-gold-400 transition-colors">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-extrabold text-emerald-950 flex items-center gap-1.5 text-xs sm:text-sm">
+              <span>👤</span> ${msg.namaPengirim}
+            </span>
+            <span class="text-[10px] text-slate-500 font-mono font-bold bg-white px-2 py-0.5 rounded-md border border-slate-200">${msg.waktu}</span>
           </div>
-        ` : `
-          <div class="text-[10px] text-amber-800 font-bold bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 inline-block">⏳ Menunggu balasan panitia via psb-app...</div>
-        `}
+          <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${msg.pesan}</p>
 
-        <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between">
-          <button
-            type="button"
-            onclick="window.likeForumQuestion('${msg.id}')"
-            class="px-3 py-1 bg-white hover:bg-emerald-100 text-emerald-950 border border-emerald-300 font-extrabold text-[10px] sm:text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105"
-          >
-            <span>👍</span> <span>Bermanfaat</span> <span class="bg-emerald-950 text-gold-300 px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold">${msg.likes || 0}</span>
-          </button>
-          <span class="text-[10px] text-slate-400 italic">Terverifikasi YPPBH</span>
+          ${msg.balasan ? `
+            <div class="mt-2 pt-2 border-t border-emerald-200/80 bg-emerald-100/70 p-3.5 rounded-xl text-xs space-y-1">
+              <div class="font-extrabold text-emerald-950 flex items-center gap-1">
+                <span>💬</span> <span class="text-emerald-900">Balasan Panitia PSB PPBH:</span>
+              </div>
+              <p class="text-slate-900 font-semibold leading-relaxed">${msg.balasan}</p>
+            </div>
+          ` : `
+            <div class="text-[10px] text-amber-800 font-bold bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 inline-block">⏳ Menunggu balasan panitia via psb-app...</div>
+          `}
+
+          <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="window.likeForumQuestion('${msg.id}')"
+              class="px-3 py-1.5 ${hasVoted ? 'bg-emerald-900 text-white border-2 border-gold-400 font-extrabold' : 'bg-white hover:bg-emerald-100 text-emerald-950 border border-emerald-300 font-extrabold'} text-[10px] sm:text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105"
+            >
+              <span>👍</span> <span>${hasVoted ? '✓ Terterima' : 'Bermanfaat'}</span>
+              <span class="${hasVoted ? 'bg-gold-400 text-emerald-950' : 'bg-emerald-950 text-gold-300'} px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold">${msg.likes || 0}</span>
+            </button>
+            <span class="text-[10px] text-slate-400 italic">Terverifikasi YPPBH</span>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   (window as any).likeForumQuestion = function(id: string) {
-    const target = allMessages.find(m => m.id === id);
-    if (target) {
-      target.likes = (target.likes || 0) + 1;
-      saveLike(id, target.likes);
+    let votedIds = getVotedIds();
+    const hasVoted = votedIds.includes(id);
 
-      // RE-SORT BY LIKES DESCENDING SO TOP LIKED MOVES TO TOP!
-      allMessages.sort((a, b) => (b.likes || 0) - (a.likes || 0));
-      renderForumList();
+    const target = allMessages.find(m => m.id === id);
+    if (!target) return;
+
+    if (hasVoted) {
+      // Toggle Off: Remove vote (-1)
+      target.likes = Math.max(0, (target.likes || 1) - 1);
+      votedIds = votedIds.filter(vId => vId !== id);
+      saveVotedIds(votedIds);
+    } else {
+      // Toggle On: Add vote (+1)
+      target.likes = (target.likes || 0) + 1;
+      votedIds.push(id);
+      saveVotedIds(votedIds);
     }
+
+    // Save like count to LocalStorage & Supabase REST API
+    saveLike(id, target.likes);
+
+    const supabaseUrl = 'https://wlqiunltekkcviambnux.supabase.co';
+    const supabaseKey = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
+
+    fetch(supabaseUrl + '/rest/v1/forum_diskusi?id=eq.' + id, {
+      method: 'PATCH',
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': 'Bearer ' + supabaseKey,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ likes: target.likes })
+    }).catch(function(e) {});
+
+    // RE-SORT BY LIKES DESCENDING SO TOP LIKED MOVES TO TOP!
+    allMessages.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+    renderForumList();
   };
 
   foldBtn?.addEventListener('click', () => {
