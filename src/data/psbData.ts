@@ -155,14 +155,14 @@ export const EKSTRAKURIKULER = [
 ];
 
 export const SYARAT_PENDAFTARAN = [
-  'Membayar Biaya Pendaftaran Rp 200.000',
-  'Mengisi Formulir Pendaftaran Siswa Baru (Online / Offline)',
-  'Fotocopy Ijazah & SKHUN (3 lembar)',
-  'Pas Foto 3x4 Hitam Putih (3 lembar)',
-  'Fotocopy Akte Kelahiran (3 lembar)',
-  'Fotocopy NISN (3 lembar)',
-  'Fotocopy Kartu Keluarga / KK (3 lembar)',
-  'Fotocopy KTP Ayah dan Ibu (3 lembar)',
+  'Membayar Pendaftaran Rp 200.000',
+  'Mengisi Formulir (Online / Offline)',
+  'Fotocopy Ijazah & SKHUN (3 lbr)',
+  'Pas Foto 3x4 Hitam Putih (3 lbr)',
+  'Fotocopy Akte Kelahiran (3 lbr)',
+  'Fotocopy NISN (3 lbr)',
+  'Fotocopy KK (3 lbr)',
+  'Fotocopy KTP Orang Tua / Wali (3 lbr)',
 ];
 
 export const JADWAL_SELEKSI: JadwalSeleksi[] = [
