@@ -69,37 +69,38 @@ export const GALERI_FASILITAS = [
 ];
 ---
 
-<section id="galeri" class="py-16 sm:py-20 bg-cream-50 text-slate-800 relative">
+<section id="galeri" class="py-16 sm:py-20 bg-gradient-to-b from-cream-100 via-amber-50/40 to-cream-100 text-slate-800 relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
     <div class="text-center max-w-3xl mx-auto space-y-3">
-      <span class="inline-block px-4 py-1.5 bg-emerald-800/10 text-emerald-800 rounded-full text-xs font-extrabold uppercase tracking-widest">
+      <span class="inline-block px-4 py-1.5 bg-emerald-800/10 text-emerald-800 rounded-full text-xs font-extrabold uppercase tracking-widest border border-emerald-200/80">
         Fasilitas & Gedung Pesantren
       </span>
       <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
         Galeri Infrastruktur YPPBH
       </h2>
       <p class="text-slate-600 text-xs sm:text-base">
-        Dokumentasi fisik gedung sekolah, kantor layanan pendaftaran, dan lingkungan asri Kampung Qur'an Mojogeneng.
+        Dokumentasi fisik gedung sekolah, kantor layanan pendaftaran, dan lingkungan asri Kampung Qur'an Mojogeneng. <em>(Klik foto untuk memperbesar Murni Borderless)</em>
       </p>
       <div class="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
     </div>
 
-    <!-- Filter Buttons -->
-    <div class="mt-8 flex flex-wrap justify-center gap-2" id="galeri-filter-btns">
-      <button data-filter="all" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-emerald-800 text-white shadow-md">Semua Foto (11)</button>
-      <button data-filter="Sekolah" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Gedung Sekolah</button>
-      <button data-filter="Kantor" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Kantor Layanan</button>
-      <button data-filter="Komplek" class="px-5 py-2 rounded-2xl text-xs font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">Komplek Pesantren</button>
+    <!-- Filter Buttons (Instant 0.001s Kilat Filter) -->
+    <div class="mt-8 flex flex-wrap justify-center gap-2.5" id="galeri-filter-btns">
+      <button data-filter="all" class="px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-emerald-900 text-gold-300 border border-gold-400/50 shadow-md cursor-pointer">Semua Foto (11)</button>
+      <button data-filter="Sekolah" class="px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer">Gedung Sekolah</button>
+      <button data-filter="Kantor" class="px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer">Kantor Layanan</button>
+      <button data-filter="Komplek" class="px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer">Komplek Pesantren</button>
     </div>
 
     <!-- Gallery Grid -->
-    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galeri-grid">
-      {GALERI_FASILITAS.map((item) => (
+    <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6" id="galeri-grid">
+      {GALERI_FASILITAS.map((item, idx) => (
         <div
-          class="galeri-card bg-white rounded-3xl border border-sage-200 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
+          class="galeri-card bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/50 rounded-3xl border-2 border-emerald-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:border-gold-400 hover:-translate-y-1 group flex flex-col justify-between cursor-pointer"
           data-kategori={item.kategori}
+          data-idx={idx}
         >
           <div class="relative h-48 overflow-hidden bg-emerald-950">
             <img
@@ -109,7 +110,7 @@ export const GALERI_FASILITAS = [
               decoding="async"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-950/80 backdrop-blur-md text-gold-300 text-[10px] font-extrabold rounded-lg border border-gold-400/40 uppercase">
+            <div class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-950/90 backdrop-blur-md text-gold-300 text-[10px] font-extrabold rounded-lg border border-gold-400/50 uppercase shadow-sm">
               {item.kategori}
             </div>
             {item.judul.includes('Pembangunan') && (
@@ -117,20 +118,23 @@ export const GALERI_FASILITAS = [
                 🏗️ Tahap Pembangunan
               </div>
             )}
+            <div class="absolute inset-0 bg-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold">
+              🔍 Perbesar Murni
+            </div>
           </div>
 
           <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-sm font-bold text-emerald-950 font-serif leading-snug">
+              <h3 class="text-sm font-bold text-emerald-950 font-serif leading-snug group-hover:text-emerald-800 transition-colors">
                 {item.judul}
               </h3>
               <p class="text-[11px] text-slate-600 leading-relaxed mt-1">
                 {item.deskripsi}
               </p>
             </div>
-            <div class="pt-2 border-t border-slate-100 text-[10px] text-emerald-800 font-semibold flex items-center justify-between">
+            <div class="pt-2 border-t border-emerald-200/60 text-[10px] text-emerald-900 font-bold flex items-center justify-between">
               <span>YPPBH Mojogeneng</span>
-              <span class="text-gold-600">Gedung Modern</span>
+              <span class="text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">Gedung Modern</span>
             </div>
           </div>
         </div>
@@ -140,18 +144,60 @@ export const GALERI_FASILITAS = [
   </div>
 </section>
 
+<!-- Fullscreen Borderless Ultra-Clean Lightbox Modal with Zooming Support -->
+<div id="galeri-lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden items-center justify-center p-2 sm:p-4 select-none">
+
+  <!-- Close Button Top Right -->
+  <button id="close-galeri-lb" class="absolute top-4 right-4 text-white text-lg font-bold w-10 h-10 bg-emerald-950/90 rounded-full flex items-center justify-center border-2 border-gold-400 hover:bg-emerald-800 transition-colors z-50 shadow-2xl cursor-pointer">
+    ✕
+  </button>
+
+  <!-- Murni Borderless Photo Container with Zooming -->
+  <div class="relative max-w-6xl w-full h-full flex flex-col items-center justify-center" id="galeri-lb-container">
+
+    <!-- Previous Arrow Button -->
+    <button id="galeri-lb-prev" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-gold-400 hover:text-emerald-950 text-white font-bold flex items-center justify-center border border-gold-400/60 shadow-2xl transition-all z-40 cursor-pointer">
+      ◀
+    </button>
+
+    <!-- Next Arrow Button -->
+    <button id="galeri-lb-next" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 hover:bg-gold-400 hover:text-emerald-950 text-white font-bold flex items-center justify-center border border-gold-400/60 shadow-2xl transition-all z-40 cursor-pointer">
+      ▶
+    </button>
+
+    <!-- Pure Borderless Photo Element -->
+    <div class="relative max-h-[85vh] max-w-[95vw] flex items-center justify-center overflow-hidden" id="galeri-lb-img-box">
+      <img
+        id="galeri-lb-img"
+        src=""
+        alt="Foto Infrastruktur Fullscreen"
+        class="max-h-[82vh] max-w-[92vw] w-auto h-auto object-contain transition-transform duration-300 cursor-zoom-in"
+        title="Ketuk/Klik dua kali untuk memperbesar"
+      />
+    </div>
+
+    <!-- Minimalist Clean Caption Bottom Bar -->
+    <div class="text-center space-y-1 pt-3">
+      <div id="galeri-lb-title" class="text-base sm:text-lg font-extrabold text-gold-300 font-serif">Foto Infrastruktur</div>
+      <div id="galeri-lb-desc" class="text-xs text-emerald-100 max-w-xl mx-auto">Klik foto untuk perbesar 2x | Usap layar / tekan panah untuk geser</div>
+    </div>
+
+  </div>
+</div>
+
 <script>
+  import { GALERI_FASILITAS } from './GaleriInfrastruktur.astro';
+
+  // Instant 0.001s Filter Handlers
   const btns = document.querySelectorAll('#galeri-filter-btns button');
   const cards = document.querySelectorAll('.galeri-card');
 
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
       btns.forEach(b => {
-        b.classList.remove('bg-emerald-800', 'text-white', 'shadow-md');
-        b.classList.add('bg-white', 'text-slate-700');
+        b.className = 'px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer';
       });
-      btn.classList.remove('bg-white', 'text-slate-700');
-      btn.classList.add('bg-emerald-800', 'text-white', 'shadow-md');
+      btn.className = 'px-5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-emerald-900 text-gold-300 border border-gold-400/50 shadow-md cursor-pointer';
 
       const filter = btn.getAttribute('data-filter');
       cards.forEach(card => {
@@ -163,5 +209,95 @@ export const GALERI_FASILITAS = [
         }
       });
     });
+  });
+
+  // Pure Borderless Lightbox & Zooming Handlers
+  const lbModal = document.getElementById('galeri-lightbox-modal');
+  const lbImg = document.getElementById('galeri-lb-img') as HTMLImageElement;
+  const lbTitle = document.getElementById('galeri-lb-title');
+  const lbDesc = document.getElementById('galeri-lb-desc');
+  const lbClose = document.getElementById('close-galeri-lb');
+  const lbPrev = document.getElementById('galeri-lb-prev');
+  const lbNext = document.getElementById('galeri-lb-next');
+  const lbImgBox = document.getElementById('galeri-lb-img-box');
+
+  let activeLbIdx = 0;
+  let isZoomed = false;
+
+  const updateLbPhoto = (idx: number) => {
+    activeLbIdx = (idx + GALERI_FASILITAS.length) % GALERI_FASILITAS.length;
+    const item = GALERI_FASILITAS[activeLbIdx];
+
+    isZoomed = false;
+    if (lbImg) {
+      lbImg.style.transform = 'scale(1)';
+      lbImg.style.cursor = 'zoom-in';
+      lbImg.style.opacity = '0.3';
+      setTimeout(() => {
+        lbImg.src = item.gambar;
+        lbImg.alt = item.judul;
+        lbImg.style.opacity = '1';
+      }, 100);
+    }
+    if (lbTitle) lbTitle.innerText = item.judul;
+    if (lbDesc) lbDesc.innerText = item.deskripsi;
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const idx = parseInt(card.getAttribute('data-idx') || '0', 10);
+      updateLbPhoto(idx);
+      if (lbModal) {
+        lbModal.classList.remove('hidden');
+        lbModal.classList.add('flex');
+      }
+    });
+  });
+
+  const closeLb = () => {
+    if (lbModal) {
+      lbModal.classList.remove('flex');
+      lbModal.classList.add('hidden');
+    }
+  };
+
+  lbClose?.addEventListener('click', closeLb);
+  lbPrev?.addEventListener('click', (e) => { e.stopPropagation(); updateLbPhoto(activeLbIdx - 1); });
+  lbNext?.addEventListener('click', (e) => { e.stopPropagation(); updateLbPhoto(activeLbIdx + 1); });
+
+  // Tap to Zoom in / Zoom out
+  lbImg?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isZoomed = !isZoomed;
+    if (isZoomed) {
+      lbImg.style.transform = 'scale(1.8)';
+      lbImg.style.cursor = 'zoom-out';
+    } else {
+      lbImg.style.transform = 'scale(1)';
+      lbImg.style.cursor = 'zoom-in';
+    }
+  });
+
+  // Touch Swipe Gesture for Mobile
+  let startX = 0;
+  lbImgBox?.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  lbImgBox?.addEventListener('touchend', (e) => {
+    const endX = e.changedTouches[0].clientX;
+    const diffX = startX - endX;
+    if (Math.abs(diffX) > 35) {
+      if (diffX > 0) updateLbPhoto(activeLbIdx + 1);
+      else updateLbPhoto(activeLbIdx - 1);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (lbModal && !lbModal.classList.contains('hidden')) {
+      if (e.key === 'ArrowRight') updateLbPhoto(activeLbIdx + 1);
+      if (e.key === 'ArrowLeft') updateLbPhoto(activeLbIdx - 1);
+      if (e.key === 'Escape') closeLb();
+    }
   });
 </script>
