@@ -2,12 +2,12 @@
 import { KOMPLEK_ASRAMA } from '../data/psbData';
 ---
 
-<section id="komplek" class="py-16 sm:py-20 bg-cream-50 text-slate-800 relative">
+<section id="komplek" class="py-16 sm:py-20 bg-gradient-to-b from-cream-100 via-amber-50/40 to-cream-100 text-slate-800 relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
     <div class="text-center max-w-3xl mx-auto space-y-3">
-      <span class="inline-block px-4 py-1.5 bg-emerald-800/10 text-emerald-800 rounded-full text-xs font-extrabold uppercase tracking-widest">
+      <span class="inline-block px-4 py-1.5 bg-emerald-800/10 text-emerald-800 rounded-full text-xs font-extrabold uppercase tracking-widest border border-emerald-200/80">
         Fasilitas Bermukim Pesantren
       </span>
       <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
@@ -20,28 +20,28 @@ import { KOMPLEK_ASRAMA } from '../data/psbData';
     </div>
 
     <!-- Filter Buttons (Instant 0.001s Filter) -->
-    <div class="mt-8 flex flex-wrap justify-center gap-2" id="komplek-filter-btns">
-      <button data-filter="all" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-emerald-800 text-white shadow-md cursor-pointer">Semua (15 Komplek)</button>
-      <button data-filter="Putra" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-slate-300 cursor-pointer">Asrama Putra</button>
-      <button data-filter="Putri" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-slate-300 cursor-pointer">Asrama Putri</button>
+    <div class="mt-8 flex flex-wrap justify-center gap-2.5" id="komplek-filter-btns">
+      <button data-filter="all" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-emerald-900 text-gold-300 border border-gold-400/50 shadow-md cursor-pointer">Semua (15 Komplek)</button>
+      <button data-filter="Putra" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer">Asrama Putra</button>
+      <button data-filter="Putri" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer">Asrama Putri</button>
     </div>
 
-    <!-- Komplek Grid with Modern Card Design -->
+    <!-- Komplek Grid with Soothing Eye-Friendly Soft Emerald-Cream Glass Cards -->
     <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6" id="komplek-grid">
       {KOMPLEK_ASRAMA.map(komplek => (
         <div
-          class="komplek-card bg-white p-5 rounded-3xl border-2 border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-200 hover:border-gold-400 flex flex-col justify-between space-y-4 group"
+          class="komplek-card bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/50 p-5 rounded-3xl border-2 border-emerald-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:border-gold-400 hover:-translate-y-1 flex flex-col justify-between space-y-4 group"
           data-kategori={komplek.kategori}
         >
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-emerald-950 text-gold-300 border border-gold-400/50 shadow-sm flex items-center gap-1">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-xl bg-emerald-950 text-gold-300 border border-gold-400/60 shadow-sm flex items-center gap-1.5">
                 <span>🏠</span> <span>Komplek #{komplek.id}</span>
               </span>
-              <span class={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider ${
-                komplek.kategori === 'Putra' ? 'bg-blue-100 text-blue-900 border border-blue-300' :
-                komplek.kategori === 'Putri' ? 'bg-pink-100 text-pink-900 border border-pink-300' :
-                'bg-emerald-100 text-emerald-900 border border-emerald-300'
+              <span class={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-xs ${
+                komplek.kategori === 'Putra' ? 'bg-sky-100 text-sky-950 border border-sky-300/80' :
+                komplek.kategori === 'Putri' ? 'bg-rose-100 text-rose-950 border border-rose-300/80' :
+                'bg-emerald-100 text-emerald-950 border border-emerald-300/80'
               }`}>
                 {komplek.kategori}
               </span>
@@ -51,16 +51,16 @@ import { KOMPLEK_ASRAMA } from '../data/psbData';
               {komplek.nama}
             </h3>
 
-            <!-- Criteria Badge -->
-            <div class="p-3 bg-emerald-50/80 rounded-2xl border border-emerald-200/80 text-xs text-emerald-950 space-y-0.5">
+            <!-- Criteria Badge with Soft Soothing Mint Background -->
+            <div class="p-3 bg-emerald-100/60 rounded-2xl border border-emerald-200 text-xs text-emerald-950 space-y-0.5">
               <div class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-wider">Kriteria Usia / Jenjang:</div>
               <div class="font-semibold text-slate-800">{komplek.kriteriaJenjang}</div>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 font-medium flex items-center justify-between">
+          <div class="pt-3 border-t border-emerald-200/60 text-[11px] text-slate-600 font-medium flex items-center justify-between">
             <span>YPPBH Mojogeneng</span>
-            <span class="text-emerald-800 font-extrabold bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">Akses Offline</span>
+            <span class="text-emerald-900 font-extrabold bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">Akses Offline</span>
           </div>
         </div>
       ))}
@@ -76,9 +76,9 @@ import { KOMPLEK_ASRAMA } from '../data/psbData';
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
       btns.forEach(b => {
-        b.className = 'px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-slate-300 cursor-pointer';
+        b.className = 'px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white/90 text-slate-700 hover:bg-emerald-50 border border-emerald-200 shadow-sm cursor-pointer';
       });
-      btn.className = 'px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-emerald-800 text-white shadow-md cursor-pointer';
+      btn.className = 'px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-emerald-900 text-gold-300 border border-gold-400/50 shadow-md cursor-pointer';
 
       const filter = btn.getAttribute('data-filter');
       cards.forEach(card => {
