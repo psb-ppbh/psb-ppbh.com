@@ -229,16 +229,20 @@ export const HERO_SLIDES = [
 
             </div>
 
-            <!-- Quick Stat Row -->
+            <!-- Quick Stat Row & Interactive Berita Terkini Box -->
             <div class="grid grid-cols-2 gap-3 text-left">
               <div class="bg-emerald-900/60 p-3 rounded-xl border border-emerald-700">
                 <div class="text-[10px] text-emerald-300 font-bold uppercase">BIAYA PENDAFTARAN</div>
                 <div class="text-xs font-extrabold text-gold-300">{YAYASAN_INFO.biayaPendaftaran}</div>
               </div>
-              <div class="bg-emerald-900/60 p-3 rounded-xl border border-emerald-700">
-                <div class="text-[10px] text-emerald-300 font-bold uppercase">PEMBUKAAN</div>
-                <div class="text-xs font-extrabold text-white">{YAYASAN_INFO.tglBukaPendaftaran}</div>
-              </div>
+
+              <a href="#artikel" class="bg-gradient-to-r from-emerald-900 to-emerald-950 hover:from-emerald-800 hover:to-emerald-900 p-3 rounded-xl border-2 border-gold-400/60 hover:border-gold-400 shadow-md transition-all cursor-pointer group flex flex-col justify-between">
+                <div class="text-[10px] text-gold-300 font-extrabold uppercase flex items-center justify-between">
+                  <span>BERITA TERKINI</span>
+                  <span class="text-white text-[10px] group-hover:translate-x-0.5 transition-transform">➔</span>
+                </div>
+                <div class="text-xs font-extrabold text-white group-hover:text-gold-300 transition-colors leading-tight">Warta & Kabar YPPBH</div>
+              </a>
             </div>
 
           </div>

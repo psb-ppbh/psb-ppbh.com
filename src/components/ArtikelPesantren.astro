@@ -2,51 +2,261 @@
 import { ARTIKEL_PESANTREN } from '../data/psbData';
 ---
 
-<section id="artikel" class="py-20 bg-white text-slate-800 relative">
+<section id="artikel" class="py-16 sm:py-20 bg-cream-50 text-slate-800 relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto space-y-4">
-      <span class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-full text-xs font-extrabold uppercase tracking-widest">
-        Warta & Kabar Pesantren
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
-        Jurnal & Artikel Bidayatul Hidayah
-      </h2>
-      <p class="text-slate-600 text-sm sm:text-base">
-        Ragam wawasan, kabar pendidikan, dan kisah inspiratif seputar dinamika kehidupan santri di Mojogeneng.
-      </p>
-      <div class="w-20 h-1.5 bg-gold-500 mx-auto rounded-full"></div>
+    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div class="space-y-2">
+        <span class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-full text-xs font-extrabold uppercase tracking-widest">
+          Warta & Kabar Pesantren
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950 font-serif">
+          Jurnal & Artikel Bidayatul Hidayah
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-base max-w-xl">
+          Ragam wawasan, kabar pendidikan, dan pengumuman resmi seputar dinamika kehidupan santri di Mojogeneng.
+        </p>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="warta-prev-btn"
+          class="w-10 h-10 rounded-2xl bg-white hover:bg-emerald-800 hover:text-white border-2 border-emerald-300 font-bold text-slate-700 shadow-sm transition-all flex items-center justify-center cursor-pointer"
+          aria-label="Berita Sebelumnya"
+        >
+          ◀
+        </button>
+        <button
+          type="button"
+          id="warta-next-btn"
+          class="w-10 h-10 rounded-2xl bg-emerald-900 hover:bg-emerald-950 text-gold-300 border-2 border-gold-400 font-bold shadow-md transition-all flex items-center justify-center cursor-pointer"
+          aria-label="Berita Selanjutnya"
+        >
+          ▶
+        </button>
+      </div>
     </div>
 
-    <!-- Article Cards Grid -->
-    <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
-      {ARTIKEL_PESANTREN.map(artikel => (
-        <article class="bg-light-soft border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:border-emerald-700 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="px-3 py-1 bg-emerald-100 text-emerald-900 font-extrabold rounded-lg">
-                {artikel.kategori}
-              </span>
-              <span class="text-slate-400 font-mono text-[11px]">{artikel.bacaMenit} min read</span>
-            </div>
-
-            <h3 class="text-lg font-bold text-emerald-950 font-serif leading-snug hover:text-emerald-800 transition-colors cursor-pointer">
-              {artikel.judul}
-            </h3>
-
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {artikel.ringkasan}
-            </p>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
-            <span>✍️ {artikel.penulis}</span>
-            <span class="font-mono text-[11px]">{artikel.tanggal}</span>
-          </div>
-        </article>
-      ))}
+    <!-- HORIZONTAL CAROUSEL CONTAINER (Anti-Long-Scroll) -->
+    <div class="mt-8 flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1" id="warta-carousel">
+      <div class="text-slate-400 text-xs py-8 text-center w-full">Memuat warta & kabar pesantren...</div>
     </div>
 
   </div>
 </section>
+
+<!-- Fullscreen Modal Reader for Articles & Pamphlets -->
+<div id="warta-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+  <div class="relative max-w-3xl w-full bg-white border-2 border-gold-400 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <button id="close-warta-modal" class="absolute top-4 right-4 text-slate-700 text-lg font-bold w-9 h-9 bg-slate-100 rounded-full flex items-center justify-center hover:bg-slate-200 transition-colors cursor-pointer">
+      ✕
+    </button>
+
+    <div id="warta-modal-body" class="space-y-4">
+      <!-- Dynamic Article / Pamphlet Content -->
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+</style>
+
+<script>
+  import { ARTIKEL_PESANTREN } from '../data/psbData';
+
+  const carousel = document.getElementById('warta-carousel');
+  const prevBtn = document.getElementById('warta-prev-btn');
+  const nextBtn = document.getElementById('warta-next-btn');
+  const modal = document.getElementById('warta-modal');
+  const modalBody = document.getElementById('warta-modal-body');
+  const closeModal = document.getElementById('close-warta-modal');
+
+  let allWarta = [];
+
+  async function fetchWartaFromSupabase() {
+    var supabaseUrl = 'https://wlqiunltekkcviambnux.supabase.co';
+    var supabaseKey = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
+
+    try {
+      var res = await fetch(supabaseUrl + '/rest/v1/warta_pesantren?select=*&order=created_at.desc', {
+        headers: {
+          'apikey': supabaseKey,
+          'Authorization': 'Bearer ' + supabaseKey
+        }
+      });
+      var data = await res.json();
+
+      if (Array.isArray(data) && data.length > 0) {
+        allWarta = data.map(item => ({
+          id: item.id,
+          judul: item.judul || 'Warta Pesantren',
+          kategori: item.kategori || 'Pengumuman',
+          tipe: item.tipe || 'artikel',
+          gambar: item.gambar_url || '/peresmian-smk.webp',
+          isi: item.isi_berita || item.caption || '',
+          caption: item.caption || '',
+          tanggal: new Date(item.created_at || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+        }));
+      } else {
+        allWarta = getSampleWarta();
+      }
+    } catch(e) {
+      allWarta = getSampleWarta();
+    }
+
+    renderCarousel();
+  }
+
+  function getSampleWarta() {
+    return [
+      {
+        id: 'w-1',
+        judul: 'Penerimaan Siswa Baru TP 2027/2028 Resmi Dibuka Murni Sekolah Formal',
+        kategori: 'Pengumuman',
+        tipe: 'artikel',
+        gambar: '/peresmian-smk.webp',
+        isi: 'Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng secara resmi membuka Penerimaan Siswa Baru TP 2027/2028. Pendaftaran terbuka murni untuk 5 jenjang sekolah formal: RA Tsamrotut Tufulliyah, MI Salafiyah, MTs Salafiyah, MA Bidayatul Hidayah, dan SMK DKV Bidayatul Hidayah.',
+        caption: 'Pendaftaran siswa baru 2027 resmi dibuka terpadu.',
+        tanggal: '01 Maret 2027'
+      },
+      {
+        id: 'w-2',
+        judul: 'Brosur Pamflet Syarat & Alur Pendaftaran Siswa Baru YPPBH 2027',
+        kategori: 'Brosur',
+        tipe: 'pamflet',
+        gambar: '/Gedung-smk.webp',
+        isi: 'Pamflet resmi alur dan persyaratan pendaftaran siswa baru TP 2027/2028 YPPBH Mojogeneng.',
+        caption: '📌 Brosur Alur Pendaftaran & Persyaratan Berkas PSB YPPBH TP 2027/2028.',
+        tanggal: '25 Februari 2027'
+      },
+      {
+        id: 'w-3',
+        judul: 'Mengenal 15 Komplek Asrama Fasilitas Bermukim Santri YPPBH',
+        kategori: 'Fasilitas',
+        tipe: 'artikel',
+        gambar: "/landscape-komplek-lembga-ditengah2-kampung-Qur'an.webp",
+        isi: 'Pondok Pesantren Bidayatul Hidayah Mojogeneng menaungi 15 komplek asrama putra dan putri berbasis pesantren salafiyah. Pendaftaran bermukim dilakukan secara mandiri di pengurus komplek masing-masing.',
+        caption: '15 komplek asrama santri di Kampung Qur\'an Mojogeneng.',
+        tanggal: '15 Februari 2027'
+      }
+    ];
+  }
+
+  function renderCarousel() {
+    if (!carousel) return;
+
+    carousel.innerHTML = allWarta.map((item, idx) => `
+      <div
+        class="warta-item cursor-pointer shrink-0 w-[280px] sm:w-[340px] bg-white rounded-3xl border-2 border-emerald-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:border-gold-400 hover:-translate-y-1 flex flex-col justify-between overflow-hidden group"
+        data-idx="${idx}"
+      >
+        <div class="relative h-44 sm:h-48 overflow-hidden bg-emerald-950">
+          <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-950/90 text-gold-300 text-[10px] font-extrabold rounded-lg border border-gold-400/50 uppercase shadow">
+            ${item.tipe === 'pamflet' ? '🖼️ PAMFLET BROSUR' : item.kategori}
+          </div>
+        </div>
+
+        <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <span class="text-[10px] text-slate-400 font-mono font-bold">${item.tanggal}</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-emerald-950 font-serif leading-snug group-hover:text-emerald-800 transition-colors line-clamp-2">
+              ${item.judul}
+            </h3>
+            <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+              ${item.isi || item.caption}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-800">
+            <span>${item.tipe === 'pamflet' ? '🔍 Lihat Pamflet' : '📖 Baca Artikel'}</span>
+            <span class="text-gold-600">YPPBH ➔</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Attach Click Event for Modal
+    const items = carousel.querySelectorAll('.warta-item');
+    items.forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.getAttribute('data-idx') || '0', 10);
+        openWartaModal(allWarta[idx]);
+      });
+    });
+  }
+
+  function openWartaModal(item) {
+    if (!modalBody || !modal) return;
+
+    if (item.tipe === 'pamflet') {
+      modalBody.innerHTML = `
+        <div class="text-center space-y-4">
+          <span class="inline-block px-3 py-1 bg-gold-400 text-emerald-950 text-xs font-extrabold rounded-full uppercase tracking-wider">
+            🖼️ Pamflet / Brosur Resmi YPPBH
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold font-serif text-emerald-950">${item.judul}</h3>
+
+          <div class="rounded-2xl overflow-hidden border-2 border-emerald-700 shadow-lg bg-black">
+            <img src="${item.gambar}" alt="${item.judul}" class="w-full max-h-[65vh] object-contain mx-auto" />
+          </div>
+
+          <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-950 text-left font-medium leading-relaxed">
+            ${item.caption || item.isi}
+          </div>
+        </div>
+      `;
+    } else {
+      modalBody.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-900 font-extrabold rounded-lg">${item.kategori}</span>
+            <span class="text-slate-400 font-mono">${item.tanggal}</span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-extrabold font-serif text-emerald-950 leading-snug">${item.judul}</h3>
+
+          <div class="rounded-2xl overflow-hidden h-64 sm:h-80 border border-slate-200 shadow">
+            <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="text-xs sm:text-sm text-slate-800 leading-relaxed space-y-3 font-normal whitespace-pre-line pt-2">
+            ${item.isi}
+          </div>
+        </div>
+      `;
+    }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    if (carousel) carousel.scrollBy({ left: -320, behavior: 'smooth' });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (carousel) carousel.scrollBy({ left: 320, behavior: 'smooth' });
+  });
+
+  closeModal?.addEventListener('click', () => {
+    if (modal) {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+  });
+
+  fetchWartaFromSupabase();
+</script>
