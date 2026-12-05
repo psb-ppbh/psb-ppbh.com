@@ -240,7 +240,7 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
             <img src="${item.gambar}" alt="${item.judul}" onerror="this.onerror=null; this.src='/peresmian-smk.webp';" class="w-full max-h-[65vh] object-contain mx-auto" />
           </div>
 
-          <div class="p-5 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs sm:text-base text-emerald-950 text-left font-medium leading-relaxed">
+          <div class="p-5 bg-emerald-50 border border-emerald-200 rounded-2xl text-sm sm:text-lg text-emerald-950 text-left font-medium leading-relaxed sm:leading-loose">
             ${item.caption || item.isi}
           </div>
 
@@ -269,7 +269,8 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
             <img src="${item.gambar}" alt="${item.judul}" onerror="this.onerror=null; this.src='/peresmian-smk.webp';" class="w-full h-full object-cover" />
           </div>
 
-          <div class="text-xs sm:text-base text-slate-800 leading-relaxed space-y-4 font-normal whitespace-pre-line pt-2 border-t border-slate-100">
+          <!-- Large Readable Body Typography (Sangat Nyaman Dibaca di HP & Desktop) -->
+          <div class="text-sm sm:text-lg lg:text-xl text-slate-900 leading-relaxed sm:leading-loose space-y-5 font-normal whitespace-pre-line pt-2 border-t border-slate-100">
             ${item.isi}
           </div>
 
