@@ -24,6 +24,7 @@ import { YAYASAN_INFO, LEMBAGA_FORMAL } from '../data/psbData';
 
         <div class="pt-2 text-xs text-emerald-300 space-y-1">
           <div><strong class="text-gold-300">Pengasuh:</strong> {YAYASAN_INFO.pengasuh.join(' & ')}</div>
+          <div><strong class="text-gold-300">Ketua Yayasan:</strong> {YAYASAN_INFO.ketuaYayasan}</div>
           <div><strong class="text-gold-300">Pendiri:</strong> {YAYASAN_INFO.pendiri}</div>
         </div>
       </div>
@@ -34,14 +35,14 @@ import { YAYASAN_INFO, LEMBAGA_FORMAL } from '../data/psbData';
         {LEMBAGA_FORMAL.map(l => (
           l.domainUrl ? (
             <div>
-              <a href={l.domainUrl} target="_blank" class="text-emerald-200 hover:text-gold-300 transition-colors font-mono flex items-center gap-1.5">
-                <span>{l.jenjang}:</span>
+              <a href={l.domainUrl} target="_blank" rel="noopener noreferrer" class="text-emerald-200 hover:text-gold-300 transition-colors font-mono flex items-center gap-1.5">
+                <span class="font-bold">{l.jenjang}:</span>
                 <span class="underline">{l.domainUrl.replace('https://', '')}</span>
               </a>
             </div>
           ) : null
         ))}
-        <div class="pt-2">
+        <div class="pt-2 border-t border-emerald-900/80">
           <a href="#profil" class="text-emerald-300 hover:text-white transition-colors">Sejarah Pesantren (1948)</a>
         </div>
         <div>

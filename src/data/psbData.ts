@@ -4,6 +4,7 @@ export interface LembagaFormal {
   nama: string;
   kepalaSekolah: string;
   deskripsi: string;
+  domainUrl?: string;
   jurusan?: string[];
   logoType: 'kemenag' | 'kemendikbud';
 }
@@ -46,7 +47,7 @@ export const YAYASAN_INFO = {
   teleponWA1Formatted: "0812 5230 4644",
   teleponWA2: "081515440717",
   teleponWA2Formatted: "0815 1544 0717",
-  emailResmi: "Psb.ppbh@gmail.com",
+  emailResmi: "cs@psb-yppbh.com",
   instagram: "@ponpes_bidayatulhidayah",
   instagramUrl: "https://instagram.com/ponpes_bidayatulhidayah",
   jamBuka: "Setiap Hari 07.30 s/d 16.00 WIB (Hari Jum'at LIBUR)",
@@ -71,6 +72,7 @@ export const LEMBAGA_FORMAL: LembagaFormal[] = [
     jenjang: 'MI',
     nama: 'MI Salafiyah Bidayatul Hidayah',
     kepalaSekolah: 'H. Imron Hamzah, M.Pd.',
+    domainUrl: 'https://mi-bidayatulhidayah.sch.id',
     deskripsi: 'Madrasah Ibtidaiyah terpadu gabungan kurikulum kementerian agama dan kurikulum khas pesantren salafiyah.',
     logoType: 'kemenag',
   },
@@ -79,6 +81,7 @@ export const LEMBAGA_FORMAL: LembagaFormal[] = [
     jenjang: 'MTs',
     nama: 'MTs Salafiyah Bidayatul Hidayah',
     kepalaSekolah: 'Moch. Machim, M.Pd.',
+    domainUrl: 'https://mojogenengmtssalafiyah.sch.id',
     deskripsi: 'Madrasah Tsanawiyah unggulan pencetak generasi berprestasi akademis dan kuat dalam pemahaman ilmu agama.',
     logoType: 'kemenag',
   },
@@ -87,6 +90,7 @@ export const LEMBAGA_FORMAL: LembagaFormal[] = [
     jenjang: 'MA',
     nama: 'MA Bidayatul Hidayah',
     kepalaSekolah: 'Nahar Wibowo, M.Pd.',
+    domainUrl: 'https://mabidamojogeneng.sch.id',
     deskripsi: 'Madrasah Aliyah persiapan perguruan tinggi terkemuka dengan basis ilmu keagamaan yang kokoh.',
     logoType: 'kemenag',
   },
@@ -95,6 +99,7 @@ export const LEMBAGA_FORMAL: LembagaFormal[] = [
     jenjang: 'SMK',
     nama: 'SMK Bidayatul Hidayah',
     kepalaSekolah: 'Achmad Basyro, S.Pd.',
+    domainUrl: 'https://smkbidayatulhidayah.sch.id',
     jurusan: ['Desain Komunikasi Visual (DKV)'],
     deskripsi: 'Sekolah Menengah Kejuruan berwawasan teknologi Desain Komunikasi Visual (DKV), multimedia modern, dan kewirausahaan bernuansa pesantren.',
     logoType: 'kemendikbud',
