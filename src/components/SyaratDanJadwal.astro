@@ -35,7 +35,7 @@ import { SYARAT_PENDAFTARAN, MATERI_TES, YAYASAN_INFO } from '../data/psbData';
     <!-- Main Grid: Syarat Dokumen & Materi Tes -->
     <div class="mt-8 sm:mt-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
 
-      <!-- Syarat Dokumen Card (Redesigned Compact & Elegant for Mobile HP) -->
+      <!-- Syarat Dokumen Card (With Alternating Dynamic Ganjil / Genap Colors) -->
       <div class="bg-white p-5 sm:p-8 rounded-3xl border-2 border-emerald-200/80 shadow-md space-y-5">
         <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
           <div class="w-10 h-10 rounded-2xl bg-emerald-950 text-gold-300 flex items-center justify-center font-bold text-xl shadow">📝</div>
@@ -45,15 +45,26 @@ import { SYARAT_PENDAFTARAN, MATERI_TES, YAYASAN_INFO } from '../data/psbData';
           </div>
         </div>
 
-        <div class="space-y-2">
-          {SYARAT_PENDAFTARAN.map((syarat, idx) => (
-            <div class="flex items-start gap-3 text-xs sm:text-sm text-slate-800 bg-cream-50 p-3 rounded-2xl border border-slate-200/80 hover:border-gold-400 transition-colors">
-              <span class="w-6 h-6 rounded-xl bg-emerald-950 text-gold-300 font-mono font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm border border-gold-400/50">
-                {idx + 1}
-              </span>
-              <span class="font-medium leading-relaxed self-center">{syarat}</span>
-            </div>
-          ))}
+        <div class="space-y-3">
+          {SYARAT_PENDAFTARAN.map((syarat, idx) => {
+            const isOdd = (idx + 1) % 2 !== 0;
+            return (
+              <div class={`flex items-start gap-3.5 text-sm sm:text-base font-bold p-3.5 rounded-2xl transition-all shadow-xs ${
+                isOdd
+                  ? 'bg-gradient-to-r from-emerald-50/90 via-white to-emerald-50/40 border-2 border-emerald-300/80 text-emerald-950 hover:border-emerald-500'
+                  : 'bg-gradient-to-r from-amber-50/90 via-white to-amber-50/40 border-2 border-gold-300/90 text-slate-900 hover:border-gold-500'
+              }`}>
+                <span class={`w-7 h-7 rounded-xl font-mono font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm ${
+                  isOdd
+                    ? 'bg-emerald-950 text-gold-300 border border-gold-400'
+                    : 'bg-gold-400 text-emerald-950 border border-gold-600'
+                }`}>
+                  {idx + 1}
+                </span>
+                <span class="leading-snug self-center">{syarat}</span>
+              </div>
+            );
+          })}
         </div>
 
         <div class="p-4 bg-amber-50 border border-amber-300 rounded-2xl text-xs text-amber-950 space-y-1.5 shadow-sm">
@@ -85,10 +96,10 @@ import { SYARAT_PENDAFTARAN, MATERI_TES, YAYASAN_INFO } from '../data/psbData';
               <div class="inline-block px-3 py-1 bg-gold-400 text-emerald-950 text-xs font-extrabold rounded-lg uppercase tracking-wider">
                 1. Tes Tulis
               </div>
-              <ul class="space-y-2 text-xs text-emerald-100 pt-1 font-medium">
+              <ul class="space-y-2 text-xs sm:text-sm text-emerald-100 pt-1 font-medium">
                 {MATERI_TES.tulis.map(m => (
                   <li class="flex items-center gap-2">
-                    <span class="text-gold-400 font-extrabold text-sm">✓</span> <span>{m}</span>
+                    <span class="text-gold-400 font-extrabold text-base">✓</span> <span>{m}</span>
                   </li>
                 ))}
               </ul>
@@ -99,10 +110,10 @@ import { SYARAT_PENDAFTARAN, MATERI_TES, YAYASAN_INFO } from '../data/psbData';
               <div class="inline-block px-3 py-1 bg-amber-500 text-emerald-950 text-xs font-extrabold rounded-lg uppercase tracking-wider">
                 2. Tes Lisan
               </div>
-              <ul class="space-y-2 text-xs text-emerald-100 pt-1 font-medium">
+              <ul class="space-y-2 text-xs sm:text-sm text-emerald-100 pt-1 font-medium">
                 {MATERI_TES.lisan.map(m => (
                   <li class="flex items-center gap-2">
-                    <span class="text-gold-400 font-extrabold text-sm">✓</span> <span>{m}</span>
+                    <span class="text-gold-400 font-extrabold text-base">✓</span> <span>{m}</span>
                   </li>
                 ))}
               </ul>
