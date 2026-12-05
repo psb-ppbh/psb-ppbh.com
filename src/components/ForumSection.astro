@@ -183,10 +183,10 @@
             <button
               type="button"
               onclick="window.likeForumQuestion('${msg.id}')"
-              class="px-3 py-1.5 ${hasVoted ? 'bg-emerald-900 text-white border-2 border-gold-400 font-extrabold' : 'bg-white hover:bg-emerald-100 text-emerald-950 border border-emerald-300 font-extrabold'} text-[10px] sm:text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105"
+              class="px-3 py-1.5 ${hasVoted ? 'bg-emerald-900 text-white border-2 border-gold-400 font-extrabold shadow-md' : 'bg-white hover:bg-emerald-100 text-emerald-950 border border-emerald-300 font-extrabold'} text-[10px] sm:text-xs rounded-xl transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105"
             >
-              <span>👍</span> <span>${hasVoted ? '✓ Terterima' : 'Bermanfaat'}</span>
-              <span class="${hasVoted ? 'bg-gold-400 text-emerald-950' : 'bg-emerald-950 text-gold-300'} px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold">${msg.likes || 0}</span>
+              <span>👍</span> <span>Bermanfaat</span>
+              <span class="${hasVoted ? 'bg-gold-400 text-emerald-950 font-extrabold shadow-sm' : 'bg-emerald-950 text-gold-300 font-bold'} px-2 py-0.5 rounded-md text-[10px] font-mono">${msg.likes || 0}</span>
             </button>
             <span class="text-[10px] text-slate-400 italic">Terverifikasi YPPBH</span>
           </div>
