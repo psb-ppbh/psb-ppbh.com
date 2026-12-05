@@ -84,28 +84,30 @@ import { YAYASAN_INFO } from '../data/psbData';
 
 </header>
 
-<!-- Left-Aligned White Card Container for Official Ministry Logos + Right Side Tightly Cropped Arabic Calligraphy (Desktop Only) -->
+<!-- Left-Aligned White Card Container for Official Ministry Logos + Right Side Center-Aligned Arabic Calligraphy Over Photo Frame Below -->
 <div class="bg-emerald-950/80 py-2.5 px-4 border-b border-emerald-800/80">
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
 
-    <!-- White Card Box (Left-Aligned, Elegant, Gold Bordered) -->
-    <div class="bg-white/95 border-2 border-gold-400/90 rounded-2xl px-3 sm:px-5 py-2 shadow-lg flex items-center justify-between sm:justify-start gap-2.5 sm:gap-6 max-w-full overflow-x-auto no-scrollbar">
-      <span class="text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider hidden md:inline-block border-r border-slate-200 pr-3">
-        Naungan Resmi:
-      </span>
-      <img src="/logo-kemenag.webp" alt="Logo Kemenag" class="h-6 sm:h-8 object-contain shrink-0" />
-      <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen" class="h-5 sm:h-7 object-contain shrink-0" />
-      <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu" class="h-5 sm:h-7 object-contain shrink-0" />
-      <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-5 sm:h-7 object-contain shrink-0" />
-      <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bermutu" class="h-5 sm:h-7 object-contain shrink-0" />
+    <!-- Left Side (lg:col-span-7): White Card Box for Ministry Logos -->
+    <div class="lg:col-span-7 flex justify-start">
+      <div class="bg-white/95 border-2 border-gold-400/90 rounded-2xl px-3 sm:px-5 py-2 shadow-lg flex items-center justify-between sm:justify-start gap-2.5 sm:gap-6 max-w-full overflow-x-auto no-scrollbar">
+        <span class="text-[10px] font-extrabold text-emerald-950 uppercase tracking-wider hidden md:inline-block border-r border-slate-200 pr-3">
+          Naungan Resmi:
+        </span>
+        <img src="/logo-kemenag.webp" alt="Logo Kemenag" class="h-6 sm:h-8 object-contain shrink-0" />
+        <img src="/Logo-Kemdikdasmen-samping.png" alt="Logo Kemendikdasmen" class="h-5 sm:h-7 object-contain shrink-0" />
+        <img src="/Pendidikan-Bermutu-untuk-Semua.png" alt="Pendidikan Bermutu" class="h-5 sm:h-7 object-contain shrink-0" />
+        <img src="/Ramah.png" alt="Kemendikdasmen RAMAH" class="h-5 sm:h-7 object-contain shrink-0" />
+        <img src="/SMK-Bermutu-untuk-Indonesia-Coloredsvg.svg" alt="SMK Bermutu" class="h-5 sm:h-7 object-contain shrink-0" />
+      </div>
     </div>
 
-    <!-- Right Side: Tightly Cropped True Transparent White Arabic Calligraphy (Desktop Only) -->
-    <div class="hidden lg:flex items-center shrink-0">
+    <!-- Right Side (lg:col-span-5): Center-Aligned Arabic Calligraphy Directly Balanced Over Photo Slider Below (Desktop Only) -->
+    <div class="lg:col-span-5 hidden lg:flex items-center justify-center">
       <img
         src="/lafal-arap.png"
         alt="Lafal Arab YPPBH - Al-Ma'had Al-Islami As-Salafi Bidayatul Hidayah"
-        class="h-10 sm:h-12 md:h-14 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity filter drop-shadow-md"
+        class="h-10 sm:h-12 md:h-13 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity filter drop-shadow-md"
       />
     </div>
 
