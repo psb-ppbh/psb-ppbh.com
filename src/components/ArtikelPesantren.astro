@@ -42,7 +42,7 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
     <!-- HORIZONTAL CAROUSEL CONTAINER (Anti-Long-Scroll) -->
     <div class="mt-8 flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1" id="warta-carousel">
-      <div class="text-slate-400 text-xs py-8 text-center w-full">Memuat warta & kabar pesantren...</div>
+      <div class="text-slate-400 text-xs py-8 text-center w-full">Memuat warta & kabar pesantren dari Server DB...</div>
     </div>
 
   </div>
@@ -97,15 +97,9 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
     allWarta = [];
 
-    // 1. Get locally published items first
-    const localWarta = getLocalPublishedWarta();
-    localWarta.forEach(item => {
-      allWarta.push(item);
-    });
-
-    // 2. Fetch from Supabase
+    // 1. Fetch published warta from Supabase pendaftaran table with status=WARTA_PUBLISHED
     try {
-      var res = await fetch(supabaseUrl + '/rest/v1/warta_pesantren?select=*&order=created_at.desc', {
+      var res = await fetch(supabaseUrl + '/rest/v1/pendaftaran?status=eq.WARTA_PUBLISHED&select=*&order=created_at.desc', {
         headers: {
           'apikey': supabaseKey,
           'Authorization': 'Bearer ' + supabaseKey
@@ -115,21 +109,27 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
       if (Array.isArray(data) && data.length > 0) {
         data.forEach(item => {
-          if (!allWarta.some(w => w.id === item.id)) {
-            allWarta.push({
-              id: item.id,
-              judul: item.judul || 'Warta Pesantren',
-              kategori: item.kategori || 'Pengumuman',
-              tipe: item.tipe || 'artikel',
-              gambar: item.gambar_url || '/peresmian-smk.webp',
-              isi: item.isi_berita || item.caption || '',
-              caption: item.caption || '',
-              tanggal: new Date(item.created_at || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
-            });
-          }
+          allWarta.push({
+            id: item.id,
+            judul: item.nama_lengkap || 'Warta Pesantren',
+            kategori: item.lembaga_pilihan || 'Pengumuman',
+            tipe: item.komplek_pilihan || 'artikel',
+            gambar: item.sekolah_asal || '/peresmian-smk.webp',
+            isi: item.alamat || '',
+            caption: item.alamat || '',
+            tanggal: new Date(item.created_at || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+          });
         });
       }
     } catch(e) {}
+
+    // 2. Merge local published items
+    const localWarta = getLocalPublishedWarta();
+    localWarta.forEach(item => {
+      if (!allWarta.some(w => w.id === item.id)) {
+        allWarta.unshift(item);
+      }
+    });
 
     // Fallback sample if empty
     if (allWarta.length === 0) {
@@ -221,7 +221,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
   function openWartaModal(item) {
     if (!modalBody || !modal) return;
 
-    const shareUrl = encodeURIComponent(window.location.origin + '/#artikel');
     const shareText = encodeURIComponent(`*${item.judul}*\n\nBaca warta resmi YPPBH Mojogeneng di:\n${window.location.origin}/#artikel`);
 
     if (item.tipe === 'pamflet') {
