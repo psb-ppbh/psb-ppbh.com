@@ -40,8 +40,8 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
       </div>
     </div>
 
-    <!-- HORIZONTAL CAROUSEL CONTAINER (Anti-Long-Scroll) -->
-    <div class="mt-8 flex gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1" id="warta-carousel">
+    <!-- HORIZONTAL CAROUSEL CONTAINER (Anti-Long-Scroll with Compact Sleek Cards) -->
+    <div class="mt-8 flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1" id="warta-carousel">
       <div class="text-slate-400 text-xs py-8 text-center w-full">Memuat warta & kabar pesantren dari Server DB...</div>
     </div>
 
@@ -182,30 +182,31 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
   function renderCarousel() {
     if (!carousel) return;
 
+    // Compact Sleek Card Sizes for HP & Desktop
     carousel.innerHTML = allWarta.map((item, idx) => `
       <div
-        class="warta-item cursor-pointer shrink-0 w-[280px] sm:w-[340px] bg-white rounded-3xl border-2 border-emerald-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:border-gold-400 hover:-translate-y-1 flex flex-col justify-between overflow-hidden group"
+        class="warta-item cursor-pointer shrink-0 w-[230px] sm:w-[270px] bg-white rounded-2xl sm:rounded-3xl border-2 border-emerald-200/90 shadow-xs hover:shadow-lg transition-all duration-300 hover:border-gold-400 hover:-translate-y-1 flex flex-col justify-between overflow-hidden group"
         data-idx="${idx}"
       >
-        <div class="relative h-44 sm:h-48 overflow-hidden bg-emerald-950">
+        <div class="relative h-36 sm:h-40 overflow-hidden bg-emerald-950">
           <img src="${item.gambar}" alt="${item.judul}" onerror="this.onerror=null; this.src='/peresmian-smk.webp';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          <div class="absolute top-3 left-3 px-2.5 py-1 bg-emerald-950/90 text-gold-300 text-[10px] font-extrabold rounded-lg border border-gold-400/50 uppercase shadow">
+          <div class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-emerald-950/90 text-gold-300 text-[9px] font-extrabold rounded-md border border-gold-400/50 uppercase shadow-xs">
             ${item.tipe === 'pamflet' ? '🖼️ PAMFLET BROSUR' : item.kategori}
           </div>
         </div>
 
-        <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
-          <div class="space-y-1.5">
-            <span class="text-[10px] text-slate-400 font-mono font-bold">${item.tanggal}</span>
-            <h3 class="text-sm sm:text-base font-extrabold text-emerald-950 font-serif leading-snug group-hover:text-emerald-800 transition-colors line-clamp-2">
+        <div class="p-3.5 sm:p-4 space-y-2 flex-1 flex flex-col justify-between">
+          <div class="space-y-1">
+            <span class="text-[9px] text-slate-400 font-mono font-bold">${item.tanggal}</span>
+            <h3 class="text-xs sm:text-sm font-extrabold text-emerald-950 font-serif leading-snug group-hover:text-emerald-800 transition-colors line-clamp-2">
               ${item.judul}
             </h3>
-            <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+            <p class="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
               ${item.isi || item.caption}
             </p>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-800">
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-emerald-800">
             <span>${item.tipe === 'pamflet' ? '🔍 Lihat Pamflet' : '📖 Baca Artikel'}</span>
             <span class="text-gold-600">YPPBH ➔</span>
           </div>
@@ -307,11 +308,11 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
   };
 
   prevBtn?.addEventListener('click', () => {
-    if (carousel) carousel.scrollBy({ left: -320, behavior: 'smooth' });
+    if (carousel) carousel.scrollBy({ left: -270, behavior: 'smooth' });
   });
 
   nextBtn?.addEventListener('click', () => {
-    if (carousel) carousel.scrollBy({ left: 320, behavior: 'smooth' });
+    if (carousel) carousel.scrollBy({ left: 270, behavior: 'smooth' });
   });
 
   closeModal?.addEventListener('click', hideWartaModal);
