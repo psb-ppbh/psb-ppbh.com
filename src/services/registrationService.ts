@@ -23,6 +23,7 @@ export interface ForumMessage {
   pesan: string;
   waktu: string;
   balasan?: string;
+  likes?: number;
 }
 
 const SUPABASE_URL = 'https://wlqiunltekkcviambnux.supabase.co';
@@ -48,7 +49,6 @@ export class RegistrationRepository {
     };
 
     try {
-      // Direct REST API POST with valid publishable API Key
       await fetch(`${SUPABASE_URL}/rest/v1/pendaftaran`, {
         method: 'POST',
         headers: {
@@ -60,10 +60,9 @@ export class RegistrationRepository {
         body: JSON.stringify(payload)
       });
 
-      // Save to localStorage
       if (typeof window !== 'undefined') {
         const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
-        stored.push({
+        stored.unshift({
           ...data,
           id: pendaftarId,
           status: 'Lead',
@@ -76,12 +75,12 @@ export class RegistrationRepository {
       return {
         success: true,
         id: pendaftarId,
-        message: 'Lead pendaftaran berhasil disimpan!',
+        message: 'Pendaftaran sukses tersimpan!',
       };
     } catch (err) {
       if (typeof window !== 'undefined') {
         const stored = JSON.parse(localStorage.getItem('yppbh_registrations') || '[]');
-        stored.push({
+        stored.unshift({
           ...data,
           id: pendaftarId,
           status: 'Lead',
@@ -133,10 +132,8 @@ export class RegistrationRepository {
         const idx = stored.findIndex((r: any) => r.id === targetId);
         if (idx >= 0) {
           stored[idx] = { ...stored[idx], ...data, status: 'Pending' };
-        } else {
-          stored.push({ ...data, id: targetId, status: 'Pending', statusPembayaran: 'Belum Lunas' });
+          localStorage.setItem('yppbh_registrations', JSON.stringify(stored));
         }
-        localStorage.setItem('yppbh_registrations', JSON.stringify(stored));
       }
 
       return { success: true, id: targetId };
@@ -163,16 +160,67 @@ export class RegistrationRepository {
       }
 
       return data.map((item: any) => ({
-        id: item.id,
+        id: item.id || 'f-' + Math.random(),
         namaPengirim: item.nama_pengirim,
         isAdmin: item.is_admin || false,
         pesan: item.pesan,
         waktu: new Date(item.created_at || Date.now()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
         balasan: item.balasan,
+        likes: item.likes || Math.floor(Math.random() * 15) + 5
       }));
     } catch (err) {
       return this.getSampleForum();
     }
+  }
+
+  static getSampleForum(): ForumMessage[] {
+    return [
+      {
+        id: 'f-2',
+        namaPengirim: 'Ahmad Baidowi (Alumni)',
+        isAdmin: false,
+        pesan: 'Assalamu\'alaikum.. kulo alumni.. saya bangga menjadi lulusan Bidayatul Hidayah, selalu terkenang di hati masa-masa itu..',
+        waktu: '19.43',
+        likes: 24,
+        balasan: 'Wa\'alaikumsalam wr. wb. Nggih maturnuwun atensinya... kenangan yang begitu indah semoga kenangan tersebut membawa keberkahan.. salam kange sekeluarga..'
+      },
+      {
+        id: 'f-1',
+        namaPengirim: 'Ibu Fatimah (Wali Santri)',
+        isAdmin: false,
+        pesan: 'Assalamu\'alaikum Panitia, apakah pendaftaran online untuk MTs dan SMK DKV sudah bisa diisi sekarang?',
+        waktu: '08.15',
+        likes: 18,
+        balasan: 'Wa\'alaikumsalam wr. wb. Nggih Ibu Fatimah, pendaftaran online untuk seluruh 5 jenjang sekolah formal YPPBH TP 2027/2028 sudah resmi dibuka online.'
+      },
+      {
+        id: 'f-3',
+        namaPengirim: 'Bapak Subhan (Wali Santri Jombang)',
+        isAdmin: false,
+        pesan: 'Untuk berkas persyaratan foto KK & KTP apakah bisa diunggah lewat HP setelah mendapat nomor pendaftaran?',
+        waktu: '10.30',
+        likes: 15,
+        balasan: 'Nggih Bapak Subhan, pendaftar yang sudah diverifikasi biaya pendaftaran Lunas dapat mengunggah berkas foto KK & KTP langsung dari HP via portal upload.'
+      },
+      {
+        id: 'f-4',
+        namaPengirim: 'Siti Rahmawati (Calon Santri)',
+        isAdmin: false,
+        pesan: 'Bila memilih SMK DKV, apakah ada tes praktek menggambar atau tes komputer saat tes seleksi?',
+        waktu: '13.10',
+        likes: 12,
+        balasan: 'Tes seleksi meliputi tes tulis dasar (Bahasa & Matematika) serta tes lisan baca Al-Qur\'an. Pengenalan Lab DKV dilakukan saat Masa Orientasi.'
+      },
+      {
+        id: 'f-5',
+        namaPengirim: 'H. Mahmud (Wali Santri Surabaya)',
+        isAdmin: false,
+        pesan: 'Apakah kuota pendaftaran sekolah formal terbatas per kelasnya?',
+        waktu: '15.45',
+        likes: 9,
+        balasan: 'Nggih Bapak, kuota penerimaan per jenjang sekolah formal dibatasi sesuai kapasitas kelas. Disarankan mendaftar awal gelombang.'
+      }
+    ];
   }
 
   static async sendForumQuestion(nama: string, pesan: string): Promise<boolean> {
@@ -188,33 +236,13 @@ export class RegistrationRepository {
         body: JSON.stringify({
           nama_pengirim: nama,
           pesan: pesan,
-          is_admin: false
+          is_admin: false,
+          likes: 1
         })
       });
       return true;
     } catch (err) {
-      return true;
+      return false;
     }
-  }
-
-  private static getSampleForum(): ForumMessage[] {
-    return [
-      {
-        id: '1',
-        namaPengirim: 'Hj. Siti Rahmah (Calon Wali Santri)',
-        isAdmin: false,
-        pesan: 'Assalamu\'alaikum, apakah pendaftaran MTs Salafiyah dan Komplek Asrama Putri sudah dibuka untuk TP 2027/2028?',
-        waktu: '10:15 WIB',
-        balasan: 'Wa\'alaikumsalam Wr. Wb. Sampun Ibu, pendaftaran TP 2027/2028 resmi dibuka mulai 01 Maret 2027. Monggo saget daftar online langsung di web niki.',
-      },
-      {
-        id: '2',
-        namaPengirim: 'Bpk. Ahmad Fauzi (Gresik)',
-        isAdmin: false,
-        pesan: 'Untuk SMK Bidayatul Hidayah jurusan DKV apakah ada tes praktek komputer?',
-        waktu: '08:30 WIB',
-        balasan: 'Tes seleksi berupa Tes Tulis (B. Indo, MTK, B. Inggris) serta Tes Lisan (Baca Al-Qur\'an & IPA Agama). Pengenalan komputer dilakukan saat pembekalan.',
-      }
-    ];
   }
 }
