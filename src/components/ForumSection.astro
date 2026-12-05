@@ -183,11 +183,11 @@
             <button
               type="button"
               onclick="window.likeForumQuestion('${msg.id}')"
-              class="px-3.5 py-1.5 bg-white hover:bg-emerald-50 text-emerald-950 border-2 border-emerald-300 hover:border-emerald-600 font-extrabold text-[10px] sm:text-xs rounded-full shadow-xs transition-all flex items-center gap-2 cursor-pointer hover:scale-105"
+              class="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-300/80 hover:border-emerald-600 font-extrabold text-[10px] rounded-full shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105"
             >
-              <span class="text-sm">👍</span>
-              <span class="font-extrabold text-emerald-950">Bermanfaat</span>
-              <span class="${hasVoted ? 'bg-gold-400 text-emerald-950 ring-2 ring-emerald-800' : 'bg-emerald-950 text-gold-300'} px-2 py-0.5 rounded-lg text-[10px] font-mono font-extrabold transition-colors">
+              <span>👍</span>
+              <span class="font-extrabold text-emerald-950 text-[10px]">Bermanfaat</span>
+              <span class="${hasVoted ? 'bg-gold-400 text-emerald-950 ring-1 ring-emerald-800' : 'bg-emerald-950 text-gold-300'} px-1.5 py-0.5 rounded-md text-[9px] font-mono font-extrabold transition-colors">
                 ${msg.likes || 0}
               </span>
             </button>
