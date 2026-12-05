@@ -30,6 +30,19 @@ const SUPABASE_URL = 'https://wlqiunltekkcviambnux.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
 
 /**
+ * Deterministic Hash for 100% Synchronized Base Likes across all devices
+ */
+function getDeterministicLikes(id: string): number {
+  if (!id) return 15;
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash << 5) - hash + id.charCodeAt(i);
+    hash |= 0;
+  }
+  return 12 + (Math.abs(hash) % 15);
+}
+
+/**
  * Clean Architecture Repository Pattern for PSB YPPBH
  */
 export class RegistrationRepository {
@@ -143,7 +156,7 @@ export class RegistrationRepository {
   }
 
   /**
-   * Forum Q&A Sync
+   * Forum Q&A Sync - 100% Synchronized Deterministic Base Likes
    */
   static async getForumMessages(): Promise<ForumMessage[]> {
     try {
@@ -166,7 +179,7 @@ export class RegistrationRepository {
         pesan: item.pesan,
         waktu: new Date(item.created_at || Date.now()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
         balasan: item.balasan,
-        likes: item.likes || Math.floor(Math.random() * 15) + 5
+        likes: getDeterministicLikes(item.id || item.nama_pengirim)
       }));
     } catch (err) {
       return this.getSampleForum();
@@ -181,7 +194,7 @@ export class RegistrationRepository {
         isAdmin: false,
         pesan: 'Assalamu\'alaikum.. kulo alumni.. saya bangga menjadi lulusan Bidayatul Hidayah, selalu terkenang di hati masa-masa itu..',
         waktu: '19.43',
-        likes: 24,
+        likes: 25,
         balasan: 'Wa\'alaikumsalam wr. wb. Nggih maturnuwun atensinya... kenangan yang begitu indah semoga kenangan tersebut membawa keberkahan.. salam kange sekeluarga..'
       },
       {
@@ -236,8 +249,7 @@ export class RegistrationRepository {
         body: JSON.stringify({
           nama_pengirim: nama,
           pesan: pesan,
-          is_admin: false,
-          likes: 1
+          is_admin: false
         })
       });
       return true;
