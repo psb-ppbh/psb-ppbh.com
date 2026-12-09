@@ -98,7 +98,7 @@ export const LEMBAGA_FORMAL: LembagaFormal[] = [
     id: 'smk',
     jenjang: 'SMK',
     nama: 'SMK Bidayatul Hidayah',
-    kepalaSekolah: 'Achmad Basyro, S.Pd.',
+    kepalaSekolah: 'Achmad Busyro, S.Pd.',
     domainUrl: 'https://smkbidayatulhidayah.sch.id',
     jurusan: ['Desain Komunikasi Visual (DKV)'],
     deskripsi: 'Sekolah Menengah Kejuruan berwawasan teknologi Desain Komunikasi Visual (DKV), multimedia modern, dan kewirausahaan bernuansa pesantren.',
