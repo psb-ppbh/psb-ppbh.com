@@ -83,103 +83,109 @@ import { YAYASAN_INFO } from '../data/psbData';
   </div>
 </MainLayout>
 
-<script>
-  import { supabase } from '../services/supabaseClient';
+<script is:inline>
+  var urlParams = new URLSearchParams(window.location.search);
+  var rawId = urlParams.get('id') || 'YPPBH-2027-001';
+  var paramNama = urlParams.get('nama');
+  var paramWa = urlParams.get('wa');
+  var paramLembaga = urlParams.get('lembaga');
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const pendaftarId = urlParams.get('id') || 'YPPBH-2027-001';
-  const paramNama = urlParams.get('nama');
-  const paramWa = urlParams.get('wa');
-  const paramLembaga = urlParams.get('lembaga');
-
-  (document.getElementById('verify-id') as HTMLElement).innerText = pendaftarId;
-
-  async function loadVerification() {
-    try {
-      const altId = pendaftarId.replace('YPPBH', 'PPBH');
-
-      let studentData: any = null;
-
-      // 1. Try Supabase Database first
-      const { data } = await supabase
-        .from('pendaftaran')
-        .select('*')
-        .or(`id.eq.${pendaftarId},id.eq.${altId}`)
-        .maybeSingle();
-
-      if (data) {
-        studentData = {
-          nama: data.nama_lengkap,
-          lembaga: data.lembaga_pilihan,
-          wa: data.nomor_wa,
-          statusBayar: data.status_pembayaran || 'Belum Lunas'
-        };
-      } else {
-        // 2. Try LocalStorage
-        const localData = localStorage.getItem('yppbh_registrations');
-        if (localData) {
-          const list = JSON.parse(localData);
-          const item = list.find((r: any) => r.id === pendaftarId || r.id === altId);
-          if (item) {
-            studentData = {
-              nama: item.namaLengkap,
-              lembaga: item.lembagaPilihan,
-              wa: item.nomorWa,
-              statusBayar: item.statusPembayaran || 'Belum Lunas'
-            };
-          }
-        }
-      }
-
-      // 3. Fallback to URL parameters passed in QR Code
-      if (!studentData && (paramNama || paramLembaga)) {
-        studentData = {
-          nama: paramNama || 'Siswa Baru Terdaftar',
-          lembaga: paramLembaga || 'Sekolah Formal YPPBH',
-          wa: paramWa || '-',
-          statusBayar: 'Belum Lunas'
-        };
-      }
-
-      if (studentData) {
-        (document.getElementById('verify-nama') as HTMLElement).innerText = studentData.nama || 'Siswa Baru Terdaftar';
-        (document.getElementById('verify-lembaga') as HTMLElement).innerText = studentData.lembaga || 'Sekolah Formal YPPBH';
-        (document.getElementById('verify-wa') as HTMLElement).innerText = studentData.wa || '-';
-
-        const isLunas = studentData.statusBayar === 'Lunas' || studentData.statusBayar === 'Sudah Bayar';
-        const badge = document.getElementById('verify-payment-badge');
-        const note = document.getElementById('verify-payment-note');
-
-        if (isLunas) {
-          if (badge) {
-            badge.className = 'px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[10px] rounded-lg uppercase shadow';
-            badge.innerText = '✅ LUNAS / TERVERIFIKASI PANITIA';
-          }
-          if (note) {
-            note.className = 'text-[10px] text-gold-300 font-semibold leading-snug';
-            note.innerText = '🎉 Biaya pendaftaran Rp 200.000 telah LUNAS terverifikasi oleh panitia. Selamat mengikuti tes seleksi!';
-          }
-        } else {
-          if (badge) {
-            badge.className = 'px-3 py-1 bg-amber-500/20 text-gold-300 border border-gold-400 font-extrabold text-[10px] rounded-lg uppercase';
-            badge.innerText = 'BELUM DIBAYAR (Rp 200.000)';
-          }
-          if (note) {
-            note.className = 'text-[10px] text-emerald-200 leading-snug';
-            note.innerText = 'ℹ️ Tunjukkan kartu ini atau lakukan pembayaran biaya pendaftaran Rp 200.000 saat pelaksanaan tes seleksi/verifikasi di Komplek YPPBH.';
-          }
-        }
-      } else {
-        (document.getElementById('verify-nama') as HTMLElement).innerText = paramNama || 'Calon Siswa Terverifikasi';
-        (document.getElementById('verify-lembaga') as HTMLElement).innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-        (document.getElementById('verify-wa') as HTMLElement).innerText = paramWa || '-';
-      }
-
-    } catch (e) {
-      (document.getElementById('verify-nama') as HTMLElement).innerText = paramNama || 'Calon Siswa Terverifikasi';
-      (document.getElementById('verify-lembaga') as HTMLElement).innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-      (document.getElementById('verify-wa') as HTMLElement).innerText = paramWa || '-';
+  function normalizeId(str) {
+    if (!str) return '';
+    var match = str.match(/\d+/g);
+    if (match && match.length >= 2) {
+      return 'YPPBH-2027-' + match[match.length - 1];
     }
+    return str.trim().toUpperCase().replace(/^Y+/i, 'Y');
+  }
+
+  var pendaftarId = normalizeId(rawId);
+  var altId = pendaftarId.replace('YPPBH', 'PPBH');
+  var doubleYId = 'YYPPBH-2027-' + (rawId.match(/\d+$/) || ['406724'])[0];
+
+  var verifyIdElem = document.getElementById('verify-id');
+  if (verifyIdElem) verifyIdElem.innerText = pendaftarId;
+
+  function loadVerification() {
+    var supabaseUrl = 'https://wlqiunltekkcviambnux.supabase.co';
+    var supabaseKey = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
+
+    fetch(supabaseUrl + '/rest/v1/pendaftaran?or=(id.eq.' + pendaftarId + ',id.eq.' + rawId + ',id.eq.' + altId + ',id.eq.' + doubleYId + ')&select=*', {
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': 'Bearer ' + supabaseKey
+      }
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      var studentData = (Array.isArray(data) && data.length > 0) ? data[0] : null;
+
+      if (!studentData) {
+        try {
+          var localData = localStorage.getItem('yppbh_registrations');
+          if (localData) {
+            var list = JSON.parse(localData);
+            var item = list.find(function(r) {
+              return r.id === pendaftarId || r.id === rawId || r.id === altId || r.id === doubleYId;
+            });
+            if (item) {
+              studentData = {
+                nama_lengkap: item.namaLengkap,
+                lembaga_pilihan: item.lembagaPilihan,
+                nomor_wa: item.nomorWa,
+                status: item.status || item.statusPembayaran || 'Belum Lunas'
+              };
+            }
+          }
+        } catch(e) {}
+      }
+
+      var nama = (studentData && studentData.nama_lengkap) || paramNama || 'Siswa Baru Terdaftar';
+      var lembaga = (studentData && studentData.lembaga_pilihan) || paramLembaga || 'Sekolah Formal YPPBH';
+      var wa = (studentData && studentData.nomor_wa) || paramWa || '-';
+      var dbStatus = (studentData && (studentData.status || studentData.status_pembayaran)) || 'Belum Lunas';
+
+      var isLunas = dbStatus === 'Lunas' || dbStatus === 'Sudah Bayar' || dbStatus === 'Berkas Lengkap' || dbStatus === 'Lulus Seleksi';
+
+      var verifyNama = document.getElementById('verify-nama');
+      var verifyLembaga = document.getElementById('verify-lembaga');
+      var verifyWa = document.getElementById('verify-wa');
+      var badge = document.getElementById('verify-payment-badge');
+      var note = document.getElementById('verify-payment-note');
+
+      if (verifyNama) verifyNama.innerText = nama;
+      if (verifyLembaga) verifyLembaga.innerText = lembaga;
+      if (verifyWa) verifyWa.innerText = wa;
+
+      if (isLunas) {
+        if (badge) {
+          badge.className = 'px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[10px] rounded-lg uppercase shadow';
+          badge.innerText = '✅ LUNAS / TERVERIFIKASI PANITIA';
+        }
+        if (note) {
+          note.className = 'text-[10px] text-gold-300 font-semibold leading-snug';
+          note.innerText = '🎉 Biaya pendaftaran Rp 200.000 telah LUNAS terverifikasi oleh panitia. Selamat mengikuti tes seleksi!';
+        }
+      } else {
+        if (badge) {
+          badge.className = 'px-3 py-1 bg-amber-500/20 text-gold-300 border border-gold-400 font-extrabold text-[10px] rounded-lg uppercase';
+          badge.innerText = 'BELUM DIBAYAR (Rp 200.000)';
+        }
+        if (note) {
+          note.className = 'text-[10px] text-emerald-200 leading-snug';
+          note.innerText = 'ℹ️ Tunjukkan kartu ini atau lakukan pembayaran biaya pendaftaran Rp 200.000 saat pelaksanaan tes seleksi/verifikasi di Komplek YPPBH.';
+        }
+      }
+    })
+    .catch(function(err) {
+      var verifyNama = document.getElementById('verify-nama');
+      var verifyLembaga = document.getElementById('verify-lembaga');
+      var verifyWa = document.getElementById('verify-wa');
+
+      if (verifyNama) verifyNama.innerText = paramNama || 'Calon Siswa Terverifikasi';
+      if (verifyLembaga) verifyLembaga.innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
+      if (verifyWa) verifyWa.innerText = paramWa || '-';
+    });
   }
 
   loadVerification();
