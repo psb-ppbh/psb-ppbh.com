@@ -326,8 +326,8 @@ const {
                   <div class="text-xs font-extrabold text-white">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
                 </div>
               </div>
-              <div class="px-2 py-1 rounded-lg font-bold text-[9px] sm:text-[10px] uppercase shadow shrink-0 text-white border" id="m-card-school-badge">
-                MTs SALAFIYAH
+              <div class="px-2.5 py-1 rounded-full font-bold text-[9px] sm:text-[10px] shadow shrink-0 text-white border" id="m-card-school-badge">
+                www.psb-yppbh.com
               </div>
             </div>
 
@@ -350,7 +350,7 @@ const {
               </div>
 
               <!-- JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Right Column) -->
-              <div class="bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-gold-300 rounded-xl p-1.5 sm:p-2 text-center shadow-lg shrink-0 flex flex-col justify-center items-center">
+              <div class="bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-1.5 sm:p-2 text-center shadow-lg shrink-0 flex flex-col justify-center items-center">
                 <span class="text-[7px] sm:text-[8px] font-extrabold uppercase tracking-tighter block text-emerald-950">NO. TES SELEKSI</span>
                 <span class="text-2xl sm:text-3xl font-black font-mono leading-none tracking-tight block text-emerald-950 py-0.5" id="m-card-id-short">208</span>
                 <span class="text-[7px] sm:text-[8px] font-bold font-mono block opacity-90 truncate" id="m-card-id-full">YPPBH-2027-830208</span>
@@ -359,8 +359,8 @@ const {
 
             <div class="pt-2 border-t border-white/20 flex items-center justify-between text-[9px] sm:text-[10px] text-emerald-100 gap-1.5">
               <div class="space-y-0.5">
-                <div class="font-semibold text-white leading-tight">📍 Tunjukkan kartu ini & bayar Rp 200rb di Kantor PSB YPPBH</div>
-                <div class="text-[8px] sm:text-[9px] text-emerald-300 italic">* Untuk cetak kartu fisik 10x6cm resmi + Stempel & Link Berkas</div>
+                <div class="font-semibold text-white leading-tight">📍 Harap kunjungi Kantor PSB YPPBH Mojogeneng untuk pembayaran & cetak Kartu Fisik ber-Stempel Resmi.</div>
+                <div class="text-[8px] sm:text-[9px] text-emerald-300 italic">* Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717</div>
               </div>
               <!-- Dynamic Real Scannable QR Code -->
               <img id="m-card-qr" src="" alt="QR Code Pendaftaran" class="w-11 h-11 sm:w-12 sm:h-12 bg-white p-0.5 rounded-lg border border-gold-400 shadow shrink-0" />
@@ -501,28 +501,28 @@ const {
             bgGrad: ['#0284c7', '#0369a1', '#075985'],
             border: '#38bdf8',
             tagBg: '#0284c7',
-            tagName: 'MTs SALAFIYAH'
+            tagName: 'www.psb-yppbh.com'
           };
         } else if (name.includes('smk')) {
           return {
             bgGrad: ['#be123c', '#9f1239', '#881337'],
             border: '#fda4af',
             tagBg: '#e11d48',
-            tagName: 'SMK BIDAYATUL HIDAYAH (DKV)'
+            tagName: 'www.psb-yppbh.com'
           };
         } else if (name.includes('ma')) {
           return {
             bgGrad: ['#047857', '#065f46', '#064e3b'],
             border: '#34d399',
             tagBg: '#059669',
-            tagName: 'MA BIDAYATUL HIDAYAH'
+            tagName: 'www.psb-yppbh.com'
           };
         }
         return {
           bgGrad: ['#052e16', '#064e3b', '#052e16'],
           border: '#facc15',
           tagBg: '#eab308',
-          tagName: 'PSB YPPBH'
+          tagName: 'www.psb-yppbh.com'
         };
       }
 
@@ -599,7 +599,7 @@ const {
         currentWa = wa;
         currentLembaga = lembaga;
 
-        // Apply Dynamic Colors & Jumbo Test Number
+        // Apply Dynamic Colors & Branding Badge
         const colors = getSchoolColors(lembaga);
         const cardPass = document.getElementById('m-card-digital-pass');
         if (cardPass) {
@@ -609,7 +609,7 @@ const {
 
         const schoolBadge = document.getElementById('m-card-school-badge');
         if (schoolBadge) {
-          schoolBadge.innerText = colors.tagName;
+          schoolBadge.innerText = 'www.psb-yppbh.com';
           schoolBadge.style.backgroundColor = colors.tagBg;
           schoolBadge.style.borderColor = colors.border;
         }
@@ -635,80 +635,84 @@ const {
         modalResult?.classList.remove('hidden');
       });
 
-      // Precise 10 cm x 6 cm Dynamic Colored High-Res JPG Card Generator
+      // High Definition 300 DPI (1400 x 840 px) Dynamic Colored JPG Card Generator
       btnDownloadJpg?.addEventListener('click', () => {
         try {
           const colors = getSchoolColors(currentLembaga);
 
-          // 10cm x 6cm aspect ratio canvas (700 x 420 px @ 300dpi equivalent scale)
+          // 1400 x 840 px High Definition (HD 300 DPI) Canvas Scale
           const canvas = document.createElement('canvas');
-          canvas.width = 700;
-          canvas.height = 420;
+          canvas.width = 1400;
+          canvas.height = 840;
           const ctx = canvas.getContext('2d');
 
           if (!ctx) return;
 
-          // 1. Fill Dynamic Gradient Card Background (Biru Muda / Merah Muda / Hijau Muda / Gold)
-          const grad = ctx.createLinearGradient(0, 0, 700, 420);
+          // 1. Fill Dynamic Gradient Card Background
+          const grad = ctx.createLinearGradient(0, 0, 1400, 840);
           grad.addColorStop(0, colors.bgGrad[0]);
           grad.addColorStop(0.5, colors.bgGrad[1]);
           grad.addColorStop(1, colors.bgGrad[2]);
           ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 700, 420);
+          ctx.fillRect(0, 0, 1400, 840);
 
-          // 2. Draw Colored Border Frame
+          // 2. Draw HD Colored Border Frame
           ctx.strokeStyle = colors.border;
-          ctx.lineWidth = 6;
-          ctx.strokeRect(12, 12, 676, 396);
+          ctx.lineWidth = 12;
+          ctx.strokeRect(24, 24, 1352, 792);
 
-          // 3. Draw Header Title & School Tag Badge
+          // 3. Draw Header Title & Web Branding Tag Badge (www.psb-yppbh.com)
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('KARTU PENDAFTARAN RESMI', 80, 42);
+          ctx.font = 'bold 22px sans-serif';
+          ctx.fillText('KARTU PENDAFTARAN RESMI', 160, 84);
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 16px serif';
-          ctx.fillText('PSB YPPBH TP. 2027/2028', 80, 64);
+          ctx.font = 'bold 32px serif';
+          ctx.fillText('PSB YPPBH TP. 2027/2028', 160, 128);
 
-          // School Tag Pill
+          // Web Branding Pill Badge (www.psb-yppbh.com)
           ctx.fillStyle = colors.tagBg;
           ctx.beginPath();
-          ctx.roundRect(470, 24, 195, 34, 10);
+          ctx.roundRect(940, 56, 390, 72, 20);
           ctx.fill();
 
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.fillText(colors.tagName, 482, 46);
-
-          // Divider Line
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(30, 85);
-          ctx.lineTo(670, 85);
+          ctx.strokeStyle = colors.border;
+          ctx.lineWidth = 3;
           ctx.stroke();
 
-          // 4. Draw Student Details (Left)
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('NAMA SISWA:', 30, 115);
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 18px serif';
-          ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 30, 142);
+          ctx.font = 'bold 22px monospace';
+          ctx.fillText('www.psb-yppbh.com', 965, 101);
+
+          // Header Divider Line
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(60, 170);
+          ctx.lineTo(1340, 170);
+          ctx.stroke();
+
+          // 4. Draw Student Details (Left Column)
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = 'bold 22px sans-serif';
+          ctx.fillText('NAMA SISWA:', 60, 230);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 36px serif';
+          ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 60, 284);
 
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('WA WALI:', 30, 180);
+          ctx.font = 'bold 22px sans-serif';
+          ctx.fillText('WA WALI:', 60, 360);
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 15px monospace';
-          ctx.fillText(currentWa || '081234567890', 30, 202);
+          ctx.font = 'bold 30px monospace';
+          ctx.fillText(currentWa || '081234567890', 60, 404);
 
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('SEKOLAH:', 250, 180);
+          ctx.font = 'bold 22px sans-serif';
+          ctx.fillText('SEKOLAH:', 500, 360);
           ctx.fillStyle = '#facc15';
-          ctx.font = 'bold 15px serif';
-          ctx.fillText(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah', 250, 202);
+          ctx.font = 'bold 30px serif';
+          ctx.fillText(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah', 500, 404);
 
           // 5. Draw JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Right Column with White Border)
           const digits = (currentLeadId || 'YPPBH-2027-830208').match(/\d+/g);
@@ -717,46 +721,46 @@ const {
           // Gold Badge Box with White Border
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
-          ctx.roundRect(470, 100, 195, 130, 16);
+          ctx.roundRect(940, 210, 390, 260, 32);
           ctx.fill();
 
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 6;
           ctx.stroke();
 
           ctx.fillStyle = '#022c22';
-          ctx.font = 'bold 10px sans-serif';
+          ctx.font = 'bold 20px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('NO. TES SELEKSI', 567, 122);
+          ctx.fillText('NO. TES SELEKSI', 1135, 252);
 
           ctx.fillStyle = '#022c22';
-          ctx.font = '900 48px monospace';
-          ctx.fillText(shortNum, 567, 175);
+          ctx.font = '900 96px monospace';
+          ctx.fillText(shortNum, 1135, 356);
 
           ctx.fillStyle = '#065f46';
-          ctx.font = 'bold 10px monospace';
-          ctx.fillText(currentLeadId || 'YPPBH-2027-830208', 567, 212);
+          ctx.font = 'bold 20px monospace';
+          ctx.fillText(currentLeadId || 'YPPBH-2027-830208', 1135, 430);
 
           ctx.textAlign = 'left'; // Reset alignment
 
           // Bottom Divider
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(30, 255);
-          ctx.lineTo(670, 255);
+          ctx.moveTo(60, 510);
+          ctx.lineTo(1340, 510);
           ctx.stroke();
 
-          // 6. Draw Footer Instructions & QR Code
+          // 6. Draw Footer Instructions & QR Code (Official Wording Pilihan 1)
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('📍 Tunjukkan kartu ini & bayar Rp 200rb di Kantor PSB YPPBH', 30, 290);
+          ctx.font = 'bold 22px sans-serif';
+          ctx.fillText('📍 Harap kunjungi Kantor PSB YPPBH Mojogeneng untuk pembayaran & cetak Kartu Fisik ber-Stempel Resmi.', 60, 580);
 
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'italic 10px sans-serif';
-          ctx.fillText('* Untuk cetak kartu fisik 10x6cm resmi + Stempel & Link Berkas', 30, 312);
+          ctx.font = 'italic 20px sans-serif';
+          ctx.fillText('* Atau konfirmasi pembayaran via WhatsApp Admin: 0812-5230-4644 / 0815-1544-0717', 60, 624);
 
-          // Pre-load Images & Trigger Instant Download
+          // Pre-load Images & Trigger High-Res Download
           const logoImg = new Image();
           logoImg.crossOrigin = 'anonymous';
           logoImg.src = '/logo-ppbh.png';
@@ -765,24 +769,24 @@ const {
 
           const qrImg = new Image();
           qrImg.crossOrigin = 'anonymous';
-          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrVerificationUrl)}`;
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrVerificationUrl)}`;
 
           let loadedCount = 0;
           const triggerInstantDownload = () => {
             loadedCount++;
             if (loadedCount >= 2) {
-              ctx.drawImage(logoImg, 30, 25, 40, 40);
+              ctx.drawImage(logoImg, 60, 50, 80, 80);
 
               ctx.fillStyle = '#ffffff';
               ctx.beginPath();
-              ctx.roundRect(550, 270, 115, 115, 10);
+              ctx.roundRect(1100, 540, 230, 230, 20);
               ctx.fill();
-              ctx.drawImage(qrImg, 558, 278, 99, 99);
+              ctx.drawImage(qrImg, 1115, 555, 200, 200);
 
               canvas.toBlob((blob) => {
                 if (!blob) return;
                 const cleanName = (currentNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
-                const fileName = `Kartu_PSB_10x6_${currentLeadId || 'YPPBH-2027-830208'}_${cleanName}.jpg`;
+                const fileName = `Kartu_HD_PSB_${currentLeadId || 'YPPBH-2027-830208'}_${cleanName}.jpg`;
 
                 const blobUrl = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -796,7 +800,7 @@ const {
                   document.body.removeChild(a);
                   URL.revokeObjectURL(blobUrl);
                 }, 300);
-              }, 'image/jpeg', 0.95);
+              }, 'image/jpeg', 0.98);
             }
           };
 
