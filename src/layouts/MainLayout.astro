@@ -322,22 +322,22 @@ const {
               <div class="flex items-center gap-2">
                 <img src="/logo-ppbh.png" alt="Logo PPBH" class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" />
                 <div>
-                  <div class="text-[8px] sm:text-[9px] text-gold-300 font-extrabold uppercase tracking-wider">KARTU PENDAFTARAN DIGITAL</div>
-                  <div class="text-xs font-extrabold text-white">PSB YPPBH TP. 2027/2028</div>
+                  <div class="text-[8px] sm:text-[9px] text-gold-300 font-extrabold uppercase tracking-wider">KARTU PENDAFTARAN RESMI</div>
+                  <div class="text-xs font-extrabold text-white">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
                 </div>
               </div>
               <div class="px-2 py-1 rounded-lg font-bold text-[9px] sm:text-[10px] uppercase shadow shrink-0 text-white border" id="m-card-school-badge">
-                MTs Salafiyah
+                MTs SALAFIYAH
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 items-center text-xs">
               <div class="col-span-2 space-y-1.5">
                 <div>
-                  <span class="text-emerald-300 block text-[9px] font-bold">NAMA SISWA BARU:</span>
+                  <span class="text-emerald-300 block text-[9px] font-bold">NAMA SISWA:</span>
                   <span class="font-extrabold text-white text-xs sm:text-sm block leading-tight truncate" id="m-card-nama">-</span>
                 </div>
-                <div class="grid grid-cols-2 gap-1 text-[11px]">
+                <div class="grid grid-cols-2 gap-1 text-[10px]">
                   <div>
                     <span class="text-emerald-300 block text-[8px] sm:text-[9px] font-bold">WA WALI:</span>
                     <span class="font-bold text-white font-mono text-[10px] sm:text-xs" id="m-card-wa">-</span>
@@ -664,7 +664,7 @@ const {
           // 3. Draw Header Title & School Tag Badge
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('KARTU PENDAFTARAN DIGITAL', 80, 42);
+          ctx.fillText('KARTU PENDAFTARAN RESMI', 80, 42);
 
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 16px serif';
@@ -673,12 +673,12 @@ const {
           // School Tag Pill
           ctx.fillStyle = colors.tagBg;
           ctx.beginPath();
-          ctx.roundRect(470, 28, 195, 36, 10);
+          ctx.roundRect(470, 24, 195, 34, 10);
           ctx.fill();
 
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText(colors.tagName, 482, 51);
+          ctx.fillText(colors.tagName, 482, 46);
 
           // Divider Line
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
@@ -691,51 +691,51 @@ const {
           // 4. Draw Student Details (Left)
           ctx.fillStyle = '#e2e8f0';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('NAMA SISWA BARU:', 30, 115);
+          ctx.fillText('NAMA SISWA:', 30, 115);
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 18px serif';
           ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 30, 142);
 
           ctx.fillStyle = '#e2e8f0';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('NO. WHATSAPP WALI:', 30, 180);
+          ctx.fillText('WA WALI:', 30, 180);
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 15px monospace';
           ctx.fillText(currentWa || '081234567890', 30, 202);
 
           ctx.fillStyle = '#e2e8f0';
           ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('LEMBAGA FORMAL:', 250, 180);
+          ctx.fillText('SEKOLAH:', 250, 180);
           ctx.fillStyle = '#facc15';
           ctx.font = 'bold 15px serif';
           ctx.fillText(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah', 250, 202);
 
-          // 5. Draw JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Right)
+          // 5. Draw JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Right Column with White Border)
           const digits = (currentLeadId || 'YPPBH-2027-830208').match(/\d+/g);
           const shortNum = (digits && digits.length > 0) ? digits[digits.length - 1].slice(-3) : '208';
 
-          // Draw Amber Gold Badge Box on Canvas
+          // Gold Badge Box with White Border
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
-          ctx.roundRect(470, 105, 195, 130, 16);
+          ctx.roundRect(470, 100, 195, 130, 16);
           ctx.fill();
 
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 3;
           ctx.stroke();
 
           ctx.fillStyle = '#022c22';
           ctx.font = 'bold 10px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('NO. TES SELEKSI', 567, 126);
+          ctx.fillText('NO. TES SELEKSI', 567, 122);
 
           ctx.fillStyle = '#022c22';
-          ctx.font = '900 44px monospace';
-          ctx.fillText(shortNum, 567, 178);
+          ctx.font = '900 48px monospace';
+          ctx.fillText(shortNum, 567, 175);
 
           ctx.fillStyle = '#065f46';
           ctx.font = 'bold 10px monospace';
-          ctx.fillText(currentLeadId || 'YPPBH-2027-830208', 567, 215);
+          ctx.fillText(currentLeadId || 'YPPBH-2027-830208', 567, 212);
 
           ctx.textAlign = 'left'; // Reset alignment
 
