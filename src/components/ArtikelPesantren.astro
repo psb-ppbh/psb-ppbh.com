@@ -97,9 +97,9 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
     allWarta = [];
 
-    // 1. Fetch published warta from Supabase pendaftaran table with status=WARTA_PUBLISHED or komplek_pilihan=WARTA_NEWS
+    // 1. Fetch published warta from Supabase pendaftaran table with status=WARTA_PUBLISHED
     try {
-      var res = await fetch(supabaseUrl + '/rest/v1/pendaftaran?or=(status.eq.WARTA_PUBLISHED,komplek_pilihan.eq.WARTA_NEWS)&select=*&order=created_at.desc', {
+      var res = await fetch(supabaseUrl + '/rest/v1/pendaftaran?status=eq.WARTA_PUBLISHED&select=*&order=created_at.desc', {
         headers: {
           'apikey': supabaseKey,
           'Authorization': 'Bearer ' + supabaseKey
@@ -109,23 +109,19 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
       if (Array.isArray(data) && data.length > 0) {
         data.forEach(item => {
-          var imgUrl = item.sekolah_asal || item.nokk;
-          if (!imgUrl || imgUrl.length < 5) {
+          var imgUrl = item.sekolah_asal;
+          if (!imgUrl || imgUrl.indexOf('r2.dev') !== -1 || imgUrl.length < 5) {
             imgUrl = '/peresmian-smk.webp';
           }
 
-          var newsTitle = item.nama_lengkap || 'Warta Pesantren';
-          var newsContent = item.nomor_wa || item.alamat || 'Kabar resmi YPPBH Mojogeneng.';
-          var newsCategory = item.lembaga_pilihan || 'Pengumuman';
-
           allWarta.push({
             id: item.id,
-            judul: newsTitle,
-            kategori: newsCategory,
-            tipe: 'artikel',
+            judul: item.nama_lengkap || 'Warta Pesantren',
+            kategori: item.lembaga_pilihan || 'Pengumuman',
+            tipe: item.komplek_pilihan || 'artikel',
             gambar: imgUrl,
-            isi: newsContent,
-            caption: newsContent,
+            isi: item.alamat || '',
+            caption: item.alamat || '',
             tanggal: new Date(item.created_at || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
           });
         });
