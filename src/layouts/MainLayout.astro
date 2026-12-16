@@ -326,18 +326,19 @@ const {
                   <div class="text-xs font-extrabold text-white">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
                 </div>
               </div>
-              <div class="px-2.5 py-1 rounded-full font-bold text-[9px] sm:text-[10px] shadow shrink-0 text-white border" id="m-card-school-badge">
+              <div class="px-3 py-1 rounded-full font-mono font-bold text-[9px] sm:text-[10px] shadow shrink-0 text-white border bg-black/20" id="m-card-school-badge">
                 www.psb-yppbh.com
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 items-center text-xs">
-              <div class="col-span-2 space-y-1.5">
+            <!-- Left Student Details Column (Wide & Clear) + Right Jumbo Test Number -->
+            <div class="grid grid-cols-12 gap-2 items-center text-xs">
+              <div class="col-span-8 space-y-1.5 pr-1">
                 <div>
                   <span class="text-emerald-300 block text-[9px] font-bold">NAMA SISWA:</span>
                   <span class="font-extrabold text-white text-xs sm:text-sm block leading-tight truncate" id="m-card-nama">-</span>
                 </div>
-                <div class="grid grid-cols-2 gap-1 text-[10px]">
+                <div class="grid grid-cols-2 gap-2 text-[10px]">
                   <div>
                     <span class="text-emerald-300 block text-[8px] sm:text-[9px] font-bold">WA WALI:</span>
                     <span class="font-bold text-white font-mono text-[10px] sm:text-xs" id="m-card-wa">-</span>
@@ -349,21 +350,24 @@ const {
                 </div>
               </div>
 
-              <!-- JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Right Column) -->
-              <div class="bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-1.5 sm:p-2 text-center shadow-lg shrink-0 flex flex-col justify-center items-center">
+              <!-- JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Col-span 4) -->
+              <div class="col-span-4 bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-1.5 sm:p-2 text-center shadow-lg shrink-0 flex flex-col justify-center items-center">
                 <span class="text-[7px] sm:text-[8px] font-extrabold uppercase tracking-tighter block text-emerald-950">NO. TES SELEKSI</span>
                 <span class="text-2xl sm:text-3xl font-black font-mono leading-none tracking-tight block text-emerald-950 py-0.5" id="m-card-id-short">208</span>
                 <span class="text-[7px] sm:text-[8px] font-bold font-mono block opacity-90 truncate" id="m-card-id-full">YPPBH-2027-830208</span>
               </div>
             </div>
 
-            <div class="pt-2 border-t border-white/20 flex items-center justify-between text-[9px] sm:text-[10px] text-emerald-100 gap-1.5">
-              <div class="space-y-0.5">
-                <div class="font-semibold text-white leading-tight">📍 Harap kunjungi Kantor PSB YPPBH Mojogeneng untuk pembayaran & cetak Kartu Fisik ber-Stempel Resmi.</div>
-                <div class="text-[8px] sm:text-[9px] text-emerald-300 italic">* Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717</div>
+            <!-- Footer: 3-4 Alinea Rata Kiri Official Instructions -->
+            <div class="pt-2 border-t border-white/20 flex items-center justify-between text-[9px] sm:text-[10px] text-emerald-100 gap-2">
+              <div class="space-y-0.5 leading-tight text-left">
+                <div class="font-extrabold text-white">📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng</div>
+                <div class="font-semibold text-emerald-200">untuk pembayaran & dapatkan cetak Kartu Fisik ber-Stempel Resmi.</div>
+                <div class="text-[8px] sm:text-[9px] text-emerald-300 font-mono">(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)</div>
+                <div class="text-[8px] text-gold-300 italic pt-0.5">* Peserta akan mendapatkan link pemberkasan dari Panitia PSB setelah cetak kartu jika ingin upload dokumen dari rumah.</div>
               </div>
               <!-- Dynamic Real Scannable QR Code -->
-              <img id="m-card-qr" src="" alt="QR Code Pendaftaran" class="w-11 h-11 sm:w-12 sm:h-12 bg-white p-0.5 rounded-lg border border-gold-400 shadow shrink-0" />
+              <img id="m-card-qr" src="" alt="QR Code Pendaftaran" class="w-12 h-12 sm:w-14 sm:h-14 bg-white p-0.5 rounded-lg border border-gold-400 shadow shrink-0" />
             </div>
           </div>
 
@@ -670,7 +674,7 @@ const {
           ctx.font = 'bold 32px serif';
           ctx.fillText('PSB YPPBH TP. 2027/2028', 160, 128);
 
-          // Web Branding Pill Badge (www.psb-yppbh.com)
+          // Web Branding Pill Badge (www.psb-yppbh.com with Monospace Font)
           ctx.fillStyle = colors.tagBg;
           ctx.beginPath();
           ctx.roundRect(940, 56, 390, 72, 20);
@@ -692,27 +696,27 @@ const {
           ctx.lineTo(1340, 170);
           ctx.stroke();
 
-          // 4. Draw Student Details (Left Column)
+          // 4. Draw Student Details (Left Column - Spaced & No Collision with Yellow Test Number Box)
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'bold 22px sans-serif';
-          ctx.fillText('NAMA SISWA:', 60, 230);
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('NAMA SISWA:', 60, 220);
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 36px serif';
-          ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 60, 284);
+          ctx.font = 'bold 34px serif';
+          ctx.fillText(currentNama || 'Muhammad Bahrul Ulum', 60, 268);
 
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'bold 22px sans-serif';
-          ctx.fillText('WA WALI:', 60, 360);
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('WA WALI:', 60, 330);
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 30px monospace';
-          ctx.fillText(currentWa || '081234567890', 60, 404);
+          ctx.font = 'bold 26px monospace';
+          ctx.fillText(currentWa || '081234567890', 60, 368);
 
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'bold 22px sans-serif';
-          ctx.fillText('SEKOLAH:', 500, 360);
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('SEKOLAH:', 60, 420);
           ctx.fillStyle = '#facc15';
-          ctx.font = 'bold 30px serif';
-          ctx.fillText(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah', 500, 404);
+          ctx.font = 'bold 28px serif';
+          ctx.fillText(currentLembaga || 'MTs Salafiyah Bidayatul Hidayah', 60, 460);
 
           // 5. Draw JUMBO 3-DIGIT SELECTION TEST NUMBER BADGE (Right Column with White Border)
           const digits = (currentLeadId || 'YPPBH-2027-830208').match(/\d+/g);
@@ -721,7 +725,7 @@ const {
           // Gold Badge Box with White Border
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
-          ctx.roundRect(940, 210, 390, 260, 32);
+          ctx.roundRect(940, 205, 390, 260, 32);
           ctx.fill();
 
           ctx.strokeStyle = '#ffffff';
@@ -731,15 +735,15 @@ const {
           ctx.fillStyle = '#022c22';
           ctx.font = 'bold 20px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('NO. TES SELEKSI', 1135, 252);
+          ctx.fillText('NO. TES SELEKSI', 1135, 248);
 
           ctx.fillStyle = '#022c22';
           ctx.font = '900 96px monospace';
-          ctx.fillText(shortNum, 1135, 356);
+          ctx.fillText(shortNum, 1135, 350);
 
           ctx.fillStyle = '#065f46';
           ctx.font = 'bold 20px monospace';
-          ctx.fillText(currentLeadId || 'YPPBH-2027-830208', 1135, 430);
+          ctx.fillText(currentLeadId || 'YPPBH-2027-830208', 1135, 424);
 
           ctx.textAlign = 'left'; // Reset alignment
 
@@ -747,18 +751,26 @@ const {
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(60, 510);
-          ctx.lineTo(1340, 510);
+          ctx.moveTo(60, 500);
+          ctx.lineTo(1340, 500);
           ctx.stroke();
 
-          // 6. Draw Footer Instructions & QR Code (Official Wording Pilihan 1)
+          // 6. Draw Footer Instructions (4 Alinea Rata Kiri Official Instructions)
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 22px sans-serif';
-          ctx.fillText('📍 Harap kunjungi Kantor PSB YPPBH Mojogeneng untuk pembayaran & cetak Kartu Fisik ber-Stempel Resmi.', 60, 580);
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng', 60, 550);
 
           ctx.fillStyle = '#e2e8f0';
-          ctx.font = 'italic 20px sans-serif';
-          ctx.fillText('* Atau konfirmasi pembayaran via WhatsApp Admin: 0812-5230-4644 / 0815-1544-0717', 60, 624);
+          ctx.font = 'bold 18px sans-serif';
+          ctx.fillText('untuk pembayaran & dapatkan cetak Kartu Fisik ber-Stempel Resmi.', 60, 584);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 17px monospace';
+          ctx.fillText('(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)', 60, 618);
+
+          ctx.fillStyle = '#facc15';
+          ctx.font = 'italic 16px sans-serif';
+          ctx.fillText('* Peserta akan mendapatkan link pemberkasan dari Panitia PSB setelah cetak kartu jika ingin upload dokumen dari rumah.', 60, 654);
 
           // Pre-load Images & Trigger High-Res Download
           const logoImg = new Image();
@@ -779,9 +791,9 @@ const {
 
               ctx.fillStyle = '#ffffff';
               ctx.beginPath();
-              ctx.roundRect(1100, 540, 230, 230, 20);
+              ctx.roundRect(1100, 530, 230, 230, 20);
               ctx.fill();
-              ctx.drawImage(qrImg, 1115, 555, 200, 200);
+              ctx.drawImage(qrImg, 1115, 545, 200, 200);
 
               canvas.toBlob((blob) => {
                 if (!blob) return;
