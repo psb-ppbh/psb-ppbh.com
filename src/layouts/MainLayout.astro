@@ -325,8 +325,8 @@ const {
                 <!-- ENLARGED LOGO (w-12 h-12) -->
                 <img src="/logo-ppbh.png" alt="Logo PPBH" class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 drop-shadow" />
                 <div>
-                  <div class="text-[9px] sm:text-[10px] text-gold-300 font-bold uppercase tracking-wider">KARTU PENDAFTARAN RESMI</div>
-                  <!-- ENLARGED TITLE -->
+                  <div class="text-[9px] sm:text-[10px] text-gold-300 font-extrabold uppercase tracking-wider">KARTU PENDAFTARAN RESMI</div>
+                  <!-- ENLARGED PROMINENT TITLE -->
                   <div class="text-sm sm:text-base font-extrabold font-serif text-white tracking-wide">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
                 </div>
               </div>
@@ -337,7 +337,7 @@ const {
               </div>
             </div>
 
-            <!-- 3-Column Balanced Body: Student Info (Left 6-col), Test Box (Center 3-col), Raised QR Code (Right 3-col) -->
+            <!-- 3-Column Balanced Body: Student Info (Left 6-col), Test Box (Center 3-col), Raised QR Code (Right 3-col - BALANCED WITH BOX HEIGHT) -->
             <div class="grid grid-cols-12 gap-2 items-center text-xs py-1">
               <!-- Left Column: Student Details -->
               <div class="col-span-6 space-y-1.5 pr-1">
@@ -358,24 +358,26 @@ const {
               </div>
 
               <!-- Center Column: Jumbo Test Number Box -->
-              <div class="col-span-3 bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-1.5 sm:p-2 text-center shadow-lg shrink-0 flex flex-col justify-center items-center">
+              <div class="col-span-3 bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-2 text-center shadow-lg shrink-0 flex flex-col justify-center items-center h-20 sm:h-22">
                 <span class="text-[7px] sm:text-[8px] font-extrabold uppercase tracking-tighter block text-emerald-950">NO. TES</span>
                 <span class="text-2xl sm:text-3xl font-black font-mono leading-none tracking-tight block text-emerald-950 py-0.5" id="m-card-id-short">208</span>
                 <span class="text-[7px] sm:text-[8px] font-bold font-mono block opacity-90 truncate" id="m-card-id-full">YPPBH-2027-830208</span>
               </div>
 
-              <!-- Right Column: Raised Scannable QR Code -->
+              <!-- Right Column: Raised Scannable QR Code BALANCED WITH BOX HEIGHT -->
               <div class="col-span-3 flex justify-center items-center">
-                <img id="m-card-qr" src="" alt="QR Code Pendaftaran" class="w-16 h-16 sm:w-18 sm:h-18 bg-white p-1 rounded-xl border-2 border-gold-400 shadow shrink-0" />
+                <img id="m-card-qr" src="" alt="QR Code Pendaftaran" class="w-20 h-20 sm:w-22 sm:h-22 bg-white p-1 rounded-xl border-2 border-gold-400 shadow shrink-0 object-contain" />
               </div>
             </div>
 
-            <!-- Footer: 4 Paragraphs Left-Aligned Light Instructions Pinned Above Bottom Frame Border -->
+            <!-- Footer: 4 Paragraphs Left-Aligned Instructions with Distinct Pinned Bottom Note Line -->
             <div class="pt-2 border-t border-white/20 text-[9px] sm:text-[10px] text-emerald-100 space-y-0.5 leading-tight text-left">
               <div class="font-extrabold text-white">📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng</div>
               <div class="font-semibold text-emerald-200">untuk pembayaran & dapatkan cetak Kartu Fisik ber-Stempel Resmi.</div>
               <div class="text-[8px] sm:text-[9px] text-emerald-300 font-mono">(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)</div>
-              <div class="text-[8px] text-gold-300 italic pt-1 border-t border-white/10 mt-1 block font-serif leading-snug">
+
+              <!-- Pinned Bottom Line separated with subtle top border right above bottom frame -->
+              <div class="text-[8px] text-gold-300 italic pt-1.5 border-t border-white/15 mt-1.5 block font-serif leading-snug">
                 * Peserta akan mendapatkan link pemberkasan dari Panitia PSB setelah cetak kartu jika ingin upload dokumen dari rumah.
               </div>
             </div>
@@ -649,7 +651,7 @@ const {
         modalResult?.classList.remove('hidden');
       });
 
-      // High Definition 300 DPI (1400 x 840 px) 3-Column Balanced Layout JPG Generator
+      // High Definition 300 DPI (1400 x 840 px) 3-Column Balanced Layout JPG Generator (100% IDENTIK)
       btnDownloadJpg?.addEventListener('click', () => {
         try {
           const colors = getSchoolColors(currentLembaga);
@@ -676,12 +678,12 @@ const {
           ctx.strokeRect(24, 24, 1352, 792);
 
           // 3. Draw ENLARGED Header Title & Web Branding Tag Badge (www.psb-yppbh.com)
-          ctx.fillStyle = '#facc15';
+          ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 22px sans-serif';
           ctx.fillText('KARTU PENDAFTARAN RESMI', 190, 78);
 
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 36px serif';
+          ctx.font = 'bold 34px serif';
           ctx.fillText('PSB YPPBH TP. 2027/2028', 190, 126);
 
           // Snug Web Branding Pill Badge (www.psb-yppbh.com)
@@ -780,7 +782,7 @@ const {
           ctx.font = 'bold 17px monospace';
           ctx.fillText('(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)', 60, 610);
 
-          // Pinned Bottom Note Line
+          // Pinned Bottom Note Line with Separate Horizontal Divider
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
           ctx.lineWidth = 1;
           ctx.beginPath();
