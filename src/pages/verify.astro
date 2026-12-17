@@ -197,10 +197,10 @@ import { YAYASAN_INFO } from '../data/psbData';
         .select('*');
 
       if (data && Array.isArray(data) && data.length > 0) {
-        // EXACT ID MATCHING FIRST: Match ID digits (830208) to avoid picking another student with the same name!
+        // EXACT ID MATCHING FIRST: Match exact ID (YPPBH-2027-830208) or lastDigits (830208)
         dbRecord = data.find((row: any) => {
           const rowId = (row.id || '').toUpperCase();
-          return rowId.endsWith(lastDigits) || rowId.includes(lastDigits);
+          return rowId === pendaftarId.toUpperCase() || rowId.endsWith(lastDigits) || rowId.includes(lastDigits);
         }) || data.find((row: any) => {
           const rowNama = (row.nama_lengkap || '').toLowerCase().trim();
           const rowLembaga = (row.lembaga_pilihan || '').toLowerCase().trim();
@@ -227,9 +227,10 @@ import { YAYASAN_INFO } from '../data/psbData';
           lembaga: dbRecord.lembaga_pilihan || paramLembaga,
           wa: dbRecord.nomor_wa || paramWa,
           dbStatus: dbRecord.status || 'Belum Lunas',
+          dbStatusBayar: dbRecord.status_pembayaran || dbRecord.status || 'Belum Lunas',
           nik: dbRecord.nik || '',
           nokk: dbRecord.nokk || '',
-          daftarUlang: (dbRecord.status === 'Daftar Ulang')
+          daftarUlang: dbRecord.daftar_ulang || (dbRecord.status === 'Daftar Ulang')
         };
       } else {
         // Fallback to URL parameters
@@ -239,6 +240,7 @@ import { YAYASAN_INFO } from '../data/psbData';
           lembaga: paramLembaga,
           wa: paramWa,
           dbStatus: 'Belum Lunas',
+          dbStatusBayar: 'Belum Lunas',
           nik: '',
           nokk: '',
           daftarUlang: false
@@ -268,21 +270,32 @@ import { YAYASAN_INFO } from '../data/psbData';
       const waText = encodeURIComponent(`Assalamu'alaikum Panitia PSB YPPBH, saya melakukan verifikasi kartu online.\n*ID Pendaftaran:* ${studentData.id}\n*No. Tes:* ${shortNum}\n*Nama:* ${studentData.nama}\n*Sekolah:* ${studentData.lembaga}`);
       (document.getElementById('v-wa-confirm-btn') as HTMLAnchorElement).href = `https://wa.me/6281252304644?text=${waText}`;
 
-      // COMPUTING PURE 100% REALTIME DB STATUS FLAGS
+      // COMPUTING PURE 100% REALTIME DB STATUS FLAGS (READING BOTH status AND status_pembayaran)
       const statusStr = (studentData.dbStatus || '').trim();
+      const statusBayarStr = (studentData.dbStatusBayar || '').trim();
 
-      // Flag 1: Lunas (ONLY if DB status is explicitly Lunas, Sudah Bayar, Berkas Lengkap, Lulus Seleksi, or Daftar Ulang)
-      const isLunas = (statusStr === 'Lunas' || statusStr === 'Sudah Bayar' || statusStr === 'Berkas Lengkap' || statusStr === 'Lulus Seleksi' || statusStr === 'Daftar Ulang');
+      // Flag 1: Lunas (READS BOTH COLUMNS)
+      const isLunas = (
+        statusBayarStr === 'Lunas' ||
+        statusBayarStr === 'Sudah Bayar' ||
+        statusBayarStr === 'Lulus Seleksi' ||
+        statusBayarStr === 'Daftar Ulang' ||
+        statusStr === 'Lunas' ||
+        statusStr === 'Sudah Bayar' ||
+        statusStr === 'Berkas Lengkap' ||
+        statusStr === 'Lulus Seleksi' ||
+        statusStr === 'Daftar Ulang'
+      );
 
       // Flag 2: Berkas (ONLY if NIK/KK present or status === Berkas Lengkap or local doc uploaded)
       const hasNikOrKk = Boolean((studentData.nik && studentData.nik.length >= 10) || (studentData.nokk && studentData.nokk.length >= 10));
-      const isBerkas = (statusStr === 'Berkas Lengkap' || hasNikOrKk || hasLocalDoc);
+      const isBerkas = (statusStr === 'Berkas Lengkap' || statusBayarStr === 'Berkas Lengkap' || hasNikOrKk || hasLocalDoc);
 
       // Flag 3: Lulus Seleksi (ONLY if status === Lulus Seleksi, Lulus, or Daftar Ulang)
-      const isLulus = (statusStr === 'Lulus Seleksi' || statusStr === 'Lulus' || statusStr === 'Daftar Ulang');
+      const isLulus = (statusStr === 'Lulus Seleksi' || statusStr === 'Lulus' || statusStr === 'Daftar Ulang' || statusBayarStr === 'Lulus Seleksi' || statusBayarStr === 'Daftar Ulang');
 
       // Flag 4: Daftar Ulang (ONLY if status === Daftar Ulang)
-      const isDaftarUlang = (statusStr === 'Daftar Ulang' || studentData.daftarUlang === true);
+      const isDaftarUlang = (statusStr === 'Daftar Ulang' || statusBayarStr === 'Daftar Ulang' || studentData.daftarUlang === true);
 
       // Update Header Title Icon
       const verifyIcon = document.getElementById('verify-icon');
