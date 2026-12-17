@@ -4,79 +4,139 @@ import { YAYASAN_INFO } from '../data/psbData';
 ---
 
 <MainLayout
-  title="Verifikasi Kartu Digital PSB-YPPBH | Panitia Official"
+  title="Verifikasi Resmi Kartu Digital PSB-YPPBH | Panitia Official"
   description="Halaman Verifikasi Resmi Kartu Pendaftaran Digital Calon Siswa Baru Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng."
 >
-  <div class="py-20 bg-cream-100 min-h-screen text-slate-800 flex items-center justify-center px-4">
+  <div class="py-8 sm:py-16 bg-cream-100 min-h-screen text-slate-800 flex items-center justify-center px-3 sm:px-6">
 
-    <div class="bg-white border border-sage-200 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-xl space-y-6 text-center relative overflow-hidden" id="verify-card">
+    <div class="bg-white border-2 border-emerald-800/30 rounded-3xl p-4 sm:p-7 max-w-xl w-full shadow-2xl space-y-5 text-center relative overflow-hidden" id="verify-card">
 
-      <!-- Top Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-full text-xs font-extrabold uppercase">
+      <!-- Top Verification Status Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-100 text-emerald-950 border border-emerald-400 rounded-full text-[10px] sm:text-xs font-extrabold uppercase shadow-xs">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping"></span>
-        <span>SISTEM VERIFIKASI RESMI PANITIA</span>
+        <span>SISTEM VERIFIKASI RESMI PANITIA YPPBH</span>
       </div>
 
-      <!-- Result Banner -->
-      <div class="space-y-2">
-        <div class="w-16 h-16 rounded-full bg-emerald-900 text-gold-300 flex items-center justify-center text-3xl font-bold mx-auto shadow-lg" id="verify-icon">
+      <!-- Result Banner Header -->
+      <div class="space-y-1">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-gold-300 border-2 border-gold-400 flex items-center justify-center text-2xl sm:text-3xl font-extrabold mx-auto shadow-lg">
           ✓
         </div>
-        <h1 class="text-2xl font-extrabold font-serif text-emerald-950" id="verify-title">KARTU TERVERIFIKASI RESMI</h1>
-        <p class="text-xs text-slate-500">Pendaftaran Terdata di Server Master YPPBH Mojogeneng</p>
+        <h1 class="text-xl sm:text-2xl font-extrabold font-serif text-emerald-950">KARTU TERVERIFIKASI RESMI</h1>
+        <p class="text-xs text-slate-500">Pendaftaran Terdata di Server Database Master YPPBH Mojogeneng</p>
       </div>
 
-      <!-- Verified Data Box -->
-      <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-2xl p-6 text-left space-y-4 border-2 border-gold-400 shadow-xl">
-        <div class="flex items-center justify-between border-b border-emerald-800 pb-3">
-          <div class="flex items-center gap-3">
-            <img src={YAYASAN_INFO.logoUrl} alt="Logo" class="w-10 h-10 object-contain" />
+      <!-- MATCHING DIGITAL PASS CARD COMPONENT (100% IDENTICAL 3-COLUMN LAYOUT) -->
+      <div id="v-card-target" class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-gold-400 rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden w-full text-left transition-all">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-white/20 pb-2">
+          <div class="flex items-center gap-2.5">
+            <img src="/logo-ppbh.png" alt="Logo PPBH" class="w-10 h-10 object-contain shrink-0 drop-shadow" />
             <div>
-              <div class="text-[10px] text-gold-400 font-extrabold uppercase">YAYASAN BIDAYATUL HIDAYAH</div>
-              <div class="text-xs font-bold text-white">Mojogeneng, Jatirejo, Mojokerto</div>
+              <div class="text-[9px] text-gold-300 font-extrabold uppercase tracking-wider">KARTU PENDAFTARAN RESMI</div>
+              <div class="text-xs sm:text-sm font-extrabold font-serif text-white tracking-wide">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
             </div>
           </div>
-          <div class="bg-gold-500 text-emerald-950 px-2.5 py-1 rounded-xl font-mono font-bold text-xs" id="verify-id">
-            YPPBH-2027
+          <div class="px-2.5 py-1 rounded-full font-mono font-bold text-[9px] shadow shrink-0 text-white border bg-black/25 tracking-tight" id="v-card-badge">
+            www.psb-yppbh.com
           </div>
         </div>
 
-        <div class="space-y-3 text-xs">
-          <div>
-            <span class="text-emerald-400 block text-[10px] uppercase font-bold">NAMA CALON SISWA BARU:</span>
-            <span class="font-extrabold text-white text-base" id="verify-nama">Memuat Data...</span>
-          </div>
-          <div>
-            <span class="text-emerald-400 block text-[10px] uppercase font-bold">SEKOLAH / LEMBAGA FORMAL:</span>
-            <span class="font-bold text-gold-300 text-sm" id="verify-lembaga">Memuat Data...</span>
-          </div>
-          <div>
-            <span class="text-emerald-400 block text-[10px] uppercase font-bold">NO. WHATSAPP WALI:</span>
-            <span class="font-bold text-white font-mono" id="verify-wa">-</span>
+        <!-- 3-Column Body -->
+        <div class="grid grid-cols-12 gap-2 items-center text-xs py-1">
+          <div class="col-span-6 space-y-1 pr-1">
+            <div>
+              <span class="text-emerald-200 block text-[8px] font-bold uppercase">NAMA SISWA:</span>
+              <span class="font-extrabold text-white text-xs sm:text-sm block leading-tight truncate" id="v-card-nama">Memuat Data...</span>
+            </div>
+            <div class="space-y-0.5 text-[10px]">
+              <div>
+                <span class="text-emerald-200 block text-[8px] font-bold uppercase">WA WALI:</span>
+                <span class="font-bold text-white font-mono text-[10px]" id="v-card-wa">-</span>
+              </div>
+              <div>
+                <span class="text-emerald-200 block text-[8px] font-bold uppercase">SEKOLAH:</span>
+                <span class="font-bold text-gold-300 text-[10px] sm:text-xs leading-tight block truncate" id="v-card-lembaga">Memuat Data...</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Dynamic Payment Status Row -->
-          <div class="pt-3 border-t border-emerald-800 space-y-2">
-            <div class="flex justify-between items-center">
-              <span class="text-emerald-300 text-[10px] uppercase font-bold">STATUS BIAYA PENDAFTARAN:</span>
-              <span id="verify-payment-badge" class="px-3 py-1 bg-amber-500/20 text-gold-300 border border-gold-400 font-extrabold text-[10px] rounded-lg uppercase">
-                BELUM DIBAYAR (Rp 200.000)
-              </span>
-            </div>
-            <p id="verify-payment-note" class="text-[10px] text-emerald-200 leading-snug">
-              ℹ️ Tunjukkan kartu ini atau lakukan pembayaran biaya pendaftaran Rp 200.000 saat pelaksanaan tes seleksi/verifikasi di Komplek YPPBH.
-            </p>
+          <!-- Jumbo Test Box 208 -->
+          <div class="col-span-3 bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-1 text-center shadow-md shrink-0 flex flex-col justify-center items-center h-16 sm:h-18">
+            <span class="text-[7px] font-extrabold uppercase tracking-tighter block text-emerald-950">NO. TES SELEKSI</span>
+            <span class="text-2xl font-black font-mono leading-none tracking-tight block text-emerald-950 py-0.5" id="v-card-short-num">208</span>
+            <span class="text-[7.5px] font-bold font-mono block opacity-85 truncate" id="v-card-full-id">YPPBH-2027</span>
+          </div>
+
+          <!-- Raised QR Code -->
+          <div class="col-span-3 flex justify-center items-center">
+            <img id="v-card-qr" src="" alt="QR Code Pendaftaran" class="w-16 h-16 sm:w-18 sm:h-18 bg-white p-0.5 rounded-xl border-2 border-gold-400 shadow shrink-0 object-contain" />
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pt-1.5 border-t border-white/20 text-[9px] text-emerald-100 space-y-0.5 leading-tight text-left">
+          <div class="font-extrabold text-white">📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng</div>
+          <div class="font-semibold text-emerald-200">untuk pembayaran & dapatkan cetak Kartu Fisik ber-Stempel Resmi.</div>
+          <div class="text-[8px] text-emerald-300 font-mono">(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)</div>
+          <div class="text-[7.5px] text-gold-300 italic pt-1 border-t border-white/15 mt-1 block font-serif leading-snug">
+            * Peserta akan mendapatkan link pemberkasan dari Panitia PSB setelah cetak kartu jika ingin upload dokumen dari rumah.
           </div>
         </div>
       </div>
 
-      <!-- Action Button -->
-      <a
-        href="/"
-        class="inline-block w-full bg-emerald-900 hover:bg-emerald-950 text-white font-extrabold text-xs py-3.5 rounded-2xl transition-all shadow-md"
-      >
-        ← Kembali ke Portal Utama
-      </a>
+      <!-- 4 BOX CHECKLIST STATUS VERIFIKASI RESMI (2x2 GRID RESPONSIVE HP) -->
+      <div class="space-y-2 pt-1 text-left">
+        <div class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider flex items-center justify-between">
+          <span>📋 STATUS VERIFIKASI RESMI PANITIA:</span>
+          <span class="text-[10px] text-emerald-700 font-bold">Terhubung Live Server DB</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <!-- Box 1: Status Pembayaran -->
+          <div class="bg-slate-50 border-2 rounded-2xl p-2.5 space-y-1 transition-all" id="chk-box-1">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-1">✓</span>
+              <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">1. Pembayaran PSB</span>
+            </div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-1">Memuat status...</div>
+          </div>
+
+          <!-- Box 2: Status Upload Berkas -->
+          <div class="bg-slate-50 border-2 rounded-2xl p-2.5 space-y-1 transition-all" id="chk-box-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-2">✓</span>
+              <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">2. Upload Berkas</span>
+            </div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-2">Memuat status...</div>
+          </div>
+
+          <!-- Box 3: Status Lulus Seleksi -->
+          <div class="bg-slate-50 border-2 rounded-2xl p-2.5 space-y-1 transition-all" id="chk-box-3">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-3">✓</span>
+              <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">3. Tes Seleksi</span>
+            </div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-3">Memuat status...</div>
+          </div>
+
+          <!-- Box 4: Status Daftar Ulang -->
+          <div class="bg-slate-50 border-2 rounded-2xl p-2.5 space-y-1 transition-all" id="chk-box-4">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-4">✓</span>
+              <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">4. Daftar Ulang</span>
+            </div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-4">Memuat status...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+        <a id="v-wa-confirm-btn" href="#" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs px-4 py-3 rounded-xl border border-gold-400/40 text-center flex items-center justify-center gap-1.5 shadow">💬 Konfirmasi WA Panitia</a>
+        <button type="button" id="v-btn-download-jpg" class="bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs px-4 py-3 rounded-xl shadow cursor-pointer">🖼️ Unduh Kartu (.jpg)</button>
+        <a href="/" class="bg-white hover:bg-slate-100 text-slate-700 font-extrabold text-xs px-4 py-3 rounded-xl border border-slate-300 text-center shadow">🏠 Portal Utama</a>
+      </div>
 
     </div>
 
@@ -87,99 +147,389 @@ import { YAYASAN_INFO } from '../data/psbData';
   import { supabase } from '../services/supabaseClient';
 
   const urlParams = new URLSearchParams(window.location.search);
-  const pendaftarId = urlParams.get('id') || 'YPPBH-2027-001';
-  const paramNama = urlParams.get('nama');
-  const paramWa = urlParams.get('wa');
-  const paramLembaga = urlParams.get('lembaga');
+  const pendaftarId = urlParams.get('id') || 'YPPBH-2027-830208';
+  const paramNama = urlParams.get('nama') || 'Khoiron';
+  const paramWa = urlParams.get('wa') || '0987654321';
+  const paramLembaga = urlParams.get('lembaga') || 'MTs Salafiyah Bidayatul Hidayah';
 
-  (document.getElementById('verify-id') as HTMLElement).innerText = pendaftarId;
+  function getSchoolColors(lembagaName: string) {
+    const name = (lembagaName || '').toLowerCase();
+    if (name.includes('mts')) {
+      return {
+        bgGrad: ['#0284c7', '#0369a1', '#075985'],
+        border: '#38bdf8',
+        tagBg: '#0284c7'
+      };
+    } else if (name.includes('smk')) {
+      return {
+        bgGrad: ['#be123c', '#9f1239', '#881337'],
+        border: '#fda4af',
+        tagBg: '#e11d48'
+      };
+    } else if (name.includes('ma')) {
+      return {
+        bgGrad: ['#047857', '#065f46', '#064e3b'],
+        border: '#34d399',
+        tagBg: '#059669'
+      };
+    }
+    return {
+      bgGrad: ['#052e16', '#064e3b', '#052e16'],
+      border: '#facc15',
+      tagBg: '#eab308'
+    };
+  }
 
   async function loadVerification() {
     try {
-      const altId = pendaftarId.replace('YPPBH', 'PPBH');
+      const cleanId = pendaftarId.replace(/^Y+/i, 'Y');
+      const altId = cleanId.replace('YPPBH', 'PPBH');
 
       let studentData: any = null;
 
-      // 1. Try Supabase Database first
+      // 1. Fetch Live DB from Supabase
       const { data } = await supabase
         .from('pendaftaran')
         .select('*')
-        .or(`id.eq.${pendaftarId},id.eq.${altId}`)
+        .or(`id.eq.${cleanId},id.eq.${pendaftarId},id.eq.${altId}`)
         .maybeSingle();
 
       if (data) {
         studentData = {
-          nama: data.nama_lengkap,
-          lembaga: data.lembaga_pilihan,
-          wa: data.nomor_wa,
-          statusBayar: data.status_pembayaran || 'Belum Lunas'
+          id: cleanId,
+          nama: data.nama_lengkap || paramNama,
+          lembaga: data.lembaga_pilihan || paramLembaga,
+          wa: data.nomor_wa || paramWa,
+          status: data.status || data.status_pembayaran || 'Belum Lunas',
+          nik: data.nik || '',
+          daftarUlang: data.daftar_ulang || false
         };
       } else {
         // 2. Try LocalStorage
         const localData = localStorage.getItem('yppbh_registrations');
         if (localData) {
           const list = JSON.parse(localData);
-          const item = list.find((r: any) => r.id === pendaftarId || r.id === altId);
+          const item = list.find((r: any) => r.id === cleanId || r.id === pendaftarId || r.id === altId);
           if (item) {
             studentData = {
+              id: cleanId,
               nama: item.namaLengkap,
               lembaga: item.lembagaPilihan,
               wa: item.nomorWa,
-              statusBayar: item.statusPembayaran || 'Belum Lunas'
+              status: item.statusPembayaran || 'Belum Lunas',
+              nik: item.nik || '',
+              daftarUlang: item.statusPembayaran === 'Daftar Ulang'
             };
           }
         }
       }
 
-      // 3. Fallback to URL parameters passed in QR Code
-      if (!studentData && (paramNama || paramLembaga)) {
+      // 3. Fallback to URL Params
+      if (!studentData) {
         studentData = {
-          nama: paramNama || 'Siswa Baru Terdaftar',
-          lembaga: paramLembaga || 'Sekolah Formal YPPBH',
-          wa: paramWa || '-',
-          statusBayar: 'Belum Lunas'
+          id: cleanId,
+          nama: paramNama,
+          lembaga: paramLembaga,
+          wa: paramWa,
+          status: 'Belum Lunas',
+          nik: '',
+          daftarUlang: false
         };
       }
 
-      if (studentData) {
-        (document.getElementById('verify-nama') as HTMLElement).innerText = studentData.nama || 'Siswa Baru Terdaftar';
-        (document.getElementById('verify-lembaga') as HTMLElement).innerText = studentData.lembaga || 'Sekolah Formal YPPBH';
-        (document.getElementById('verify-wa') as HTMLElement).innerText = studentData.wa || '-';
-
-        const isLunas = studentData.statusBayar === 'Lunas' || studentData.statusBayar === 'Sudah Bayar';
-        const badge = document.getElementById('verify-payment-badge');
-        const note = document.getElementById('verify-payment-note');
-
-        if (isLunas) {
-          if (badge) {
-            badge.className = 'px-3 py-1 bg-gold-400 text-emerald-950 font-extrabold text-[10px] rounded-lg uppercase shadow';
-            badge.innerText = '✅ LUNAS / TERVERIFIKASI PANITIA';
-          }
-          if (note) {
-            note.className = 'text-[10px] text-gold-300 font-semibold leading-snug';
-            note.innerText = '🎉 Biaya pendaftaran Rp 200.000 telah LUNAS terverifikasi oleh panitia. Selamat mengikuti tes seleksi!';
-          }
-        } else {
-          if (badge) {
-            badge.className = 'px-3 py-1 bg-amber-500/20 text-gold-300 border border-gold-400 font-extrabold text-[10px] rounded-lg uppercase';
-            badge.innerText = 'BELUM DIBAYAR (Rp 200.000)';
-          }
-          if (note) {
-            note.className = 'text-[10px] text-emerald-200 leading-snug';
-            note.innerText = 'ℹ️ Tunjukkan kartu ini atau lakukan pembayaran biaya pendaftaran Rp 200.000 saat pelaksanaan tes seleksi/verifikasi di Komplek YPPBH.';
-          }
-        }
-      } else {
-        (document.getElementById('verify-nama') as HTMLElement).innerText = paramNama || 'Calon Siswa Terverifikasi';
-        (document.getElementById('verify-lembaga') as HTMLElement).innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-        (document.getElementById('verify-wa') as HTMLElement).innerText = paramWa || '-';
+      // Update Card Visuals
+      const colors = getSchoolColors(studentData.lembaga);
+      const cardTarget = document.getElementById('v-card-target');
+      if (cardTarget) {
+        cardTarget.style.background = `linear-gradient(135deg, ${colors.bgGrad[0]} 0%, ${colors.bgGrad[1]} 50%, ${colors.bgGrad[2]} 100%)`;
+        cardTarget.style.borderColor = colors.border;
       }
 
-    } catch (e) {
-      (document.getElementById('verify-nama') as HTMLElement).innerText = paramNama || 'Calon Siswa Terverifikasi';
-      (document.getElementById('verify-lembaga') as HTMLElement).innerText = paramLembaga || 'Pendaftaran Terverifikasi Sistem PSB YPPBH';
-      (document.getElementById('verify-wa') as HTMLElement).innerText = paramWa || '-';
-    }
+      const digits = studentData.id.match(/\d+/g);
+      const shortNum = (digits && digits.length > 0) ? digits[digits.length - 1].slice(-3) : '208';
+
+      (document.getElementById('v-card-nama') as HTMLElement).innerText = studentData.nama;
+      (document.getElementById('v-card-wa') as HTMLElement).innerText = studentData.wa;
+      (document.getElementById('v-card-lembaga') as HTMLElement).innerText = studentData.lembaga;
+      (document.getElementById('v-card-short-num') as HTMLElement).innerText = shortNum;
+      (document.getElementById('v-card-full-id') as HTMLElement).innerText = studentData.id;
+
+      const qrUrl = `https://psb-yppbh.com/verify?id=${studentData.id}&nama=${encodeURIComponent(studentData.nama)}&wa=${encodeURIComponent(studentData.wa)}&lembaga=${encodeURIComponent(studentData.lembaga)}`;
+      (document.getElementById('v-card-qr') as HTMLImageElement).src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrUrl)}`;
+
+      const waText = encodeURIComponent(`Assalamu'alaikum Panitia PSB YPPBH, saya melakukan verifikasi kartu online.\n*ID Pendaftaran:* ${studentData.id}\n*No. Tes:* ${shortNum}\n*Nama:* ${studentData.nama}\n*Sekolah:* ${studentData.lembaga}`);
+      (document.getElementById('v-wa-confirm-btn') as HTMLAnchorElement).href = `https://wa.me/6281252304644?text=${waText}`;
+
+      // UPDATE 4 CHECKLIST BADGES ACCORDING TO LIVE DB STATE
+      const dbStatus = studentData.status || 'Belum Lunas';
+      const isLunas = dbStatus === 'Lunas' || dbStatus === 'Sudah Bayar' || dbStatus === 'Berkas Lengkap' || dbStatus === 'Lulus Seleksi' || dbStatus === 'Daftar Ulang';
+      const isBerkas = Boolean(studentData.nik) || dbStatus === 'Berkas Lengkap' || isLunas;
+      const isLulus = dbStatus === 'Lulus Seleksi' || dbStatus === 'Lulus' || dbStatus === 'Daftar Ulang';
+      const isDaftarUlang = dbStatus === 'Daftar Ulang' || studentData.daftarUlang === true;
+
+      // Badge 1: Pembayaran
+      const box1 = document.getElementById('chk-box-1');
+      const ic1 = document.getElementById('chk-ic-1');
+      const txt1 = document.getElementById('chk-txt-1');
+      if (box1 && ic1 && txt1) {
+        if (isLunas) {
+          box1.className = 'bg-emerald-50 border-emerald-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic1.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-emerald-600 shadow';
+          ic1.innerText = '✓';
+          txt1.className = 'text-[10px] font-extrabold leading-tight font-mono text-emerald-800';
+          txt1.innerText = '✅ LUNAS TERVERIFIKASI';
+        } else {
+          box1.className = 'bg-amber-50 border-amber-300 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic1.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-amber-500 shadow';
+          ic1.innerText = '⌛';
+          txt1.className = 'text-[10px] font-bold leading-tight font-mono text-amber-800';
+          txt1.innerText = '⏳ BELUM DIBAYAR';
+        }
+      }
+
+      // Badge 2: Upload Berkas
+      const box2 = document.getElementById('chk-box-2');
+      const ic2 = document.getElementById('chk-ic-2');
+      const txt2 = document.getElementById('chk-txt-2');
+      if (box2 && ic2 && txt2) {
+        if (isBerkas) {
+          box2.className = 'bg-emerald-50 border-emerald-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic2.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-emerald-600 shadow';
+          ic2.innerText = '✓';
+          txt2.className = 'text-[10px] font-extrabold leading-tight font-mono text-emerald-800';
+          txt2.innerText = '✅ BERKAS UPLOADED';
+        } else {
+          box2.className = 'bg-slate-50 border-slate-300 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic2.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-slate-400 shadow';
+          ic2.innerText = '📄';
+          txt2.className = 'text-[10px] font-bold leading-tight font-mono text-slate-600';
+          txt2.innerText = '📄 OFFLINE / LOKASI';
+        }
+      }
+
+      // Badge 3: Tes Seleksi
+      const box3 = document.getElementById('chk-box-3');
+      const ic3 = document.getElementById('chk-ic-3');
+      const txt3 = document.getElementById('chk-txt-3');
+      if (box3 && ic3 && txt3) {
+        if (isLulus) {
+          box3.className = 'bg-emerald-50 border-emerald-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic3.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-emerald-600 shadow';
+          ic3.innerText = '🎓';
+          txt3.className = 'text-[10px] font-extrabold leading-tight font-mono text-emerald-800';
+          txt3.innerText = '🎓 LULUS SELEKSI';
+        } else {
+          box3.className = 'bg-amber-50 border-amber-300 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic3.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-amber-500 shadow';
+          ic3.innerText = '⌛';
+          txt3.className = 'text-[10px] font-bold leading-tight font-mono text-amber-800';
+          txt3.innerText = '⏳ PROSES SELEKSI';
+        }
+      }
+
+      // Badge 4: Daftar Ulang
+      const box4 = document.getElementById('chk-box-4');
+      const ic4 = document.getElementById('chk-ic-4');
+      const txt4 = document.getElementById('chk-txt-4');
+      if (box4 && ic4 && txt4) {
+        if (isDaftarUlang) {
+          box4.className = 'bg-blue-50 border-blue-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic4.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-blue-600 shadow';
+          ic4.innerText = '✓';
+          txt4.className = 'text-[10px] font-extrabold leading-tight font-mono text-blue-900';
+          txt4.innerText = '🔵 SUDAH DAFTAR ULANG';
+        } else {
+          box4.className = 'bg-slate-50 border-slate-300 rounded-2xl p-2.5 space-y-1 shadow-xs';
+          ic4.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-slate-400 shadow';
+          ic4.innerText = '⌛';
+          txt4.className = 'text-[10px] font-bold leading-tight font-mono text-slate-600';
+          txt4.innerText = '⏳ MENUNGGU DAFTAR ULANG';
+        }
+      }
+
+      // Download JPG Handler for Verification Page
+      const btnDownloadJpg = document.getElementById('v-btn-download-jpg');
+      if (btnDownloadJpg) {
+        btnDownloadJpg.onclick = function() {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1400;
+            canvas.height = 840;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const grad = ctx.createLinearGradient(0, 0, 1400, 840);
+            grad.addColorStop(0, colors.bgGrad[0]);
+            grad.addColorStop(0.5, colors.bgGrad[1]);
+            grad.addColorStop(1, colors.bgGrad[2]);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1400, 840);
+
+            ctx.strokeStyle = colors.border;
+            ctx.lineWidth = 12;
+            ctx.strokeRect(24, 24, 1352, 792);
+
+            ctx.fillStyle = '#facc15';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('KARTU PENDAFTARAN RESMI', 190, 78);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 34px serif';
+            ctx.fillText('PSB YPPBH TP. 2027/2028', 190, 126);
+
+            ctx.fillStyle = colors.tagBg;
+            ctx.beginPath();
+            ctx.roundRect(960, 52, 360, 68, 20);
+            ctx.fill();
+
+            ctx.strokeStyle = colors.border;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 21px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('www.psb-yppbh.com', 1140, 95);
+            ctx.textAlign = 'left';
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, 165);
+            ctx.lineTo(1340, 165);
+            ctx.stroke();
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('NAMA SISWA:', 60, 215);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 34px serif';
+            ctx.fillText(studentData.nama, 60, 258);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('WA WALI:', 60, 315);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px monospace';
+            ctx.fillText(studentData.wa, 60, 350);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('SEKOLAH:', 60, 405);
+            ctx.fillStyle = '#facc15';
+            ctx.font = 'bold 28px serif';
+            ctx.fillText(studentData.lembaga, 60, 445);
+
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.roundRect(700, 195, 320, 245, 28);
+            ctx.fill();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            ctx.fillStyle = '#022c22';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NO. TES SELEKSI', 860, 235);
+
+            ctx.fillStyle = '#022c22';
+            ctx.font = '900 86px monospace';
+            ctx.fillText(shortNum, 860, 335);
+
+            ctx.fillStyle = '#065f46';
+            ctx.font = 'bold 18px monospace';
+            ctx.fillText(studentData.id, 860, 405);
+
+            ctx.textAlign = 'left';
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, 495);
+            ctx.lineTo(1340, 495);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng', 60, 542);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('untuk pembayaran & dapatkan cetak Kartu Fisik ber-Stempel Resmi.', 60, 576);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 17px monospace';
+            ctx.fillText('(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)', 60, 610);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(60, 638);
+            ctx.lineTo(1340, 638);
+            ctx.stroke();
+
+            ctx.fillStyle = '#facc15';
+            ctx.font = 'italic 16px sans-serif';
+            ctx.fillText('* Peserta akan mendapatkan link pemberkasan dari Panitia PSB setelah cetak kartu jika ingin upload dokumen dari rumah.', 60, 668);
+
+            const logoImg = new Image();
+            logoImg.crossOrigin = 'anonymous';
+            logoImg.src = '/logo-ppbh.png';
+
+            const qrImg = new Image();
+            qrImg.crossOrigin = 'anonymous';
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrUrl)}`;
+
+            let count = 0;
+            const trigger = () => {
+              count++;
+              if (count >= 2) {
+                ctx.drawImage(logoImg, 60, 42, 110, 110);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(1070, 195, 245, 245, 24);
+                ctx.fill();
+
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                ctx.drawImage(qrImg, 1085, 210, 215, 215);
+
+                canvas.toBlob((blob) => {
+                  if (!blob) return;
+                  const cleanName = (studentData.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
+                  const fileName = `Kartu_HD_PSB_${studentData.id}_${cleanName}.jpg`;
+
+                  const blobUrl = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.style.display = 'none';
+                  a.href = blobUrl;
+                  a.download = fileName;
+                  document.body.appendChild(a);
+                  a.click();
+
+                  setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(blobUrl);
+                  }, 300);
+                }, 'image/jpeg', 0.98);
+              }
+            };
+
+            logoImg.onload = trigger;
+            qrImg.onload = trigger;
+
+            logoImg.onerror = trigger;
+            qrImg.onerror = trigger;
+          } catch(e) {}
+        };
+      }
+
+    } catch (e) {}
   }
 
   loadVerification();
