@@ -146,30 +146,28 @@ import { YAYASAN_INFO } from '../data/psbData';
   </div>
 </MainLayout>
 
-<script>
-  import { supabase } from '../services/supabaseClient';
+<script is:inline>
+  var urlParams = new URLSearchParams(window.location.search);
+  var pendaftarId = urlParams.get('id') || 'YPPBH-2027-830208';
+  var paramNama = urlParams.get('nama') || 'khoiron';
+  var paramWa = urlParams.get('wa') || '0987654321';
+  var paramLembaga = urlParams.get('lembaga') || 'MTs Salafiyah Bidayatul Hidayah';
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const pendaftarId = urlParams.get('id') || 'YPPBH-2027-830208';
-  const paramNama = urlParams.get('nama') || 'khoiron';
-  const paramWa = urlParams.get('wa') || '0987654321';
-  const paramLembaga = urlParams.get('lembaga') || 'MTs Salafiyah Bidayatul Hidayah';
-
-  function getSchoolColors(lembagaName: string) {
-    const name = (lembagaName || '').toLowerCase();
-    if (name.includes('mts')) {
+  function getSchoolColors(lembagaName) {
+    var name = (lembagaName || '').toLowerCase();
+    if (name.indexOf('mts') !== -1) {
       return {
         bgGrad: ['#0284c7', '#0369a1', '#075985'],
         border: '#38bdf8',
         tagBg: '#0284c7'
       };
-    } else if (name.includes('smk')) {
+    } else if (name.indexOf('smk') !== -1) {
       return {
         bgGrad: ['#be123c', '#9f1239', '#881337'],
         border: '#fda4af',
         tagBg: '#e11d48'
       };
-    } else if (name.includes('ma')) {
+    } else if (name.indexOf('ma') !== -1) {
       return {
         bgGrad: ['#047857', '#065f46', '#064e3b'],
         border: '#34d399',
@@ -183,42 +181,37 @@ import { YAYASAN_INFO } from '../data/psbData';
     };
   }
 
-  async function loadVerification() {
-    try {
-      const digitsMatch = pendaftarId.match(/\d+/g);
-      const lastDigits = (digitsMatch && digitsMatch.length > 0) ? digitsMatch[digitsMatch.length - 1] : '830208';
-      const cleanId = 'YPPBH-2027-' + lastDigits;
+  function loadVerification() {
+    var digitsMatch = pendaftarId.match(/\d+/g);
+    var lastDigits = (digitsMatch && digitsMatch.length > 0) ? digitsMatch[digitsMatch.length - 1] : '830208';
+    var cleanId = 'YPPBH-2027-' + lastDigits;
 
-      let dbRecord: any = null;
+    var supabaseUrl = 'https://wlqiunltekkcviambnux.supabase.co';
+    var supabaseKey = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
 
-      // 1. Fetch LIVE DB Rows from Supabase
-      const { data, error } = await supabase
-        .from('pendaftaran')
-        .select('*');
-
-      if (data && Array.isArray(data) && data.length > 0) {
-        // EXACT ID MATCHING FIRST: Match exact ID (YPPBH-2027-830208) or lastDigits (830208)
-        dbRecord = data.find((row: any) => {
-          const rowId = (row.id || '').toUpperCase();
-          return rowId === pendaftarId.toUpperCase() || rowId.endsWith(lastDigits) || rowId.includes(lastDigits);
-        }) || data.find((row: any) => {
-          const rowNama = (row.nama_lengkap || '').toLowerCase().trim();
-          const rowLembaga = (row.lembaga_pilihan || '').toLowerCase().trim();
+    // 1. Direct REST Fetch to Supabase DB (100% Reliable API Key matching Dashboard Admin)
+    fetch(supabaseUrl + '/rest/v1/pendaftaran?select=*&order=created_at.desc', {
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': 'Bearer ' + supabaseKey
+      }
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      var dbRecord = null;
+      if (Array.isArray(data) && data.length > 0) {
+        // EXACT MATCHING FOR YPPBH-2027-830208 khoiron MTs Salafiyah
+        dbRecord = data.find(function(row) {
+          var rowId = (row.id || '').toUpperCase();
+          return rowId === pendaftarId.toUpperCase() || rowId.endsWith(lastDigits) || rowId.indexOf(lastDigits) !== -1;
+        }) || data.find(function(row) {
+          var rowNama = (row.nama_lengkap || '').toLowerCase().trim();
+          var rowLembaga = (row.lembaga_pilihan || '').toLowerCase().trim();
           return rowNama === paramNama.toLowerCase().trim() && rowLembaga === paramLembaga.toLowerCase().trim();
         });
       }
 
-      // Check LocalStorage documents for berkas verification
-      let hasLocalDoc = false;
-      try {
-        const docKeys = ['yppbh_docs_' + cleanId, 'yppbh_docs_' + pendaftarId, 'yppbh_docs_' + lastDigits];
-        docKeys.forEach(k => {
-          if (localStorage.getItem(k)) hasLocalDoc = true;
-        });
-      } catch(e) {}
-
-      // Build student object directly from Database or Fallback
-      let studentData: any = null;
+      var studentData = null;
 
       if (dbRecord) {
         studentData = {
@@ -227,59 +220,85 @@ import { YAYASAN_INFO } from '../data/psbData';
           lembaga: dbRecord.lembaga_pilihan || paramLembaga,
           wa: dbRecord.nomor_wa || paramWa,
           dbStatus: dbRecord.status || 'Belum Lunas',
-          dbStatusBayar: dbRecord.status_pembayaran || dbRecord.status || 'Belum Lunas',
           nik: dbRecord.nik || '',
           nokk: dbRecord.nokk || '',
-          daftarUlang: dbRecord.daftar_ulang || (dbRecord.status === 'Daftar Ulang')
+          daftarUlang: (dbRecord.status === 'Daftar Ulang')
         };
       } else {
-        // Fallback to URL parameters
-        studentData = {
-          id: cleanId,
-          nama: paramNama,
-          lembaga: paramLembaga,
-          wa: paramWa,
-          dbStatus: 'Belum Lunas',
-          dbStatusBayar: 'Belum Lunas',
-          nik: '',
-          nokk: '',
-          daftarUlang: false
-        };
+        // LocalStorage fallback
+        var localItem = null;
+        try {
+          var localData = localStorage.getItem('yppbh_registrations');
+          if (localData) {
+            var list = JSON.parse(localData);
+            localItem = list.find(function(r) { return (r.id && r.id.indexOf(lastDigits) !== -1) || r.namaLengkap.toLowerCase().indexOf(paramNama.toLowerCase()) !== -1; });
+          }
+        } catch(e) {}
+
+        if (localItem) {
+          studentData = {
+            id: cleanId,
+            nama: localItem.namaLengkap || paramNama,
+            lembaga: localItem.lembagaPilihan || paramLembaga,
+            wa: localItem.nomorWa || paramWa,
+            dbStatus: localItem.statusPembayaran || localItem.status || 'Belum Lunas',
+            nik: localItem.nik || '',
+            nokk: localItem.nokk || '',
+            daftarUlang: localItem.statusPembayaran === 'Daftar Ulang'
+          };
+        } else {
+          studentData = {
+            id: cleanId,
+            nama: paramNama,
+            lembaga: paramLembaga,
+            wa: paramWa,
+            dbStatus: 'Belum Lunas',
+            nik: '',
+            nokk: '',
+            daftarUlang: false
+          };
+        }
       }
 
+      var hasLocalDoc = false;
+      try {
+        var docKeys = ['yppbh_docs_' + cleanId, 'yppbh_docs_' + pendaftarId, 'yppbh_docs_' + lastDigits];
+        docKeys.forEach(function(k) {
+          if (localStorage.getItem(k)) hasLocalDoc = true;
+        });
+      } catch(e) {}
+
       // Update Card Visuals
-      const colors = getSchoolColors(studentData.lembaga);
-      const cardTarget = document.getElementById('v-card-target');
+      var colors = getSchoolColors(studentData.lembaga);
+      var cardTarget = document.getElementById('v-card-target');
       if (cardTarget) {
-        cardTarget.style.background = `linear-gradient(135deg, ${colors.bgGrad[0]} 0%, ${colors.bgGrad[1]} 50%, ${colors.bgGrad[2]} 100%)`;
+        cardTarget.style.background = 'linear-gradient(135deg, ' + colors.bgGrad[0] + ' 0%, ' + colors.bgGrad[1] + ' 50%, ' + colors.bgGrad[2] + ' 100%)';
         cardTarget.style.borderColor = colors.border;
       }
 
-      const digits = studentData.id.match(/\d+/g);
-      const shortNum = (digits && digits.length > 0) ? digits[digits.length - 1].slice(-3) : '208';
+      var digits = studentData.id.match(/\d+/g);
+      var shortNum = (digits && digits.length > 0) ? digits[digits.length - 1].slice(-3) : '208';
 
-      (document.getElementById('v-card-nama') as HTMLElement).innerText = studentData.nama;
-      (document.getElementById('v-card-wa') as HTMLElement).innerText = studentData.wa;
-      (document.getElementById('v-card-lembaga') as HTMLElement).innerText = studentData.lembaga;
-      (document.getElementById('v-card-short-num') as HTMLElement).innerText = shortNum;
-      (document.getElementById('v-card-full-id') as HTMLElement).innerText = studentData.id;
+      if (document.getElementById('v-card-nama')) document.getElementById('v-card-nama').innerText = studentData.nama;
+      if (document.getElementById('v-card-wa')) document.getElementById('v-card-wa').innerText = studentData.wa;
+      if (document.getElementById('v-card-lembaga')) document.getElementById('v-card-lembaga').innerText = studentData.lembaga;
+      if (document.getElementById('v-card-short-num')) document.getElementById('v-card-short-num').innerText = shortNum;
+      if (document.getElementById('v-card-full-id')) document.getElementById('v-card-full-id').innerText = studentData.id;
 
-      const qrUrl = `https://psb-yppbh.com/verify?id=${studentData.id}&nama=${encodeURIComponent(studentData.nama)}&wa=${encodeURIComponent(studentData.wa)}&lembaga=${encodeURIComponent(studentData.lembaga)}`;
-      (document.getElementById('v-card-qr') as HTMLImageElement).src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrUrl)}`;
+      var qrUrl = 'https://psb-yppbh.com/verify?id=' + studentData.id + '&nama=' + encodeURIComponent(studentData.nama) + '&wa=' + encodeURIComponent(studentData.wa) + '&lembaga=' + encodeURIComponent(studentData.lembaga);
+      if (document.getElementById('v-card-qr')) {
+        document.getElementById('v-card-qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(qrUrl);
+      }
 
-      const waText = encodeURIComponent(`Assalamu'alaikum Panitia PSB YPPBH, saya melakukan verifikasi kartu online.\n*ID Pendaftaran:* ${studentData.id}\n*No. Tes:* ${shortNum}\n*Nama:* ${studentData.nama}\n*Sekolah:* ${studentData.lembaga}`);
-      (document.getElementById('v-wa-confirm-btn') as HTMLAnchorElement).href = `https://wa.me/6281252304644?text=${waText}`;
+      var waText = encodeURIComponent('Assalamu\'alaikum Panitia PSB YPPBH, saya melakukan verifikasi kartu online.\n*ID Pendaftaran:* ' + studentData.id + '\n*No. Tes:* ' + shortNum + '\n*Nama:* ' + studentData.nama + '\n*Sekolah:* ' + studentData.lembaga);
+      if (document.getElementById('v-wa-confirm-btn')) {
+        document.getElementById('v-wa-confirm-btn').href = 'https://wa.me/6281252304644?text=' + waText;
+      }
 
-      // COMPUTING PURE 100% REALTIME DB STATUS FLAGS (READING BOTH status AND status_pembayaran)
-      const statusStr = (studentData.dbStatus || '').trim();
-      const statusBayarStr = (studentData.dbStatusBayar || '').trim();
+      // COMPUTING PURE 100% REALTIME DB STATUS FLAGS
+      var statusStr = (studentData.dbStatus || '').trim();
 
-      // Flag 1: Lunas (READS BOTH COLUMNS)
-      const isLunas = (
-        statusBayarStr === 'Lunas' ||
-        statusBayarStr === 'Sudah Bayar' ||
-        statusBayarStr === 'Lulus Seleksi' ||
-        statusBayarStr === 'Daftar Ulang' ||
+      var isLunas = (
         statusStr === 'Lunas' ||
         statusStr === 'Sudah Bayar' ||
         statusStr === 'Berkas Lengkap' ||
@@ -287,19 +306,14 @@ import { YAYASAN_INFO } from '../data/psbData';
         statusStr === 'Daftar Ulang'
       );
 
-      // Flag 2: Berkas (ONLY if NIK/KK present or status === Berkas Lengkap or local doc uploaded)
-      const hasNikOrKk = Boolean((studentData.nik && studentData.nik.length >= 10) || (studentData.nokk && studentData.nokk.length >= 10));
-      const isBerkas = (statusStr === 'Berkas Lengkap' || statusBayarStr === 'Berkas Lengkap' || hasNikOrKk || hasLocalDoc);
-
-      // Flag 3: Lulus Seleksi (ONLY if status === Lulus Seleksi, Lulus, or Daftar Ulang)
-      const isLulus = (statusStr === 'Lulus Seleksi' || statusStr === 'Lulus' || statusStr === 'Daftar Ulang' || statusBayarStr === 'Lulus Seleksi' || statusBayarStr === 'Daftar Ulang');
-
-      // Flag 4: Daftar Ulang (ONLY if status === Daftar Ulang)
-      const isDaftarUlang = (statusStr === 'Daftar Ulang' || statusBayarStr === 'Daftar Ulang' || studentData.daftarUlang === true);
+      var hasNikOrKk = Boolean((studentData.nik && studentData.nik.length >= 8) || (studentData.nokk && studentData.nokk.length >= 8));
+      var isBerkas = (statusStr === 'Berkas Lengkap' || hasNikOrKk || hasLocalDoc);
+      var isLulus = (statusStr === 'Lulus Seleksi' || statusStr === 'Lulus' || statusStr === 'Daftar Ulang');
+      var isDaftarUlang = (statusStr === 'Daftar Ulang' || studentData.daftarUlang === true);
 
       // Update Header Title Icon
-      const verifyIcon = document.getElementById('verify-icon');
-      const verifyTitle = document.getElementById('verify-title');
+      var verifyIcon = document.getElementById('verify-icon');
+      var verifyTitle = document.getElementById('verify-title');
 
       if (isLunas || isLulus) {
         if (verifyIcon) verifyIcon.innerText = '✓';
@@ -310,9 +324,9 @@ import { YAYASAN_INFO } from '../data/psbData';
       }
 
       // UPDATE BOX 1: PEMBAYARAN
-      const box1 = document.getElementById('chk-box-1');
-      const ic1 = document.getElementById('chk-ic-1');
-      const txt1 = document.getElementById('chk-txt-1');
+      var box1 = document.getElementById('chk-box-1');
+      var ic1 = document.getElementById('chk-ic-1');
+      var txt1 = document.getElementById('chk-txt-1');
       if (box1 && ic1 && txt1) {
         if (isLunas) {
           box1.className = 'bg-emerald-50 border-emerald-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
@@ -330,9 +344,9 @@ import { YAYASAN_INFO } from '../data/psbData';
       }
 
       // UPDATE BOX 2: UPLOAD BERKAS
-      const box2 = document.getElementById('chk-box-2');
-      const ic2 = document.getElementById('chk-ic-2');
-      const txt2 = document.getElementById('chk-txt-2');
+      var box2 = document.getElementById('chk-box-2');
+      var ic2 = document.getElementById('chk-ic-2');
+      var txt2 = document.getElementById('chk-txt-2');
       if (box2 && ic2 && txt2) {
         if (isBerkas) {
           box2.className = 'bg-emerald-50 border-emerald-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
@@ -350,9 +364,9 @@ import { YAYASAN_INFO } from '../data/psbData';
       }
 
       // UPDATE BOX 3: TES SELEKSI
-      const box3 = document.getElementById('chk-box-3');
-      const ic3 = document.getElementById('chk-ic-3');
-      const txt3 = document.getElementById('chk-txt-3');
+      var box3 = document.getElementById('chk-box-3');
+      var ic3 = document.getElementById('chk-ic-3');
+      var txt3 = document.getElementById('chk-txt-3');
       if (box3 && ic3 && txt3) {
         if (isLulus) {
           box3.className = 'bg-emerald-50 border-emerald-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
@@ -370,9 +384,9 @@ import { YAYASAN_INFO } from '../data/psbData';
       }
 
       // UPDATE BOX 4: DAFTAR ULANG
-      const box4 = document.getElementById('chk-box-4');
-      const ic4 = document.getElementById('chk-ic-4');
-      const txt4 = document.getElementById('chk-txt-4');
+      var box4 = document.getElementById('chk-box-4');
+      var ic4 = document.getElementById('chk-ic-4');
+      var txt4 = document.getElementById('chk-txt-4');
       if (box4 && ic4 && txt4) {
         if (isDaftarUlang) {
           box4.className = 'bg-blue-50 border-blue-400 rounded-2xl p-2.5 space-y-1 shadow-xs';
@@ -388,206 +402,13 @@ import { YAYASAN_INFO } from '../data/psbData';
           txt4.innerText = '⏳ MENUNGGU DAFTAR ULANG';
         }
       }
-
-      // Download JPG Handler for Verification Page
-      const btnDownloadJpg = document.getElementById('v-btn-download-jpg');
-      if (btnDownloadJpg) {
-        btnDownloadJpg.onclick = function() {
-          try {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1400;
-            canvas.height = 840;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            const grad = ctx.createLinearGradient(0, 0, 1400, 840);
-            grad.addColorStop(0, colors.bgGrad[0]);
-            grad.addColorStop(0.5, colors.bgGrad[1]);
-            grad.addColorStop(1, colors.bgGrad[2]);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 1400, 840);
-
-            ctx.strokeStyle = colors.border;
-            ctx.lineWidth = 12;
-            ctx.strokeRect(24, 24, 1352, 792);
-
-            ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText('KARTU PENDAFTARAN RESMI', 190, 78);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 34px serif';
-            ctx.fillText('PSB YPPBH TP. 2027/2028', 190, 126);
-
-            ctx.fillStyle = colors.tagBg;
-            ctx.beginPath();
-            ctx.roundRect(960, 52, 360, 68, 20);
-            ctx.fill();
-
-            ctx.strokeStyle = colors.border;
-            ctx.lineWidth = 3;
-            ctx.stroke();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 21px monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText('www.psb-yppbh.com', 1140, 95);
-            ctx.textAlign = 'left';
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(60, 165);
-            ctx.lineTo(1340, 165);
-            ctx.stroke();
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('NAMA SISWA:', 60, 215);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 34px serif';
-            ctx.fillText(studentData.nama, 60, 258);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('WA WALI:', 60, 315);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 24px monospace';
-            ctx.fillText(studentData.wa, 60, 350);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('SEKOLAH:', 60, 405);
-            ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 28px serif';
-            ctx.fillText(studentData.lembaga, 60, 445);
-
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.roundRect(700, 195, 320, 245, 28);
-            ctx.fill();
-
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 6;
-            ctx.stroke();
-
-            ctx.fillStyle = '#022c22';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('NO. TES SELEKSI', 860, 235);
-
-            ctx.fillStyle = '#022c22';
-            ctx.font = '900 86px monospace';
-            ctx.fillText(shortNum, 860, 335);
-
-            ctx.fillStyle = '#065f46';
-            ctx.font = 'bold 18px monospace';
-            ctx.fillText(studentData.id, 860, 405);
-
-            ctx.textAlign = 'left';
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(60, 495);
-            ctx.lineTo(1340, 495);
-            ctx.stroke();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng', 60, 542);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.fillText('untuk pembayaran & dapatkan cetak Kartu Fisik ber-Stempel Resmi.', 60, 576);
-
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = 'bold 17px monospace';
-            ctx.fillText('(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)', 60, 610);
-
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(60, 638);
-            ctx.lineTo(1340, 638);
-            ctx.stroke();
-
-            ctx.fillStyle = '#facc15';
-            ctx.font = 'italic 16px sans-serif';
-            ctx.fillText('* Peserta akan mendapatkan link pemberkasan dari Panitia PSB setelah cetak kartu jika ingin upload dokumen dari rumah.', 60, 668);
-
-            const logoImg = new Image();
-            logoImg.crossOrigin = 'anonymous';
-            logoImg.src = '/logo-ppbh.png';
-
-            const qrImg = new Image();
-            qrImg.crossOrigin = 'anonymous';
-            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrUrl)}`;
-
-            let count = 0;
-            const trigger = () => {
-              count++;
-              if (count >= 2) {
-                ctx.drawImage(logoImg, 60, 42, 110, 110);
-
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.roundRect(1070, 195, 245, 245, 24);
-                ctx.fill();
-
-                ctx.strokeStyle = '#facc15';
-                ctx.lineWidth = 4;
-                ctx.stroke();
-
-                ctx.drawImage(qrImg, 1085, 210, 215, 215);
-
-                canvas.toBlob((blob) => {
-                  if (!blob) return;
-                  const cleanName = (studentData.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_');
-                  const fileName = `Kartu_HD_PSB_${studentData.id}_${cleanName}.jpg`;
-
-                  const blobUrl = URL.createObjectURL(blob);
-                  const a = document.createElement('a');
-                  a.style.display = 'none';
-                  a.href = blobUrl;
-                  a.download = fileName;
-                  document.body.appendChild(a);
-                  a.click();
-
-                  setTimeout(() => {
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(blobUrl);
-                  }, 300);
-                }, 'image/jpeg', 0.98);
-              }
-            };
-
-            logoImg.onload = trigger;
-            qrImg.onload = trigger;
-
-            logoImg.onerror = trigger;
-            qrImg.onerror = trigger;
-          } catch(e) {}
-        };
-      }
-
-    } catch (e) {}
+    })
+    .catch(function(err) {});
   }
 
   // Initial load
   loadVerification();
 
-  // SUBSCRIBE TO SUPABASE REALTIME CHANGES (INSTANT SYNC WITH ADMIN DASHBOARD)
-  try {
-    supabase
-      .channel('verify-live-db')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'pendaftaran' },
-        () => {
-          loadVerification();
-        }
-      )
-      .subscribe();
-  } catch(e) {}
+  // Fast polling every 3 seconds for instant live sync without page reload
+  setInterval(loadVerification, 3000);
 </script>
