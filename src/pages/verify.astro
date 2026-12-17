@@ -151,7 +151,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   const urlParams = new URLSearchParams(window.location.search);
   const pendaftarId = urlParams.get('id') || 'YPPBH-2027-830208';
-  const paramNama = urlParams.get('nama') || 'Khoiron';
+  const paramNama = urlParams.get('nama') || 'khoiron';
   const paramWa = urlParams.get('wa') || '0987654321';
   const paramLembaga = urlParams.get('lembaga') || 'MTs Salafiyah Bidayatul Hidayah';
 
@@ -191,16 +191,20 @@ import { YAYASAN_INFO } from '../data/psbData';
 
       let dbRecord: any = null;
 
-      // 1. Fetch LIVE DB Row from Supabase by exact ID or wildcard digits
+      // 1. Fetch LIVE DB Rows from Supabase
       const { data, error } = await supabase
         .from('pendaftaran')
         .select('*');
 
       if (data && Array.isArray(data) && data.length > 0) {
+        // EXACT ID MATCHING FIRST: Match ID digits (830208) to avoid picking another student with the same name!
         dbRecord = data.find((row: any) => {
           const rowId = (row.id || '').toUpperCase();
-          const rowNama = (row.nama_lengkap || '').toLowerCase();
-          return rowId.includes(lastDigits) || (paramNama && rowNama.includes(paramNama.toLowerCase()));
+          return rowId.endsWith(lastDigits) || rowId.includes(lastDigits);
+        }) || data.find((row: any) => {
+          const rowNama = (row.nama_lengkap || '').toLowerCase().trim();
+          const rowLembaga = (row.lembaga_pilihan || '').toLowerCase().trim();
+          return rowNama === paramNama.toLowerCase().trim() && rowLembaga === paramLembaga.toLowerCase().trim();
         });
       }
 
@@ -222,46 +226,23 @@ import { YAYASAN_INFO } from '../data/psbData';
           nama: dbRecord.nama_lengkap || paramNama,
           lembaga: dbRecord.lembaga_pilihan || paramLembaga,
           wa: dbRecord.nomor_wa || paramWa,
-          dbStatus: dbRecord.status || dbRecord.status_pembayaran || 'Belum Lunas',
+          dbStatus: dbRecord.status || 'Belum Lunas',
           nik: dbRecord.nik || '',
           nokk: dbRecord.nokk || '',
-          daftarUlang: dbRecord.daftar_ulang || (dbRecord.status === 'Daftar Ulang')
+          daftarUlang: (dbRecord.status === 'Daftar Ulang')
         };
       } else {
-        // Fallback to LocalStorage or URL parameters
-        let localItem: any = null;
-        try {
-          const localData = localStorage.getItem('yppbh_registrations');
-          if (localData) {
-            const list = JSON.parse(localData);
-            localItem = list.find((r: any) => r.id.includes(lastDigits) || r.namaLengkap.toLowerCase().includes(paramNama.toLowerCase()));
-          }
-        } catch(e) {}
-
-        if (localItem) {
-          studentData = {
-            id: cleanId,
-            nama: localItem.namaLengkap || paramNama,
-            lembaga: localItem.lembagaPilihan || paramLembaga,
-            wa: localItem.nomorWa || paramWa,
-            dbStatus: localItem.statusPembayaran || localItem.status || 'Belum Lunas',
-            nik: localItem.nik || '',
-            nokk: localItem.nokk || '',
-            daftarUlang: localItem.statusPembayaran === 'Daftar Ulang'
-          };
-        } else {
-          // NO HARDCODED LUNAS! Pure Default State for Unregistered / Pending
-          studentData = {
-            id: cleanId,
-            nama: paramNama,
-            lembaga: paramLembaga,
-            wa: paramWa,
-            dbStatus: 'Belum Lunas',
-            nik: '',
-            nokk: '',
-            daftarUlang: false
-          };
-        }
+        // Fallback to URL parameters
+        studentData = {
+          id: cleanId,
+          nama: paramNama,
+          lembaga: paramLembaga,
+          wa: paramWa,
+          dbStatus: 'Belum Lunas',
+          nik: '',
+          nokk: '',
+          daftarUlang: false
+        };
       }
 
       // Update Card Visuals
@@ -300,7 +281,7 @@ import { YAYASAN_INFO } from '../data/psbData';
       // Flag 3: Lulus Seleksi (ONLY if status === Lulus Seleksi, Lulus, or Daftar Ulang)
       const isLulus = (statusStr === 'Lulus Seleksi' || statusStr === 'Lulus' || statusStr === 'Daftar Ulang');
 
-      // Flag 4: Daftar Ulang (ONLY if status === Daftar Ulang or flag === true)
+      // Flag 4: Daftar Ulang (ONLY if status === Daftar Ulang)
       const isDaftarUlang = (statusStr === 'Daftar Ulang' || studentData.daftarUlang === true);
 
       // Update Header Title Icon
