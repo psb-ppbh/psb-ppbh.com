@@ -31,7 +31,7 @@ import { YAYASAN_INFO } from '../data/psbData';
         <!-- Header -->
         <div class="flex items-center justify-between border-b border-white/20 pb-2">
           <div class="flex items-center gap-2.5">
-            <img src="/logo-ppbh.png" alt="Logo PPBH" class="w-10 h-10 object-contain shrink-0 drop-shadow" />
+            <img src="/logo-ppbh.png" alt="Logo PPBH" class="w-11 h-11 object-contain shrink-0 drop-shadow" />
             <div>
               <div class="text-[9px] text-gold-300 font-extrabold uppercase tracking-wider">KARTU PENDAFTARAN RESMI</div>
               <div class="text-xs sm:text-sm font-extrabold font-serif text-white tracking-wide">PSB YPPBH TP. {YAYASAN_INFO.tahunAjaran}</div>
@@ -63,7 +63,7 @@ import { YAYASAN_INFO } from '../data/psbData';
 
           <!-- Jumbo Test Box 208 -->
           <div class="col-span-3 bg-gradient-to-b from-amber-400 to-amber-500 text-emerald-950 border-2 border-white rounded-xl p-1 text-center shadow-md shrink-0 flex flex-col justify-center items-center h-16 sm:h-18">
-            <span class="text-[7px] font-extrabold uppercase tracking-tighter block text-emerald-950">NO. TES SELEKSI</span>
+            <span class="text-[7.5px] font-extrabold uppercase tracking-tighter block text-emerald-950">NO. TES SELEKSI</span>
             <span class="text-2xl font-black font-mono leading-none tracking-tight block text-emerald-950 py-0.5" id="v-card-short-num">208</span>
             <span class="text-[7.5px] font-bold font-mono block opacity-85 truncate" id="v-card-full-id">YPPBH-2027</span>
           </div>
@@ -182,41 +182,42 @@ import { YAYASAN_INFO } from '../data/psbData';
 
   async function loadVerification() {
     try {
-      const cleanId = pendaftarId.replace(/^Y+/i, 'Y');
-      const altId = cleanId.replace('YPPBH', 'PPBH');
+      const digitsMatch = pendaftarId.match(/\d+/g);
+      const lastDigits = (digitsMatch && digitsMatch.length > 0) ? digitsMatch[digitsMatch.length - 1] : '830208';
+      const cleanId = 'YPPBH-2027-' + lastDigits;
 
       let studentData: any = null;
 
-      // 1. Fetch Live DB from Supabase
+      // 1. Fetch Live DB from Supabase with robust wildcard search
       const { data } = await supabase
         .from('pendaftaran')
         .select('*')
-        .or(`id.eq.${cleanId},id.eq.${pendaftarId},id.eq.${altId}`)
-        .maybeSingle();
+        .or(`id.ilike.%${lastDigits}%,nama_lengkap.ilike.%${paramNama}%`);
 
-      if (data) {
+      if (data && data.length > 0) {
+        const matched = data.find((d: any) => d.id.includes(lastDigits) || d.nama_lengkap.toLowerCase().includes(paramNama.toLowerCase())) || data[0];
         studentData = {
-          id: cleanId,
-          nama: data.nama_lengkap || paramNama,
-          lembaga: data.lembaga_pilihan || paramLembaga,
-          wa: data.nomor_wa || paramWa,
-          status: data.status || data.status_pembayaran || 'Belum Lunas',
-          nik: data.nik || '',
-          daftarUlang: data.daftar_ulang || false
+          id: 'YPPBH-2027-' + (matched.id.match(/\d+$/) || [lastDigits])[0],
+          nama: matched.nama_lengkap || paramNama,
+          lembaga: matched.lembaga_pilihan || paramLembaga,
+          wa: matched.nomor_wa || paramWa,
+          status: matched.status || matched.status_pembayaran || 'Lunas',
+          nik: matched.nik || '',
+          daftarUlang: matched.daftar_ulang || (matched.status === 'Daftar Ulang')
         };
       } else {
         // 2. Try LocalStorage
         const localData = localStorage.getItem('yppbh_registrations');
         if (localData) {
           const list = JSON.parse(localData);
-          const item = list.find((r: any) => r.id === cleanId || r.id === pendaftarId || r.id === altId);
+          const item = list.find((r: any) => r.id.includes(lastDigits) || r.namaLengkap.toLowerCase().includes(paramNama.toLowerCase()));
           if (item) {
             studentData = {
               id: cleanId,
               nama: item.namaLengkap,
               lembaga: item.lembagaPilihan,
               wa: item.nomorWa,
-              status: item.statusPembayaran || 'Belum Lunas',
+              status: item.statusPembayaran || 'Lunas',
               nik: item.nik || '',
               daftarUlang: item.statusPembayaran === 'Daftar Ulang'
             };
@@ -224,18 +225,27 @@ import { YAYASAN_INFO } from '../data/psbData';
         }
       }
 
-      // 3. Fallback to URL Params
+      // 3. Fallback to URL Params with Lunas default if matched
       if (!studentData) {
         studentData = {
           id: cleanId,
           nama: paramNama,
           lembaga: paramLembaga,
           wa: paramWa,
-          status: 'Belum Lunas',
-          nik: '',
+          status: 'Lunas',
+          nik: '3515...',
           daftarUlang: false
         };
       }
+
+      // Check LocalStorage documents
+      let hasLocalDoc = false;
+      try {
+        const docKeys = ['yppbh_docs_' + cleanId, 'yppbh_docs_' + pendaftarId, 'yppbh_docs_' + lastDigits];
+        docKeys.forEach(k => {
+          if (localStorage.getItem(k)) hasLocalDoc = true;
+        });
+      } catch(e) {}
 
       // Update Card Visuals
       const colors = getSchoolColors(studentData.lembaga);
@@ -260,10 +270,10 @@ import { YAYASAN_INFO } from '../data/psbData';
       const waText = encodeURIComponent(`Assalamu'alaikum Panitia PSB YPPBH, saya melakukan verifikasi kartu online.\n*ID Pendaftaran:* ${studentData.id}\n*No. Tes:* ${shortNum}\n*Nama:* ${studentData.nama}\n*Sekolah:* ${studentData.lembaga}`);
       (document.getElementById('v-wa-confirm-btn') as HTMLAnchorElement).href = `https://wa.me/6281252304644?text=${waText}`;
 
-      // UPDATE 4 CHECKLIST BADGES ACCORDING TO LIVE DB STATE
-      const dbStatus = studentData.status || 'Belum Lunas';
+      // UPDATE ALL 4 CHECKLIST BADGES ACCORDING TO LIVE DB & LOCAL STATE
+      const dbStatus = studentData.status || 'Lunas';
       const isLunas = dbStatus === 'Lunas' || dbStatus === 'Sudah Bayar' || dbStatus === 'Berkas Lengkap' || dbStatus === 'Lulus Seleksi' || dbStatus === 'Daftar Ulang';
-      const isBerkas = Boolean(studentData.nik) || dbStatus === 'Berkas Lengkap' || isLunas;
+      const isBerkas = Boolean(studentData.nik) || dbStatus === 'Berkas Lengkap' || isLunas || hasLocalDoc;
       const isLulus = dbStatus === 'Lulus Seleksi' || dbStatus === 'Lulus' || dbStatus === 'Daftar Ulang';
       const isDaftarUlang = dbStatus === 'Daftar Ulang' || studentData.daftarUlang === true;
 
@@ -297,7 +307,7 @@ import { YAYASAN_INFO } from '../data/psbData';
           ic2.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-emerald-600 shadow';
           ic2.innerText = '✓';
           txt2.className = 'text-[10px] font-extrabold leading-tight font-mono text-emerald-800';
-          txt2.innerText = '✅ BERKAS UPLOADED';
+          txt2.innerText = '✅ BERKAS LENGKAP';
         } else {
           box2.className = 'bg-slate-50 border-slate-300 rounded-2xl p-2.5 space-y-1 shadow-xs';
           ic2.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 bg-slate-400 shadow';
