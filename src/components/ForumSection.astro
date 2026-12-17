@@ -1,4 +1,5 @@
 ---
+import { ARTIKEL_PESANTREN } from '../data/psbData';
 ---
 
 <section id="forum" class="py-16 sm:py-20 bg-cream-50 text-slate-800 relative">
@@ -83,6 +84,16 @@
   </div>
 </section>
 
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
 <script>
   import { RegistrationRepository, type ForumMessage } from '../services/registrationService';
 
@@ -94,6 +105,16 @@
 
   let allMessages: ForumMessage[] = [];
   let isExpanded = false;
+
+  function escapeHTML(str: string): string {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
 
   function getVotedIds(): string[] {
     try {
@@ -162,18 +183,18 @@
         <div class="p-4 sm:p-5 bg-cream-50/80 border-2 border-emerald-200/80 rounded-2xl space-y-3 shadow-xs hover:border-gold-400 transition-colors">
           <div class="flex items-center justify-between text-xs">
             <span class="font-extrabold text-emerald-950 flex items-center gap-1.5 text-xs sm:text-sm">
-              <span>👤</span> ${msg.namaPengirim}
+              <span>👤</span> ${escapeHTML(msg.namaPengirim)}
             </span>
-            <span class="text-[10px] text-slate-500 font-mono font-bold bg-white px-2 py-0.5 rounded-md border border-slate-200">${msg.waktu}</span>
+            <span class="text-[10px] text-slate-500 font-mono font-bold bg-white px-2 py-0.5 rounded-md border border-slate-200">${escapeHTML(msg.waktu)}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${msg.pesan}</p>
+          <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${escapeHTML(msg.pesan)}</p>
 
           ${msg.balasan ? `
             <div class="mt-2 pt-2 border-t border-emerald-200/80 bg-emerald-100/70 p-3.5 rounded-xl text-xs space-y-1">
               <div class="font-extrabold text-emerald-950 flex items-center gap-1">
                 <span>💬</span> <span class="text-emerald-900">Balasan Panitia PSB YPPBH:</span>
               </div>
-              <p class="text-slate-900 font-semibold leading-relaxed">${msg.balasan}</p>
+              <p class="text-slate-900 font-semibold leading-relaxed">${escapeHTML(msg.balasan)}</p>
             </div>
           ` : `
             <div class="text-[10px] text-amber-800 font-bold bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 inline-block">⏳ Menunggu balasan panitia via psb-app...</div>
@@ -182,7 +203,7 @@
           <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between">
             <button
               type="button"
-              onclick="window.likeForumQuestion('${msg.id}')"
+              onclick="window.likeForumQuestion('${escapeHTML(msg.id)}')"
               class="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-300/80 hover:border-emerald-600 font-extrabold text-[10px] rounded-full shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-105"
             >
               <span>👍</span>
@@ -206,18 +227,15 @@
     if (!target) return;
 
     if (hasVoted) {
-      // Toggle Off: Remove vote (-1)
       target.likes = Math.max(0, (target.likes || 1) - 1);
       votedIds = votedIds.filter(vId => vId !== id);
       saveVotedIds(votedIds);
     } else {
-      // Toggle On: Add vote (+1)
       target.likes = (target.likes || 0) + 1;
       votedIds.push(id);
       saveVotedIds(votedIds);
     }
 
-    // Save like count to LocalStorage & Supabase REST API
     saveLike(id, target.likes);
 
     const supabaseUrl = 'https://wlqiunltekkcviambnux.supabase.co';
@@ -234,7 +252,6 @@
       body: JSON.stringify({ likes: target.likes })
     }).catch(function(e) {});
 
-    // RE-SORT BY LIKES DESCENDING SO TOP LIKED MOVES TO TOP!
     allMessages.sort((a, b) => (b.likes || 0) - (a.likes || 0));
     renderForumList();
   };
@@ -248,16 +265,14 @@
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const namaInput = document.getElementById('forum-nama') as HTMLInputElement;
-    const pesanInput = document.getElementById('forum-pesan') as HTMLTextAreaElement;
+    const nama = (document.getElementById('forum-nama') as HTMLInputElement).value.trim();
+    const pesan = (document.getElementById('forum-pesan') as HTMLTextAreaElement).value.trim();
 
-    const nama = namaInput ? namaInput.value : 'Calon Santri';
-    const pesan = pesanInput ? pesanInput.value : '';
+    if (!nama || !pesan) return;
 
-    await RegistrationRepository.sendForumQuestion(nama, pesan);
-    if (pesanInput) pesanInput.value = '';
-
-    alert('Pertanyaan Anda telah terkirim ke panitia!');
+    await RegistrationRepository.submitForumQuestion(nama, pesan);
+    form.reset();
+    alert('✅ Pertanyaan Anda berhasil dikirim ke server! Panitia akan segera membalas.');
     loadForum();
   });
 </script>
