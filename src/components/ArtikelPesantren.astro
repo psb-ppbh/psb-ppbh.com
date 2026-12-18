@@ -42,7 +42,7 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
     <!-- HORIZONTAL CAROUSEL CONTAINER (Anti-Long-Scroll with Compact Sleek Cards) -->
     <div class="mt-8 flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 px-1" id="warta-carousel">
-      <div class="text-slate-400 text-xs py-8 text-center w-full">Memuat warta & kabar pesantren dari Server DB...</div>
+      <div class="text-slate-400 text-xs py-8 text-center w-full">Memuat warta & kabar pesantren dari Server Pusat...</div>
     </div>
 
   </div>
@@ -97,7 +97,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
 
     allWarta = [];
 
-    // 1. Fetch published warta from Supabase pendaftaran table with status=WARTA_PUBLISHED
     try {
       var res = await fetch(supabaseUrl + '/rest/v1/pendaftaran?status=eq.WARTA_PUBLISHED&select=*&order=created_at.desc', {
         headers: {
@@ -128,7 +127,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
       }
     } catch(e) {}
 
-    // 2. Merge local published items
     const localWarta = getLocalPublishedWarta();
     localWarta.forEach(item => {
       if (!allWarta.some(w => w.id === item.id)) {
@@ -136,7 +134,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
       }
     });
 
-    // Fallback sample if empty
     if (allWarta.length === 0) {
       allWarta = getSampleWarta();
     }
@@ -182,7 +179,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
   function renderCarousel() {
     if (!carousel) return;
 
-    // Compact Sleek Card Sizes for HP & Desktop
     carousel.innerHTML = allWarta.map((item, idx) => `
       <div
         class="warta-item cursor-pointer shrink-0 w-[230px] sm:w-[270px] bg-white rounded-2xl sm:rounded-3xl border-2 border-emerald-200/90 shadow-xs hover:shadow-lg transition-all duration-300 hover:border-gold-400 hover:-translate-y-1 flex flex-col justify-between overflow-hidden group"
@@ -214,7 +210,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
       </div>
     `).join('');
 
-    // Attach Click Event for Modal Reader
     const items = carousel.querySelectorAll('.warta-item');
     items.forEach(el => {
       el.addEventListener('click', () => {
@@ -245,7 +240,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
             ${item.caption || item.isi}
           </div>
 
-          <!-- Interactive Share Bar -->
           <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-3">
             <a href="https://wa.me/?text=${shareText}" target="_blank" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold rounded-xl shadow flex items-center gap-1.5">
               <span>💬 Bagikan via WA</span>
@@ -270,12 +264,10 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
             <img src="${item.gambar}" alt="${item.judul}" onerror="this.onerror=null; this.src='/peresmian-smk.webp';" class="w-full h-full object-cover" />
           </div>
 
-          <!-- Large Readable Body Typography (Rata Kanan & Rata Kiri, Sangat Nyaman Dibaca di HP & Desktop) -->
           <div class="text-base sm:text-xl lg:text-2xl text-slate-900 text-justify leading-relaxed sm:leading-loose space-y-5 font-normal whitespace-pre-line pt-2 border-t border-slate-100">
             ${item.isi}
           </div>
 
-          <!-- Interactive Share Bar -->
           <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs sm:text-sm font-extrabold text-emerald-950">Warta Resmi YPPBH Mojogeneng</div>
             <div class="flex items-center gap-3">
@@ -291,9 +283,7 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
       `;
     }
 
-    // LOCK BACKGROUND SCROLL WHILE READING!
     document.body.style.overflow = 'hidden';
-
     modal.classList.remove('hidden');
     modal.classList.add('flex');
   }
@@ -303,7 +293,6 @@ import { ARTIKEL_PESANTREN } from '../data/psbData';
       modal.classList.remove('flex');
       modal.classList.add('hidden');
     }
-    // UNLOCK BACKGROUND SCROLL WHEN MODAL CLOSES!
     document.body.style.overflow = '';
   };
 

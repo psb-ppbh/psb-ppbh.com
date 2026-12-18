@@ -85,13 +85,13 @@ import { YAYASAN_INFO } from '../data/psbData';
         </div>
       </div>
 
-      <!-- 4 BOX CHECKLIST STATUS VERIFIKASI RESMI (REALTIME SYNCED WITH SUPABASE DB) -->
+      <!-- 4 BOX CHECKLIST STATUS VERIFIKASI RESMI (REALTIME SYNCED WITH SUPABASE SERVER PUSAT) -->
       <div class="space-y-2 pt-1 text-left">
         <div class="text-xs font-extrabold text-emerald-950 uppercase tracking-wider flex items-center justify-between">
           <span>📋 STATUS VERIFIKASI RESMI PANITIA:</span>
           <span class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Live DB Server</span>
+            <span>Server Pusat Realtime</span>
           </span>
         </div>
 
@@ -102,7 +102,7 @@ import { YAYASAN_INFO } from '../data/psbData';
               <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-1">✓</span>
               <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">1. Pembayaran PSB</span>
             </div>
-            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-1">Memuat DB...</div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-1">Memuat Data...</div>
           </div>
 
           <!-- Box 2: Status Upload Berkas -->
@@ -111,7 +111,7 @@ import { YAYASAN_INFO } from '../data/psbData';
               <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-2">✓</span>
               <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">2. Upload Berkas</span>
             </div>
-            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-2">Memuat DB...</div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-2">Memuat Data...</div>
           </div>
 
           <!-- Box 3: Status Lulus Seleksi -->
@@ -120,7 +120,7 @@ import { YAYASAN_INFO } from '../data/psbData';
               <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-3">✓</span>
               <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">3. Tes Seleksi</span>
             </div>
-            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-3">Memuat DB...</div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-3">Memuat Data...</div>
           </div>
 
           <!-- Box 4: Status Daftar Ulang -->
@@ -129,7 +129,7 @@ import { YAYASAN_INFO } from '../data/psbData';
               <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0" id="chk-ic-4">✓</span>
               <span class="font-extrabold text-[10px] sm:text-xs text-slate-800">4. Daftar Ulang</span>
             </div>
-            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-4">Memuat DB...</div>
+            <div class="text-[10px] font-bold leading-tight font-mono pl-6" id="chk-txt-4">Memuat Data...</div>
           </div>
         </div>
       </div>
@@ -189,7 +189,6 @@ import { YAYASAN_INFO } from '../data/psbData';
     var supabaseUrl = 'https://wlqiunltekkcviambnux.supabase.co';
     var supabaseKey = 'sb_publishable_y0WXR4-bo1s0lO9MSZloJQ_LU4AXcjA';
 
-    // 1. Direct REST Fetch to Supabase DB (100% Reliable API Key matching Dashboard Admin)
     fetch(supabaseUrl + '/rest/v1/pendaftaran?select=*&order=created_at.desc', {
       headers: {
         'apikey': supabaseKey,
@@ -200,7 +199,6 @@ import { YAYASAN_INFO } from '../data/psbData';
     .then(function(data) {
       var dbRecord = null;
       if (Array.isArray(data) && data.length > 0) {
-        // EXACT MATCHING FOR YPPBH-2027-830208 khoiron MTs Salafiyah
         dbRecord = data.find(function(row) {
           var rowId = (row.id || '').toUpperCase();
           return rowId === pendaftarId.toUpperCase() || rowId.endsWith(lastDigits) || rowId.indexOf(lastDigits) !== -1;
@@ -225,7 +223,6 @@ import { YAYASAN_INFO } from '../data/psbData';
           daftarUlang: (dbRecord.status === 'Daftar Ulang')
         };
       } else {
-        // LocalStorage fallback
         var localItem = null;
         try {
           var localData = localStorage.getItem('yppbh_registrations');
@@ -268,7 +265,6 @@ import { YAYASAN_INFO } from '../data/psbData';
         });
       } catch(e) {}
 
-      // Update Card Visuals
       var colors = getSchoolColors(studentData.lembaga);
       var cardTarget = document.getElementById('v-card-target');
       if (cardTarget) {
@@ -295,7 +291,6 @@ import { YAYASAN_INFO } from '../data/psbData';
         document.getElementById('v-wa-confirm-btn').href = 'https://wa.me/6281252304644?text=' + waText;
       }
 
-      // COMPUTING PURE 100% REALTIME DB STATUS FLAGS
       var statusStr = (studentData.dbStatus || '').trim();
 
       var isLunas = (
@@ -311,7 +306,6 @@ import { YAYASAN_INFO } from '../data/psbData';
       var isLulus = (statusStr === 'Lulus Seleksi' || statusStr === 'Lulus' || statusStr === 'Daftar Ulang');
       var isDaftarUlang = (statusStr === 'Daftar Ulang' || studentData.daftarUlang === true);
 
-      // Update Header Title Icon
       var verifyIcon = document.getElementById('verify-icon');
       var verifyTitle = document.getElementById('verify-title');
 
@@ -323,7 +317,6 @@ import { YAYASAN_INFO } from '../data/psbData';
         if (verifyTitle) verifyTitle.innerText = 'KARTU DALAM PROSES VERIFIKASI';
       }
 
-      // UPDATE BOX 1: PEMBAYARAN
       var box1 = document.getElementById('chk-box-1');
       var ic1 = document.getElementById('chk-ic-1');
       var txt1 = document.getElementById('chk-txt-1');
@@ -343,7 +336,6 @@ import { YAYASAN_INFO } from '../data/psbData';
         }
       }
 
-      // UPDATE BOX 2: UPLOAD BERKAS
       var box2 = document.getElementById('chk-box-2');
       var ic2 = document.getElementById('chk-ic-2');
       var txt2 = document.getElementById('chk-txt-2');
@@ -363,7 +355,6 @@ import { YAYASAN_INFO } from '../data/psbData';
         }
       }
 
-      // UPDATE BOX 3: TES SELEKSI
       var box3 = document.getElementById('chk-box-3');
       var ic3 = document.getElementById('chk-ic-3');
       var txt3 = document.getElementById('chk-txt-3');
@@ -383,7 +374,6 @@ import { YAYASAN_INFO } from '../data/psbData';
         }
       }
 
-      // UPDATE BOX 4: DAFTAR ULANG
       var box4 = document.getElementById('chk-box-4');
       var ic4 = document.getElementById('chk-ic-4');
       var txt4 = document.getElementById('chk-txt-4');
@@ -406,9 +396,7 @@ import { YAYASAN_INFO } from '../data/psbData';
     .catch(function(err) {});
   }
 
-  // Initial load
   loadVerification();
 
-  // Fast polling every 3 seconds for instant live sync without page reload
   setInterval(loadVerification, 3000);
 </script>
