@@ -11,9 +11,44 @@ interface Props {
 
 const {
   title = `PSB-Bidayatul Hidayah - Mojogeneng`,
-  description = `Pendaftaran Resmi TP 2027/2028 Telah dibuka • Jenjang RA, MI, MTS, MA, & SMK DKV di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto`,
+  description = `Pendaftaran Resmi TP 2027/2028 Telah dibuka di Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto • Jenjang RA, MI, MTS, MA, & SMK DKV`,
   image = `https://psb-yppbh.com/logo-ppbh.png`
 } = Astro.props;
+
+const siteSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "YAYASAN PONPES BIDAYATUL HIDAYAH",
+  "alternateName": [
+    "PSB-Bidayatul Hidayah - Mojogeneng",
+    "PSB YPPBH Mojogeneng",
+    "Ponpes Bidayatul Hidayah Mojokerto",
+    "YPPBH Mojogeneng"
+  ],
+  "url": "https://psb-yppbh.com"
+});
+
+const orgSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng",
+  "alternateName": "YPPBH",
+  "url": "https://psb-yppbh.com",
+  "logo": "https://psb-yppbh.com/logo-ppbh.png",
+  "telephone": "+6281252304644",
+  "email": "Psb.ppbh@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Pesantren, Mojogeneng",
+    "addressLocality": "Jatirejo",
+    "addressRegion": "Mojokerto",
+    "postalCode": "61373",
+    "addressCountry": "ID"
+  },
+  "sameAs": [
+    "https://instagram.com/ponpes_bidayatulhidayah"
+  ]
+});
 ---
 
 <!DOCTYPE html>
@@ -24,9 +59,10 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content="YAYASAN PONPES BIDAYATUL HIDAYAH, PSB Bidayatul Hidayah Mojogeneng, PSB-YPPBH, Pendaftaran Siswa Baru 2027, Bidayatul Hidayah Mojogeneng, Pesantren Mojokerto, SMK Bidayatul Hidayah, MTs Salafiyah Mojogeneng, MA Bidayatul Hidayah" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://psb-yppbh.com" />
 
-    <!-- Site Name for Google Search Result Header -->
+    <!-- Site Name for Google Search Result Header & WhatsApp Preview -->
     <meta property="og:site_name" content="YAYASAN PONPES BIDAYATUL HIDAYAH" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://psb-yppbh.com" />
@@ -36,7 +72,7 @@ const {
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
 
-    <!-- Twitter / WhatsApp Card Metadata -->
+    <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="PSB-Bidayatul Hidayah - Mojogeneng" />
     <meta name="twitter:description" content={description} />
@@ -49,40 +85,10 @@ const {
     <link rel="apple-touch-icon" sizes="180x180" href="/logo-ppbh.png" />
 
     <!-- Schema.org WebSite JSON-LD for Google Search Site Name Display -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "YAYASAN PONPES BIDAYATUL HIDAYAH",
-        "alternateName": "PSB Bidayatul Hidayah Mojogeneng",
-        "url": "https://psb-yppbh.com"
-      }
-    </script>
+    <script type="application/ld+json" set:html={siteSchema} />
 
     <!-- Schema.org EducationalOrganization JSON-LD -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng",
-        "alternateName": "YPPBH",
-        "url": "https://psb-yppbh.com",
-        "logo": "https://psb-yppbh.com/logo-ppbh.png",
-        "telephone": "+6281252304644",
-        "email": "Psb.ppbh@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. Pesantren, Mojogeneng",
-          "addressLocality": "Jatirejo",
-          "addressRegion": "Mojokerto",
-          "postalCode": "61373",
-          "addressCountry": "ID"
-        },
-        "sameAs": [
-          "https://instagram.com/ponpes_bidayatulhidayah"
-        ]
-      }
-    </script>
+    <script type="application/ld+json" set:html={orgSchema} />
 
     <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -686,7 +692,6 @@ const {
         currentWa = wa;
         currentLembaga = lembaga;
 
-        // Apply Dynamic Colors & Branding Badge
         const colors = getSchoolColors(lembaga);
         const cardPass = document.getElementById('m-card-digital-pass');
         if (cardPass) {
@@ -701,7 +706,6 @@ const {
           schoolBadge.style.borderColor = colors.border;
         }
 
-        // Extract 3-digit short test selection number (e.g. YPPBH-2027-830208 -> 208)
         const digits = currentLeadId.match(/\d+/g);
         const shortNum = (digits && digits.length > 0) ? digits[digits.length - 1].slice(-3) : '208';
 
@@ -711,7 +715,6 @@ const {
         (document.getElementById('m-card-wa') as HTMLElement).innerText = wa;
         (document.getElementById('m-card-lembaga') as HTMLElement).innerText = lembaga;
 
-        // Generate Scannable QR Code URL containing Student ID, Name, WA, and School Name
         const qrVerificationUrl = `https://psb-yppbh.com/verify?id=${currentLeadId}&nama=${encodeURIComponent(nama)}&wa=${encodeURIComponent(wa)}&lembaga=${encodeURIComponent(lembaga)}`;
         (document.getElementById('m-card-qr') as HTMLImageElement).src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrVerificationUrl)}`;
 
@@ -722,12 +725,10 @@ const {
         modalResult?.classList.remove('hidden');
       });
 
-      // High Definition 300 DPI (1400 x 840 px) 3-Column Balanced Layout JPG Generator (100% IDENTIK)
       btnDownloadJpg?.addEventListener('click', () => {
         try {
           const colors = getSchoolColors(currentLembaga);
 
-          // 1400 x 840 px High Definition (HD 300 DPI) Canvas Scale
           const canvas = document.createElement('canvas');
           canvas.width = 1400;
           canvas.height = 840;
@@ -735,7 +736,6 @@ const {
 
           if (!ctx) return;
 
-          // 1. Fill Dynamic Gradient Card Background
           const grad = ctx.createLinearGradient(0, 0, 1400, 840);
           grad.addColorStop(0, colors.bgGrad[0]);
           grad.addColorStop(0.5, colors.bgGrad[1]);
@@ -743,12 +743,10 @@ const {
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, 1400, 840);
 
-          // 2. Draw HD Colored Border Frame
           ctx.strokeStyle = colors.border;
           ctx.lineWidth = 12;
           ctx.strokeRect(24, 24, 1352, 792);
 
-          // 3. Draw ENLARGED Header Title & Web Branding Tag Badge (www.psb-yppbh.com)
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 22px sans-serif';
           ctx.fillText('KARTU PENDAFTARAN RESMI', 190, 78);
@@ -757,7 +755,6 @@ const {
           ctx.font = 'bold 34px serif';
           ctx.fillText('PSB YPPBH TP. 2027/2028', 190, 126);
 
-          // Snug Web Branding Pill Badge (www.psb-yppbh.com)
           ctx.fillStyle = colors.tagBg;
           ctx.beginPath();
           ctx.roundRect(960, 52, 360, 68, 20);
@@ -780,7 +777,6 @@ const {
           ctx.lineTo(1340, 165);
           ctx.stroke();
 
-          // Student Details (Left Column)
           ctx.fillStyle = '#e2e8f0';
           ctx.font = 'bold 20px sans-serif';
           ctx.fillText('NAMA SISWA:', 60, 215);
@@ -805,7 +801,6 @@ const {
           var digits = (currentLeadId || 'YPPBH-2027-830208').match(/\d+/g);
           var shortNum = (digits && digits.length > 0) ? digits[digits.length - 1].slice(-3) : '208';
 
-          // Gold Badge Box (Center Column)
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.roundRect(700, 195, 320, 245, 28);
@@ -837,7 +832,6 @@ const {
           ctx.lineTo(1340, 495);
           ctx.stroke();
 
-          // 4-Alinea Left-Aligned Instructions
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 20px sans-serif';
           ctx.fillText('📍 Harap kunjungi Kantor Sekretariat PSB YPPBH Mojogeneng', 60, 542);
@@ -850,7 +844,6 @@ const {
           ctx.font = 'bold 17px monospace';
           ctx.fillText('(Atau konfirmasi via WA Admin: 0812-5230-4644 / 0815-1544-0717)', 60, 610);
 
-          // Pinned Bottom Note Line
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -921,7 +914,6 @@ const {
         }
       });
 
-      // WA Floating Menu Trigger
       const trigger = document.getElementById('wa-trigger-btn');
       const menu = document.getElementById('wa-menu');
       const closeBtn = document.getElementById('wa-menu-close');
