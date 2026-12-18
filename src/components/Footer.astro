@@ -1,42 +1,50 @@
 ---
-import { YAYASAN_INFO, LEMBAGA_FORMAL } from '../data/psbData';
+import { YAYASAN_INFO, LEMBAGA_LIST } from '../data/psbData';
 ---
 
-<footer class="bg-emerald-950 text-white pt-16 pb-12 border-t border-emerald-900">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+<footer class="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-white pt-16 pb-12 border-t-4 border-gold-400 relative overflow-hidden">
 
-      <!-- Brand & Official Logo -->
-      <div class="lg:col-span-5 space-y-4">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-white p-1 shadow-sm flex items-center justify-center">
-            <img src={YAYASAN_INFO.logoUrl} alt="Logo PPBH" class="w-full h-full object-contain" />
-          </div>
+  <!-- Background Watermark Pattern -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#facc15_1px,transparent_1px)] [background-size:24px_24px]"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+
+    <!-- Top Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
+
+      <!-- Branding Column -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <img src={YAYASAN_INFO.logoUrl} alt="Logo PPBH" class="w-14 h-14 object-contain drop-shadow-md" />
           <div>
-            <div class="text-xs text-gold-400 font-bold uppercase tracking-wider">Yayasan Ponpes</div>
-            <div class="text-lg font-extrabold text-white font-serif">Bidayatul Hidayah</div>
+            <span class="text-xs font-bold text-gold-400 uppercase tracking-widest block">{YAYASAN_INFO.namaYayasan}</span>
+            <span class="text-xl font-extrabold font-serif text-white tracking-wide block">Bidayatul Hidayah</span>
           </div>
         </div>
 
-        <p class="text-xs text-emerald-200 leading-relaxed max-w-sm">
-          Pondok Pesantren Bidayatul Hidayah Mojogeneng Jatirejo Mojokerto. Mendidik generasi salaf & modern berkhlaqul karimah sejak tahun 1948.
+        <p class="text-xs text-emerald-200 leading-relaxed text-justify font-serif italic">
+          Bumi Salafiyah Mojogeneng - Jatirejo - Mojokerto. Lembaga pendidikan Islam terpadu yang menaungi 5 jenjang sekolah formal & 15 komplek asrama bermukim santri.
         </p>
 
-        <div class="pt-2 text-xs text-emerald-300 space-y-1">
-          <div><strong class="text-gold-300">Pengasuh:</strong> {YAYASAN_INFO.pengasuh.join(' & ')}</div>
-          <div><strong class="text-gold-300">Ketua Yayasan:</strong> {YAYASAN_INFO.ketuaYayasan}</div>
-          <div><strong class="text-gold-300">Pendiri:</strong> {YAYASAN_INFO.pendiri}</div>
+        <div class="pt-2 flex items-center gap-2">
+          <span class="px-3 py-1 bg-gold-400/20 text-gold-300 border border-gold-400/40 rounded-full text-[10px] font-bold uppercase tracking-wider">
+            TP. {YAYASAN_INFO.tahunAjaran}
+          </span>
+          <span class="px-3 py-1 bg-emerald-800/80 text-white rounded-full text-[10px] font-bold uppercase tracking-wider">
+            Status: Pendaftaran Dibuka
+          </span>
         </div>
       </div>
 
-      <!-- Domain Lembaga Links -->
-      <div class="lg:col-span-3 space-y-3 text-xs">
-        <div class="font-bold text-gold-400 uppercase tracking-wider text-sm mb-4">Domain Web Sekolah</div>
-        {LEMBAGA_FORMAL.map(l => (
+      <!-- Quick Nav Links -->
+      <div class="lg:col-span-4 space-y-3 text-xs">
+        <div class="font-bold text-gold-400 uppercase tracking-wider text-sm mb-4">Layanan 5 Sekolah Formal</div>
+
+        {LEMBAGA_LIST.map((l) => (
           l.domainUrl ? (
             <div>
-              <a href={l.domainUrl} target="_blank" rel="noopener noreferrer" class="text-emerald-200 hover:text-gold-300 transition-colors font-mono flex items-center gap-1.5">
-                <span class="font-bold">{l.jenjang}:</span>
+              <a href={l.domainUrl} target="_blank" class="text-emerald-200 hover:text-white transition-colors flex items-center justify-between">
+                <span>{l.namaShort} ({l.singkatan})</span>
                 <span class="underline">{l.domainUrl.replace('https://', '')}</span>
               </a>
             </div>
@@ -46,7 +54,7 @@ import { YAYASAN_INFO, LEMBAGA_FORMAL } from '../data/psbData';
           <a href="#profil" class="text-emerald-300 hover:text-white transition-colors">Sejarah Pesantren (1948)</a>
         </div>
         <div>
-          <a href="#komplek" class="text-emerald-300 hover:text-white transition-colors">14 Komplek Asrama</a>
+          <a href="#komplek" class="text-emerald-300 hover:text-white transition-colors">15 Komplek Asrama</a>
         </div>
       </div>
 
@@ -58,68 +66,53 @@ import { YAYASAN_INFO, LEMBAGA_FORMAL } from '../data/psbData';
           <span class="text-gold-400 text-sm">📍</span>
           <div>
             <strong class="text-white block">Kantor Yayasan Bidayatul Hidayah</strong>
-            <span>{YAYASAN_INFO.alamat}</span>
+            <span>{YAYASAN_INFO.alamatDetail}</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 text-emerald-200 pt-1">
-          <span class="text-gold-400 text-sm">🕒</span>
+        <div class="flex items-center gap-2.5 text-emerald-200">
+          <span class="text-gold-400 text-sm">📞</span>
           <div>
-            <strong class="text-white block">Jam Layanan Kantor:</strong>
-            <span>{YAYASAN_INFO.jamBuka}</span>
+            <strong class="text-white block">Layanan WA Sekretariat PSB:</strong>
+            <span class="font-mono">{YAYASAN_INFO.telepon} / {YAYASAN_INFO.waInformasi}</span>
           </div>
         </div>
 
-        <div class="flex items-start gap-2.5 text-emerald-200 pt-1">
-          <span class="text-gold-400 text-sm">💬</span>
-          <div class="space-y-0.5">
-            <strong class="text-white block">WhatsApp Layanan Pendaftaran:</strong>
-            <div>
-              <a href="https://wa.me/6281252304644" target="_blank" class="text-gold-300 hover:underline">
-                WA Admin 1: 0812 5230 4644
-              </a>
-            </div>
-            <div>
-              <a href="https://wa.me/6281515440717" target="_blank" class="text-gold-300 hover:underline">
-                WA Admin 2: 0815 1544 0717
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 text-emerald-200 pt-1">
-          <span class="text-gold-400 text-sm">✉️</span>
-          <div class="space-y-0.5">
-            <strong class="text-white block">Email Layanan CS Resmi:</strong>
-            <div>
-              <a href="mailto:cs@psb-yppbh.com" class="text-gold-300 hover:underline">
-                cs@psb-yppbh.com
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2.5 text-emerald-200 pt-1">
-          <span class="text-gold-400 text-sm">📷</span>
+        <div class="flex items-center gap-2.5 text-emerald-200">
+          <span class="text-gold-400 text-sm">⏰</span>
           <div>
-            <strong class="text-white block">Instagram Resmi:</strong>
-            <a href={YAYASAN_INFO.instagramUrl} target="_blank" class="text-gold-300 hover:underline">
-              {YAYASAN_INFO.instagram}
-            </a>
+            <strong class="text-white block">Jam Layanan Sekretariat:</strong>
+            <span>Sabtu - Kamis: 07.30 - 15.00 WIB (Jumat Libur)</span>
           </div>
+        </div>
+
+        <div class="pt-3 flex items-center gap-3">
+          <a
+            href={YAYASAN_INFO.waLink}
+            target="_blank"
+            class="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow border border-emerald-600 transition-colors"
+          >
+            <span>💬 Chat Admin WA</span>
+          </a>
+          <a
+            href="https://dash.psb-yppbh.com/upload"
+            target="_blank"
+            class="px-4 py-2.5 bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold rounded-xl text-xs flex items-center gap-2 shadow transition-colors"
+          >
+            <span>📂 Upload Berkas</span>
+          </a>
         </div>
       </div>
 
     </div>
 
-    <!-- Copyright Bar -->
-    <div class="mt-12 pt-6 border-t border-emerald-900 text-center text-[11px] text-emerald-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        © 2027 Yayasan Pondok Pesantren Bidayatul Hidayah Mojogeneng. All Rights Reserved.
-      </div>
-      <div class="text-emerald-500 font-medium">
-        PSB Parent Gateway TP. {YAYASAN_INFO.tahunAjaran}
-      </div>
+    <!-- Bottom Copyright & Security Sign-off -->
+    <div class="pt-8 border-t border-emerald-900/80 text-center space-y-2 text-[11px] text-emerald-400 font-mono">
+      <p>© {new Date().getFullYear()} {YAYASAN_INFO.namaYayasan}. Hak Cipta Dilindungi Undang-Undang.</p>
+      <p class="text-[10px] text-emerald-500">
+        Dikembangkan Secara Resmi oleh Tim IT PSB YPPBH Mojogeneng. Terhubung Langsung Server Cloud Master & Database Realtime.
+      </p>
     </div>
+
   </div>
 </footer>
